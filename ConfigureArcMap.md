@@ -14,7 +14,7 @@ I strongly encourage you to set a significant [Sticky-move tolerance](#StickyMov
 
 Tap **Customize** on the ArcMap toolbar and select **ArcMap Options...**
 
-[[WikiImages/ArcMapOptions.png]] [[WikiImages/RelativePathnames.png]]
+[[WikiImages/ArcMapOptions.png]][[WikiImages/RelativePathnames.png]]
 
 On the **General** tab of the **ArcMap Options** window, ensure that **Make relative paths the default for new map documents** is checked. 
 
@@ -45,7 +45,7 @@ They are not generally relevant to GeMS, but I like to have **3D Analyst** and *
 
 On Editor toolbar, click Editor dropdown and select Options
 
-![1524422816670](C:\Users\rhaugerud\Code\GeMS_Tools.wiki\WikiImages/1524422816670.png)![1524422900285](C:\Users\rhaugerud\Code\GeMS_Tools.wiki\WikiImages/1524422900285.png)
+[[WikiImages/EditorOptions.png]][[WikiImages/StickyMove.png]]
 
 In the **Editing Options** window, on the **General** tab, set **Sticky move tolerance:** to some moderately large number (20 in the example here).  *If you leave it at zero, it is very easy to inadvertently move features while selecting them!* This can be a disaster if you, for example, move map-unit polygons relative to their bounding contacts. 
 
