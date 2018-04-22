@@ -16,13 +16,13 @@ Formal documentation of GeMS, useful resources, and historical documents are onl
 
 ## GeMS Tools, an ArcGIS toolbox
 
-[Link to ArcGIS tool interface documentation](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) and some discussion on tool use
+[***Link to ArcGIS tool interface documentation***](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) and some discussion on tool use
 
 ## Some common tasks
 
-Links to short discussions about common issues using GeMS and ArcGIS
+Short discussions about common issues using GeMS and ArcGIS
 
-***[Configuring ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfiguringArcMap)***
+***[Configure ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfigureArcMap)***
 
 Coloring map-unit polygons
 
