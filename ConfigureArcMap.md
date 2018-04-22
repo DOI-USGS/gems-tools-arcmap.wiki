@@ -49,9 +49,17 @@ In the **Editing Options** window, on the **General** tab, set **Sticky move tol
 
 ### Add GeMS_Tools
 
-Open the **ArcToolbox** window [[WikiImages/ArcToolbox.png]]and right-click on an empty area to [[WikiImages/AddToolbox.png]] to bring up the Add Toolbox window. 
+Open the **ArcToolbox** window 
 
-In the Add Toolbox window, navigate to your GeMS_Tools directory [[WikiImages/AddToolboxWindow.png]]
+[[WikiImages/ArcToolbox.png]]
+and right-click on an empty area to 
+[[WikiImages/AddToolbox.png]] 
+
+to bring up the Add Toolbox window. 
+
+In the Add Toolbox window, navigate to your GeMS_Tools directory 
+
+[[WikiImages/AddToolboxWindow.png]]
 
 and select the appropriate toolbox (.tbx) file: **GeMS_ToolsArc10.5.tbx** if you are using ArcGIS 10.5 or higher, **GeMS_ToolsArc10.tbx** if you are using Arc 10--Arc 10.4. 
 
