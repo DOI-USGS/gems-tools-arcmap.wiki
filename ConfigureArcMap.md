@@ -52,7 +52,9 @@ In the **Editing Options** window, on the **General** tab, set **Sticky move tol
 Open the **ArcToolbox** window 
 
 [[WikiImages/ArcToolbox.png]]
+
 and right-click on an empty area to 
+
 [[WikiImages/AddToolbox.png]] 
 
 to bring up the Add Toolbox window. 
@@ -70,6 +72,7 @@ I then usually right-click again on an empty area of the **ArcToolbox** window a
 ### <a name="Snapping"></a>Snapping
 
 Load an editable feature class, such as ContactsAndFaults. Start Editing. On the Snapping toolbar, hit the dropdown and ensure that **Use Snapping** is checked (red below). You may want to also check **Snap to Sketch** (blue below) so that single-arc loops snap to themselves.
+
 [[WikiImages/Snapping.png]]
 
 
