@@ -1,60 +1,59 @@
-## GeMS_Tools
+##  GeMS Tools Documentation
 
-what
+GeMS Tools is an ArcGIS toolbox to facilitate working with the GeMS geologic map database schema. 
 
-how to install
+To obtain and install GeMS Tools, see the README file at https://github.com/usgs/GeMS_Tools. 
 
-make improvements
+If you see a need to correct or improve this documentation, please feel free to clone this wiki, revise it
 
-When stuff doesn't work:  file and directory locks, namespaces, ...
+When stuff doesn't work: file and directory locks, namespaces, ...
 
-What tools are for
+Here is the current tool set. Click on a tool name for documentation. 
 
 | Tool                              | Create and edit database | Cartography | Finalize database | Validate database |
 | --------------------------------- | :----------------------: | :---------------: | :---------: | :-------------------------------: |
-| [(re)Set ID values](####(re)Set ID values) |                         |                   | X |  |
-| .docx to DMU | X | |  |  |
-| Attribute by Key Values | X | | |  |
-| Compact and Backup | X | | X |  |
-| Create New Database | X | | |  |
-| Deplanarize CAF | X | | |  |
-| DMU to .docx |  | | X | X |
-| FGDC CSDGM2 Metadata |  | | X |  |
-| Inclination Numbers |  | X | |  |
-| Make Polygons | X | | |  |
-| Make Topology | X | | |  |
-| MapOutline | X | | |  |
-| Project Map Data to Cross Section | X | | |  |
-| Project Points to Cross Section | X | | |  |
-| Purge Metadata |  | | X |  |
-| Relationship Classes |  | | X |  |
-| Set PlotAtScale Values |  | X | X |  |
-| Set Symbol Values |  | X | X |  |
-| Symbol to RGB |  | | X |  |
-| Topology Check |  | | | X |
-| Translate to Shapefiles |  | | X |  |
-| Validate Database |  | | | X |
+| [(re)Set ID values](#(re)SetIDvalues) |                         |                   | X |  |
+| [.docx to DMU](#.docxtoDMU) | X | |  |  |
+| [Attribute by Key Values](#AttributebyKeyValues) | X | | |  |
+| [Compact and Backup](#CompactAndBackup) | X | | X |  |
+| [Create New Database](#CreateNewDatabase) | X | | |  |
+| [Deplanarize CAF](#DeplanarizeCAF) | X | | |  |
+| [DMU to .docx](#DMUto.docx) |  | | X | X |
+| [FGDC CSDGM2 Metadata](#FGDCCSDGM2) |  | | X |  |
+| [Inclination Numbers](#InclinationNumbers) |  | X | |  |
+| [Make Polygons](#MakePolygons) | X | | |  |
+| [Make Topology](#MakeTopology) | X | | |  |
+| [MapOutline](#MapOutline) | X | | |  |
+| [Project Map Data to Cross Section](#ProjectMap) | X | | |  |
+| [Project Points to Cross Section](#ProjectPoints) | X | | |  |
+| [Purge Metadata](#PurgeMetadata) |  | | X |  |
+| [Relationship Classes](#RelationshipClasses) |  | | X |  |
+| [Set PlotAtScale Values](#SetPlotAtScaleValues) |  | X | X |  |
+| [Set Symbol Values](#SetSymbolValues) |  | X | X |  |
+| [Symbol to RGB](#SymbolToRGB) |  | | X |  |
+| [Topology Check](#TopologyCheck) |  | | X | X |
+| [Translate to Shapefiles](#TranslateToShapefiles) |  | | X |  |
+| [Validate Database](#ValidateDatabase) |  | | X | X |
 
 
 
-### (re)Set ID values
+### <a name="(re)SetIDvalues"></a>(re)Set ID values
 
 *[GeMS_reID_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_reID_Arc10.py)*
 
-GeMS-style databases use _ID values as primary keys; these values are repeated as ID values in other tables where they serve as foreign keys to tie tables together.  **(re)Set ID values** generates _ID values while preserving any links established by existing _ID and ID values. As an option, GUIDs may be substituted for plain-text _ID and ID values.
+GeMS-style databases use _ID values as primary keys; these values are repeated as ID values in other tables where they serve as foreign keys to tie tables together. **(re)Set ID values** generates _ID values while preserving any links established by existing _ID and ID values. As an option, GUIDs may be substituted for plain-text _ID and ID values.
 
-The script makes a copy of the input geodatabase and works on the copy. If you are satisfied with the results, delete the input geodatabase and rename the output.
+This script modifies the input geodatabase. Make a backup copy (with **Compact and Backup**) before you run it! 
 
 | **Parameter**                | **Explanation**                                              | **Data Type** |
 | ---------------------------- | ------------------------------------------------------------ | ------------- |
-| Input_GeMS-style_geodatabase | The geodatabase for which _ID values are to be created  or recreated. Must exist. May be file geodatabase (.gdb) or personal  geodatabase (.mdb). | Workspace     |
-| Output_geodatabase           | Name of output. Must not exist. Should be same type  (.gdb or .mdb) as input geodatabase. | String        |
-| Use_GUIDs (Optional)         | Default is unchecked (false),which creates _ID values as  several characters which denote the table (e.g., MUP for MapUnitPolys)  followed by consecutive zero-padded integers: MUP0001, MUP0002, MUP0003, etc.  If checked, creates GUIDs (Globally-Unique IDs which are  many-byte nonsense strings) for _ID values. | Boolean       |
-| Do_not_reset_DataSource_IDs  | If unchecked, resets values of DataSources_ID and all  DataSourcesID, LocationSourceID, AnalysisSourceID and similar that refer to  DataSources_ID.  Default is checked,  which leaves these values unchanged. | Boolean       |
+| Input_GeMS-style_geodatabase | The geodatabase for which _ID values are to be created or recreated. Must exist. May be file geodatabase (.gdb) or personal geodatabase (.mdb). | Workspace     |
+| Use_GUIDs (Optional)         | Default is unchecked (false),which creates _ID values as several characters which denote the table (e.g., MUP for MapUnitPolys) followed by consecutive zero-padded integers: MUP0001, MUP0002, MUP0003, etc. If checked, creates GUIDs (Globally-Unique IDs which are many-byte nonsense strings) for _ID values. | Boolean       |
+| Do_not_reset_DataSource_IDs  | If unchecked, resets values of DataSources_ID and all DataSourcesID, LocationSourceID, AnalysisSourceID and similar that refer to DataSources_ID. Default is checked, which leaves these values unchanged. | Boolean       |
 
 
 
-### .docx to DMU
+### <a name=".docxtoDMU"></a>.docx to DMU
 
 *[GeMS_DocxToDMU_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_DMUtoDocx_Arc10.py)*
 
@@ -68,8 +67,8 @@ Values of UnitLabl in the manuscript must be unique.
 
 | **Parameter**            | **Explanation**                                              | **Data Type** |
 | ------------------------ | ------------------------------------------------------------ | ------------- |
-| DMU_manuscript_file      | Microsoft Word .docx file formatted according to USGS  template MapManuscript_v1-0_04-11.dotx. | File          |
-| Geologic_map_geodatabase | GeMS-style geodatabase with DescriptionOfMapUnits table.  DMU table may be empty or partly complete. | Workspace     |
+| DMU_manuscript_file      | Microsoft Word .docx file formatted according to USGS template MapManuscript_v1-0_04-11.dotx. | File          |
+| Geologic_map_geodatabase | GeMS-style geodatabase with DescriptionOfMapUnits table. DMU table may be empty or partly complete. | Workspace     |
 
 #####  Significant dependencies 
 
@@ -78,7 +77,7 @@ Values of UnitLabl in the manuscript must be unique.
 
 
 
-### Attribute by Key Values
+### <a name="AttributebyKeyValues"></a>Attribute by Key Values
 
 *[GeMS_AttributeByKeyValues_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_AttributeByKeyValues_Arc10.py)*
 
@@ -106,8 +105,8 @@ This tool simplifies the translation from such schemas into GeMS.
 
 | **Parameter**     | **Explanation**                                              | **Data Type** |
 | ----------------- | ------------------------------------------------------------ | ------------- |
-| Input_geodatabase | An existing GeMS-style geodatabase with a GeologicMap  feature dataset. | Workspace     |
-| Key_Value_file    | A pipe ( \|  ) -delimited text file that describes mapping from unique values of an  independent attribute to values of multiple dependent attributes. See file  Dig24K_KeyValues.txt (should be located in folder GeMS_Toolbox/Resources) for  an example with format instructions. | Text File     |
+| Input_geodatabase | An existing GeMS-style geodatabase with a GeologicMap feature dataset. | Workspace     |
+| Key_Value_file    | A pipe ( \| ) -delimited text file that describes mapping from unique values of an independent attribute to values of multiple dependent attributes. See file Dig24K_KeyValues.txt (should be located in folder GeMS_Toolbox/Resources) for an example with format instructions. | Text File     |
 
 #####  Comments
 
@@ -133,7 +132,7 @@ This tool simplifies the translation from such schemas into GeMS.
 
  An [example keyvalue file](https://github.com/usgs/GeMS_Tools/blob/master/Resources/Dig24K_KeyValues.txt) is provided with the toolbox, in the folder *GeMS_Tools\Resources.* Important aspects of the keyvalue file are: 
 
-1. It contains one or more sets of header lines, such as lines 1, 2,  and 7, 8 above. Header lines come in pairs: the first line identifies a feature class within the GeologicMap feature dataset. The second line names the independent attribute within that feature class and then the dependent attributes whose values will be calculated based upon the independent attribute.  
+1. It contains one or more sets of header lines, such as lines 1, 2, and 7, 8 above. Header lines come in pairs: the first line identifies a feature class within the GeologicMap feature dataset. The second line names the independent attribute within that feature class and then the dependent attributes whose values will be calculated based upon the independent attribute. 
 2. All lines after a pair of header lines are definitions for the respective values specified in that header line, until the next pair of header lines is encountered. 
 3. Values within lines are separated by the pipe symbol (|). This permits the use of commas within values. Trailing (or leading) spaces are acceptable, but not required. 
 
@@ -143,7 +142,7 @@ This file can also be created and edited with a spreadsheet program (e.g., Libre
 
 - Read the keyvalue file for instructions
 
-- Open the GeMS-format database and calculate unassigned feature attributes (values of <NULL>, zero-length string, or zero) based on key values (LTYPE, STYPE, or other). Note that if any attributes have already been assigned they will NOT be changed WITH THE EXCEPTION OF NUMERIC FIELDS WITH ZERO (0) VALUE. This allows you to somewhat easily override the default attributes  
+- Open the GeMS-format database and calculate unassigned feature attributes (values of <NULL>, zero-length string, or zero) based on key values (LTYPE, STYPE, or other). Note that if any attributes have already been assigned they will NOT be changed WITH THE EXCEPTION OF NUMERIC FIELDS WITH ZERO (0) VALUE. This allows you to somewhat easily override the default attributes 
 
 - Write short messages to the script output window if unknown key values are encountered
 
@@ -152,7 +151,7 @@ Tool **Attribute By Key Values** can be run multiple times during the course of 
 
 
 
-### Compact and Backup
+### <a name="CompactAndBackup"></a>Compact and Backup
 
 *[GeMS_CompactAndBackup_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_CompactAndBackup_Arc10.py)*
 
@@ -162,31 +161,31 @@ named *geodatabasename*_current date. Multiple backups in a single day will have
 | **Parameter**                   | **Explanation**                                              | **Data Type** |
 | ------------------------------- | ------------------------------------------------------------ | ------------- |
 | Input_geodatabase               | The geodatabase which will be compacted and then backed up   | Workspace     |
-| Message_for_log_file (Optional) | Optional message to be written, with  timestamp and username, to file 00log.txt inside the geodatabase directory.  If this is a personal geodatabase, the write should fail gracefully and this  message will not be recorded. | String        |
+| Message_for_log_file (Optional) | Optional message to be written, with timestamp and username, to file 00log.txt inside the geodatabase directory. If this is a personal geodatabase, the write should fail gracefully and this message will not be recorded. | String        |
 
 
 
-### Create New Database
+### <a name="CreateNewDatabase"></a>Create New Database
 
 *[GeMS_CreateDatabase_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_CreateDatabase_Arc10.py)*
 
 **Create New Database** creates a new GeMS-style geodatabase. 
 
-Note that with default settings this tool creates only the minimum required feature dataset, feature classes, and tables. Check the appropriate boxes to add OrientationPoints, GeologicLines, etc. See the GeMS documentation for the purposes of these optional elements. Change the number of cross sections to 1 (or more) to create feature dataset(s) for cross sections.  
+Note that with default settings this tool creates only the minimum required feature dataset, feature classes, and tables. Check the appropriate boxes to add OrientationPoints, GeologicLines, etc. See the GeMS documentation for the purposes of these optional elements. Change the number of cross sections to 1 (or more) to create feature dataset(s) for cross sections. 
 
 This tool may take several minutes to run. 
 
 | **Parameter**                                                | **Explanation**                                              | **Data Type**     |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ----------------- |
 | Output_Workspace                                             | Name of a directory. Must exist and be writable.             | Folder            |
-| Name_of_new_geodatabase                                      | Name of a file or directory to be created; must not  exist in output workspace. Use .gdb extension to create a file geodatabase,  .mdb extension to create a personal geodatabase. If no extension is given,  will default to .gdb. | String            |
-| Spatial_reference_system                                     | May select an ESRI projection file, import a spatial  reference from an existing dataset, or define a new spatial reference system  from scratch. | Coordinate System |
-| Optional_feature_classes_tables_ and_feature_datasets (Optional) | Select items from this list as needed. Note that if you  later discover you need an additional feature class, table, or feature  dataset, you may 1) define       this element from scratch in ArcCatalog, or 2) run this tool again, creating a new geodatabase with the same spatial reference system, and creating the needed feature class(es), table(s), or feature dataset(s). Then copy and paste the additional       elements into your existing geodatabase. | Multiple Value    |
+| Name_of_new_geodatabase                                      | Name of a file or directory to be created; must not exist in output workspace. Use .gdb extension to create a file geodatabase, .mdb extension to create a personal geodatabase. If no extension is given, will default to .gdb. | String            |
+| Spatial_reference_system                                     | May select an ESRI projection file, import a spatial reference from an existing dataset, or define a new spatial reference system from scratch. | Coordinate System |
+| Optional_feature_classes_tables_ and_feature_datasets (Optional) | Select items from this list as needed. Note that if you later discover you need an additional feature class, table, or feature dataset, you may 1) define this element from scratch in ArcCatalog, or 2) run this tool again, creating a new geodatabase with the same spatial reference system, and creating the needed feature class(es), table(s), or feature dataset(s). Then copy and paste the additional elements into your existing geodatabase. | Multiple Value    |
 | Number_of_cross_sections                                     | An integer in the range 0 to 26.                             | Long              |
-| Enable_edit_tracking                                         | If checked, enables edit tracking on all  feature classes. Adds fields created_user, created_date, last_edited_user,  and last_edited_date. Dates are recorded in database (local) time. Default is  checked.  This parameter is ignored if the installed  version of ArcGIS is less than 10.1. | Boolean           |
-| Add_fields_for_cartographic_  representations                | Default is unchecked.   If checked, adds a representation--fields  RuleID and Override--and representation rules to feature classes  ContactsAndFaults, GeologicLines, and OrientationPoints, and equivalent  feature classes in any CrossSection feature datasets that are created. Also adds coded-value domains that tie RuleID values (consecutive integers) to FGDC symbol identifiers (e.g., 1.1.7 for a dotted contact).   The representation rules (*aka* symbols) are from  the Arizona Geological Survey and are a subset of the FGDC symbology with a  few additional symbols. Rules and coded-value domains are copied from a  geodatabase and .lyr files in the Resources\CartoRepsAZGS directory within the  GeMS toolbox directory. | Boolean           |
-| Add_LTYPE_and_PTTYPE                                         | If checked, adds LTYPE field to  ContactsAndFaults and GeologicLines and adds PTTYPE field to  OrientationPoints. Useful for digitizing purposes, or for ingesting  ALACARTE-style data sets. Default is unchecked.  With the use of Feature Templates for digitizing, values of  LTYPE may be helpful proxies for clusters of Type - IsConcealed -  LocationConfidenceMeters - ExistenceConfidence - IdentityConfidence - Symbol  values. | Boolean           |
-| Add_standard_confidence_values                               | Default  is checked. If checked:  1) Attaches standard values of  "certain" and "questionable" as a coded-value domain to  all ExistenceConfidence, IdentityConfidence, and ScientificConfidence fields   2) Adds definitions and definition source for  "certain" and "questionable" to the Glossary table.  3) Adds the definition source  (FGDC-STD-013-2006) to the DataSources table.  The  use of these particular values, or of only 2 values for confidence, is not required. You may  use other values, but they must be defined in the Glossary table. | Boolean           |
+| Enable_edit_tracking                                         | If checked, enables edit tracking on all feature classes. Adds fields created_user, created_date, last_edited_user, and last_edited_date. Dates are recorded in database (local) time. Default is checked. This parameter is ignored if the installed version of ArcGIS is less than 10.1. | Boolean           |
+| Add_fields_for_cartographic_ representations                 | Default is unchecked. If checked, adds a representation--fields RuleID and Override--and representation rules to feature classes ContactsAndFaults, GeologicLines, and OrientationPoints, and equivalent feature classes in any CrossSection feature datasets that are created. Also adds coded-value domains that tie RuleID values (consecutive integers) to FGDC symbol identifiers (e.g., 1.1.7 for a dotted contact). The representation rules (*aka* symbols) are from the Arizona Geological Survey and are a subset of the FGDC symbology with a few additional symbols. Rules and coded-value domains are copied from a geodatabase and .lyr files in the Resources\CartoRepsAZGS directory within the GeMS toolbox directory. | Boolean           |
+| Add_LTYPE_and_PTTYPE                                         | If checked, adds LTYPE field to ContactsAndFaults and GeologicLines and adds PTTYPE field to OrientationPoints. Useful for digitizing purposes, or for ingesting ALACARTE-style data sets. Default is unchecked. With the use of Feature Templates for digitizing, values of LTYPE may be helpful proxies for clusters of Type - IsConcealed - LocationConfidenceMeters - ExistenceConfidence - IdentityConfidence - Symbol values. | Boolean           |
+| Add_standard_confidence_values                               | Default is checked. If checked: 1) Attaches standard values of "certain" and "questionable" as a coded-value domain to all ExistenceConfidence, IdentityConfidence, and ScientificConfidence fields. 2) Adds definitions and definition source for "certain" and "questionable" to the Glossary table. 3) Adds the definition source (FGDC-STD-013-2006) to the DataSources table. The use of these particular values, or of only 2 values for confidence, is not required. You may use other values, but they must be defined in the Glossary table. | Boolean           |
 
 ##### Significant dependencies 
 
@@ -194,7 +193,7 @@ This tool may take several minutes to run.
 
 
 
-### Deplanarize CAF
+### <a name="DeplanarizeCAF"></a>Deplanarize CAF
 
 *[GeMS_Deplanarize_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_Deplanarize_Arc10.py)*
 
@@ -216,7 +215,7 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 
 
-### DMU to .docx
+### <a name"DMUto.docx"></a>DMU to .docx
 
 *[GeMS_DMUtoDocx_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_DocxToDMU_Arc10.py)*
 
@@ -224,11 +223,11 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 **DMU to .docx** supports a minimal set of markup tags in text within the Description field: 
 
-`<b> ... </b>`     	bold
+`<b> ... </b>`  	bold
 
-`<i>... </i>`        	italic
+`<i>... </i>`  	italic
 
-`<g> ... </g>`     	FGDCGeoAge font
+`<g> ... </g>`  	FGDCGeoAge font
 
 `<sup>...</sup>` 	superscript
 
@@ -238,11 +237,11 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 | **Parameter**           | **Explanation**                                              | **Data Type**                |
 | ----------------------- | ------------------------------------------------------------ | ---------------------------- |
-| Source_geodatabase      | An existing GeMS-style geodatabase. Table  DescriptionOfMapUnits should be (at least partially) populated, and  HierarchyKey values should be present, as DMU table is sorted on HierarchyKey  before translation to .docx file | Workspace or Feature Dataset |
-| Output_workspace        | Directory in which output file will be written. Should  exist and be writable. | Folder                       |
-| Output_filename         | Name of output file. File will be overwritten if it already  exists. If filename does not end with ".docx", ".docx"  will be appended to file name. | String                       |
-| Use_MapUnit_as_UnitLabl | Values in fields *MapUnit* or *Label* can be  used for UnitLabl.   Default (use *MapUnit*) is recommended for  constructing and proofing the DMU table. It may be useful to use *Label* (box  unchecked) for creating a final MSWord file of the DMU. | Boolean                      |
-| List_of_Map_Units       | If  checked, creates a **List of Map Units** which omits map unit  descriptions. | Boolean                      |
+| Source_geodatabase      | An existing GeMS-style geodatabase. Table DescriptionOfMapUnits should be (at least partially) populated, and HierarchyKey values should be present, as DMU table is sorted on HierarchyKey before translation to .docx file | Workspace or Feature Dataset |
+| Output_workspace        | Directory in which output file will be written. Should exist and be writable. | Folder                       |
+| Output_filename         | Name of output file. File will be overwritten if it already exists. If filename does not end with ".docx", ".docx" will be appended to file name. | String                       |
+| Use_MapUnit_as_UnitLabl | Values in fields *MapUnit* or *Label* can be used for UnitLabl. Default (use *MapUnit*) is recommended for constructing and proofing the DMU table. It may be useful to use *Label* (box unchecked) for creating a final MSWord file of the DMU. | Boolean                      |
+| List_of_Map_Units       | If checked, creates a **List of Map Units** which omits map unit descriptions. | Boolean                      |
 
 ##### Significant dependencies: 
 
@@ -254,7 +253,7 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 
 
-### FGDC CSDGM2 Metadata
+### <a name="FGDCCSDGM2"></a>FGDC CSDGM2 Metadata
 
 *[GeMS_MetadataCSDGM2_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_MetadataCSDGM2_Arc10.py)*
 
@@ -274,7 +273,7 @@ Writing CSDGM2-style metadata for a geologic-map database presents several chall
 
 This script addresses challenges 2, 3, 4, and 5. Entity descriptions and entity-attribute information are supplied from the GeMS documentation and the information contained within database tables DescriptionOfMapUnits, Glossary, and DataSources. You complete a single master metadata record (that for GeologicMap) and other metadata records are constructed by the script. The composite nature of the database is briefly described in a Supplemental Information statement that resides within the Description branch of Identifying Information. Because construction of metadata is scripted AND final records are passed through ArcGIS, they should be formally correct, though you might check this with the mp data parser. 
 
-You are still responsible for meeting challenge 1.   To use this tool, 
+You are still responsible for meeting challenge 1. To use this tool, 
 
 - Run script Validate Database to ensure that the database is complete and there are no missing DMU, Glossary, or DataSources entries.
 
@@ -284,7 +283,7 @@ You are still responsible for meeting challenge 1.   To use this tool,
 
 - Run this script from the Windows command line. 
 
-- Look at file  *geodatabasename*-metadataLog.txt to see what parts of which metadata records need to be completed by hand using the ArcCatalog metadata editor. This will occur wherever you extend the database schema beyond the schema outlined in the GeMS documentation. *If you expect to make metadata for many databases that have the same extensions, modify file GeMS_Definition.py to include descriptions of your extensions.*
+- Look at file *geodatabasename*-metadataLog.txt to see what parts of which metadata records need to be completed by hand using the ArcCatalog metadata editor. This will occur wherever you extend the database schema beyond the schema outlined in the GeMS documentation. *If you expect to make metadata for many databases that have the same extensions, modify file GeMS_Definition.py to include descriptions of your extensions.*
 
 - Inspect metadata records in ArcCatalog (the Description tab) to see that they are complete. 
 
@@ -294,28 +293,28 @@ You want ISO metadata? Change your Metadata Style and fix records using the ArcC
 | Parameter                       | Explanation                                                  | Data Type |
 | ------------------------------- | ------------------------------------------------------------ | --------- |
 | GeMS-style_geodatabase          |                                                              | Workspace |
-| definitionExtensions (Optional) | Optional: file with extensions  to definitions given in GeMS_Definitions.py. Useful for persistent entity and  field descriptions, amongst other things. See file [my_GeMSDefinitions.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/my_GeMSDefinitions.py), in  Scripts directory of GeMS_Tools, for an example and further directions. | File      |
+| definitionExtensions (Optional) | Optional: file with extensions to definitions given in GeMS_Definitions.py. Useful for persistent entity and field descriptions, amongst other things. See file [my_GeMSDefinitions.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/my_GeMSDefinitions.py), in Scripts directory of GeMS_Tools, for an example and further directions. | File      |
 
 
 
-### Inclination Numbers
+### <a name="InclinationNumbers"></a>Inclination Numbers
 
 *[GeMS_InclinationNumbers_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_InclinationNumbers_Arc10.py)*
 
 Creates annotation feature class OrientationPointLabels with dip and plunge numbers for appropriate features within OrientationPoints. Adds a layer representing the new annotation feature class to your map composition. 
 
-Note that this script invokes a definition query using PlotAtScale values. These must exist!  If the output layer appears to be empty, open layer properties and delete the definition query. Do you see inclination numbers?  Good.  Run **Set PlotAtScales** and then rerun **Inclination Numbers**
+Note that this script invokes a definition query using PlotAtScale values. These must exist! If the output layer appears to be empty, open layer properties and delete the definition query. Do you see inclination numbers? Good. Run **Set PlotAtScales** and then rerun **Inclination Numbers**
 
 If this script fails because of locking issues, try (a) Stop Editing, or (b) save any edits and save the map composition, exit ArcMap, and restart ArcMap. Maybe the script will then run satisfactorily. 
 
 | **Parameter**         | **Explanation**                                              | **Data Type**   |
 | --------------------- | ------------------------------------------------------------ | --------------- |
-| Feature_dataset       | The feature dataset with class OrientationPoints  for which inclination annotation is to be created. | Feature Dataset |
-| Map_scale_denominator | Denominator of the map scale fraction. For a  1:24,000-scale map, enter 24000. | Double          |
+| Feature_dataset       | The feature dataset with class OrientationPoints for which inclination annotation is to be created. | Feature Dataset |
+| Map_scale_denominator | Denominator of the map scale fraction. For a 1:24,000-scale map, enter 24000. | Double          |
 
 
 
-###Make Polygons
+###<a name="MakePolygons"></a>Make Polygons
 
 *[GeMS_MakePolys3_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_MakePolys3_Arc10.py)*
 
@@ -330,18 +329,18 @@ If this script fails because of locking issues, try (a) Stop Editing, or (b) sav
 
 Note that if you remove a contact or fault that separates two existing polygons with different MapUnit values and run **Make Polygons**, the resulting multi-(temporary) label polygon is correctly flagged as an error. Re-running **Make Polygons** will (incorrectly) cause this error to disappear! Moral: Run **Make Polygons** once and FIX THE PROBLEMS.
 
-While running, **MakePolygons** writes (overwrites) and deletes temporary feature classesxxxlabel, xxxpolys, and xxxtlabels, all within the GeologicMap feature dataset.
+While running, **Make Polygons** writes (overwrites) and deletes temporary feature classesxxxlabel, xxxpolys, and xxxtlabels, all within the GeologicMap feature dataset.
 
 | **Parameter**                         | **Explanation**                                              | **Data Type** |
 | ------------------------------------- | ------------------------------------------------------------ | ------------- |
 | input_geodatabase                     | An existing GeMS-style geodatabase.                          | Workspace     |
-| Save_old_MapUnitPolys (Optional)      | If checked, saves old MapUnitPolys feature class to  feature class MapUnitPolysNNN, where NNN is a successively higher zero-padded  integer.   Default is checked (true). | Boolean       |
-| Saved-layer_directory (Optional)      | Directory in which .lyr files are saved for any  map layers with sources MapUnitPolys, errors_excessContacts,  errors_multilabelPolys, errors_multilabels, and errors_unlabeledPolys. These .lyr files are deleted when script completes.   Must have write permission.   Default is the directory that hosts  the input geodatabase. | Folder        |
-| Label_points_feature_class (Optional) | An optional point feature class  with attribute MapUnit (and perhaps other attributes), which may used to  label polygons. Familiar to those who used workstation ArcInfo, in which such  features were necessary. ArcGIS does not _require_ label points; polygons can  be created and attributed without them. | Feature Class |
+| Save_old_MapUnitPolys (Optional)      | If checked, saves old MapUnitPolys feature class to feature class MapUnitPolysNNN, where NNN is a successively higher zero-padded integer. Default is checked (true). | Boolean       |
+| Saved-layer_directory (Optional)      | Directory in which .lyr files are saved for any map layers with sources MapUnitPolys, errors_excessContacts, errors_multilabelPolys, errors_multilabels, and errors_unlabeledPolys. These .lyr files are deleted when script completes. Must have write permission. Default is the directory that hosts the input geodatabase. | Folder        |
+| Label_points_feature_class (Optional) | An optional point feature class with attribute MapUnit (and perhaps other attributes), which may used to label polygons. Familiar to those who used workstation ArcInfo, in which such features were necessary. ArcGIS does not _require_ label points; polygons can be created and attributed without them. | Feature Class |
 
 
 
-### Make Topology
+### <a name="MakeTopology"></a>Make Topology
 
 *[GeMS_MakeTopology_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_MakeTopology_Arc10.py)*
 
@@ -361,35 +360,35 @@ Esri topology rules applied are:
 | **Parameter**         | **Explanation**                                              | **Data Type** |
 | --------------------- | ------------------------------------------------------------ | ------------- |
 | Input_feature_dataset |                                                              | Dataset       |
-| use_MUP_rules         | Default  = checked.   If  checked, adds rules that involve MapUnitPolys feature class (no gaps, no  overlaps, boundaries must be covered by ContactsAndFaults).   In  some cases it is useful to build a topology that does not incorporate  MapUnitPolys, most commonly so that this topology need not be deleted before  (re)making polygons. | Boolean       |
+| use_MUP_rules         | Default = checked. If checked, adds rules that involve MapUnitPolys feature class (no gaps, no overlaps, boundaries must be covered by ContactsAndFaults). In some cases it is useful to build a topology that does not incorporate MapUnitPolys, most commonly so that this topology need not be deleted before (re)making polygons. | Boolean       |
 
  
 
-### MapOutline  
+### <a name="MapOutline"></a>MapOutline  
 
 *[mapOutline_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/mapOutline_Arc10.py)*
 
 **MapOutline** calculates a map boundary and tics for rectangular (in latitude-longitude space) areas. Locations of boundary and tics are projected to the specified output coordinate system. 
 
-Locations of boundary and tics may be specified in either NAD27 or NAD83, independently of the output datum and projection. This may be useful if, for example, it is desirable that a map boundary coincides with that of a published USGS quadrangle map (most of which are located at even latitude-longitude values in NAD27) but because the mapper is working with GPS coordinates or dense lidar data, both of which are commonly in NAD83-based projections, the map database should be in a NAD83-based projection.  
+Locations of boundary and tics may be specified in either NAD27 or NAD83, independently of the output datum and projection. This may be useful if, for example, it is desirable that a map boundary coincides with that of a published USGS quadrangle map (most of which are located at even latitude-longitude values in NAD27) but because the mapper is working with GPS coordinates or dense lidar data, both of which are commonly in NAD83-based projections, the map database should be in a NAD83-based projection. 
 
 Output feature classes MapOutline and Tics are written to the top level of the output geodatabase. Any existing feature classes with these names will be overwritten. 
 
 | **Parameter**                | **Explanation**                                              | **Data Type**                |
 | ---------------------------- | ------------------------------------------------------------ | ---------------------------- |
-| SE_longitude                 | Longitude of SE corner of map  rectangle. May be in decimal degrees (-120.625), degrees - decimal minutes  (-120 37.5) or degrees - minutes - seconds (-120 37 30). West longitudes (all  of US) are negative. | String                       |
-| SE_latitude                  | Latitude of SE corner of map  rectangle. May be in decimal degrees (42.375), degrees - decimal minutes (42  22.5) or degrees - minutes - seconds (48 22 30). South latitudes (none in US)  are negative. | String                       |
-| width_(longitudinal_extent)  | E-W extent of map rectangle. Values <= 5 are assumed  to be in degrees. Values >5 are assumed to be in minutes. Enter 600 to obtain a 10 degree extent. | Double                       |
-| height__(latitudinal_extent) | N-S extent of map rectangle. Values <= 5 are assumed  to be in degrees. Values >5 are assumed to be in minutes. Enter 600 to obtain a 10 degree extent. | Double                       |
+| SE_longitude                 | Longitude of SE corner of map rectangle. May be in decimal degrees (-120.625), degrees - decimal minutes (-120 37.5) or degrees - minutes - seconds (-120 37 30). West longitudes (all of US) are negative. | String                       |
+| SE_latitude                  | Latitude of SE corner of map rectangle. May be in decimal degrees (42.375), degrees - decimal minutes (42 22.5) or degrees - minutes - seconds (48 22 30). South latitudes (none in US) are negative. | String                       |
+| width_(longitudinal_extent)  | E-W extent of map rectangle. Values <= 5 are assumed to be in degrees. Values >5 are assumed to be in minutes. Enter 600 to obtain a 10 degree extent. | Double                       |
+| height__(latitudinal_extent) | N-S extent of map rectangle. Values <= 5 are assumed to be in degrees. Values >5 are assumed to be in minutes. Enter 600 to obtain a 10 degree extent. | Double                       |
 | tic_spacing                  | Value is in decimal minutes                                  | Double                       |
-| Is_NAD27                     | Check to locate map boundary and tics at NAD27  lat-long positions. Uncheck to locate at NAD83 positions. | Boolean                      |
-| output_geodatabase           | Must be an existing, writable geodatabase.  Please do not select a feature dataset or feature class (though ArcGIS will let you do so). | Workspace or Feature Dataset |
-| output_coordinate_system     | Browse to select coordinate system from  ArcGIS-provided coordinate system definitions, to import a coordinate system  from an existing data set (RECOMMENDED) or define a coordinate system from  scratch. | Coordinate System            |
-| scratch_workspace            | Directory that is writable. Files xxxbox.csv,  xxxtics.csv, xxx1.dbf, xxx1.dbf.xml will be written to this directory and then deleted. Existing files with these names will be lost! | Folder                       |
+| Is_NAD27                     | Check to locate map boundary and tics at NAD27 lat-long positions. Uncheck to locate at NAD83 positions. | Boolean                      |
+| output_geodatabase           | Must be an existing, writable geodatabase. Please do not select a feature dataset or feature class (though ArcGIS will let you do so). | Workspace or Feature Dataset |
+| output_coordinate_system     | Browse to select coordinate system from ArcGIS-provided coordinate system definitions, to import a coordinate system from an existing data set (RECOMMENDED) or define a coordinate system from scratch. | Coordinate System            |
+| scratch_workspace            | Directory that is writable. Files xxxbox.csv, xxxtics.csv, xxx1.dbf, xxx1.dbf.xml will be written to this directory and then deleted. Existing files with these names will be lost! | Folder                       |
 
 
 
-### Project Map Data to Cross Section
+### <a name="ProjectMap"></a>Project Map Data to Cross Section
 
 *[GeMS_ProjectCrossSectionData_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_ProjectCrossSectionData_Arc10.py)*
 
@@ -406,31 +405,31 @@ By default, all feature classes in the GeologicMap feature dataset are projected
 - Points are projected to points at the appropriate elevation in the vertical plane of the section line. 
 
 
-For point feature classes the distance from the section line and the local azimuth of the section line at the projection point are recorded in fields DistanceFromSection and LocalCsAzimuth. If a point feature class has fields Azimuth and Inclination (e.g., OrientationPoints), new fields ApparentDip, Obliquity (angle between Azimuth and LocalCsAzimuth), and PlotAzimuth (rotation field for symbolization)  are calculated. 
+For point feature classes the distance from the section line and the local azimuth of the section line at the projection point are recorded in fields DistanceFromSection and LocalCsAzimuth. If a point feature class has fields Azimuth and Inclination (e.g., OrientationPoints), new fields ApparentDip, Obliquity (angle between Azimuth and LocalCsAzimuth), and PlotAzimuth (rotation field for symbolization) are calculated. 
 
 Output feature classes are named **ed_CsxxInputFeatureClass**, where xx is Output_name_token. Existing feature classes with these names will be overwritten. 
 
-This script also creates empty GeMS feature classes CSxxContactsAndFaults, CSxxMapUnitPolys, and CSxxOrientationPoints if they are not already present in the output feature dataset. You may find it useful to load data from the appropriate ed_CSxxxx feature class into these classes.  
+This script also creates empty GeMS feature classes CSxxContactsAndFaults, CSxxMapUnitPolys, and CSxxOrientationPoints if they are not already present in the output feature dataset. You may find it useful to load data from the appropriate ed_CSxxxx feature class into these classes. 
 
-| **Parameter**                          | **Explanation**                                              | **Data Type**                |
-| -------------------------------------- | ------------------------------------------------------------ | ---------------------------- |
-| GeMS-style_geodatabase                 | An existing GeMS-style geodatabase. May be .gdb or  .mdb. Must have a GeologicMap feature data set. | Workspace                    |
-| Project_all_features_in_GeologicMap    | Default = true (checked). If checked, all point, line,  and polygon feature classes within GeologicMap feature dataset (except for  certain edit classes) are projected into cross section. If checked, the Feature_classes_to_Project parameter is ignored.  If unchecked, you should specify which feature classes should be projected with the Feature_classes_to_Project parameter | Boolean                      |
-| Feature_classes_to_Project  (Optional) | Used only if Project_all_features_in_GeologicMap is  False (unchecked).  Specify which point, line, and polygon feature classes to  project.  Note that the tool will happily project feature classes that  are not within the GeologicMap feature dataset. This may not be meaningful! | Multiple Value               |
-| DEM                                    | Digital elevation model that encompasses section line and buffered selection polygon.  Z units should be equal to XY units of GeologicMap feature dataset. | Raster Dataset               |
-| Section_line                           | Feature class, feature layer, or selection that contains ONLY ONE element. Section line need not be straight. Zigs are OK and you can make a section along a stream course.  Points to be projected onto section line are selected by  buffering the section line with FLAT line ends. To project points that are  beyond the ends of the section line, extend the section line. Points are  projected to nearest point on section line using *LocateFeaturesAlongRoutes*. | Feature Layer                |
-| Start_quadrant                         | Where does section start?   (This may not control the section orientation. If you don't get the results you expect, try flipping the section line.) | String                       |
-| Output_name_token                      | Short text token used to name output feature dataset and  feature classes.   The output feature dataset will be named CrossSection *Output_name_token*. If this feature dataset does not  exist it will be created.   Output feature classes will be  named ed_CS*Output_name_tokenInput_featureclass_name*  Suggested values are A, B, C, ... If the cross section has vertical exaggeration that is not 1, set the token to B5x, or C10x, or  ... | String                       |
-| Vertical_exaggeration                  | Default is 1. If you change to another value, suggest  you incorporate this value in the output name token. | Double                       |
-| Selection_distance                     | Distance, in GeologicMap XY units, within which point features are projected onto the cross section plane. | Double                       |
-| Add_LTYPE_and_PTTYPE                   | Feature classes CSxxMapUnitPolys, CSxxContactsAndFaults,  and CSxxOrientationPoints will be created in the output feature dataset if  they are not already present.  Check this box to add LTYPE field to  CSxxContactsAndFaults and PTTYPE field to CSxxOrientationPoints. | Boolean                      |
-| Force_exit                             | If checked, use sys.exit() to force an exit with error.  Allows re-run of tool without re-entry of all parameters.   Default is false (unchecked). | Boolean                      |
-| Scratch_workspace (Optional)           | If blank, output feature dataset will be used as scratch  workspace.   Temporary feature classes have names that begin with  'xxx'. Existing feature classes with these names will be overwritten. | Workspace or Feature Dataset |
-| Save_intermediate_data                 | Default = NO (unchecked).   This script creates temporary  tables in the input geodatabase and temporary feature classes in the scratch  workspace (default is the output feature dataset). If this box is unchecked,  these tables and feature classes will not be deleted when the script finished.   Check this box if you need these temporary data for troubleshooting. Note that using the default scratch workspace, saving  intermediate data and then running the tool to create another feature dataset will not work. You must first delete the temporary data files within the  first feature dataset. | Boolean                      |
+| **Parameter**                         | **Explanation**                                              | **Data Type**                |
+| ------------------------------------- | ------------------------------------------------------------ | ---------------------------- |
+| GeMS-style_geodatabase                | An existing GeMS-style geodatabase. May be .gdb or .mdb. Must have a GeologicMap feature data set. | Workspace                    |
+| Project_all_features_in_GeologicMap   | Default = true (checked). If checked, all point, line, and polygon feature classes within GeologicMap feature dataset (except for certain edit classes) are projected into cross section. If checked, the Feature_classes_to_Project parameter is ignored. If unchecked, you should specify which feature classes should be projected with the Feature_classes_to_Project parameter | Boolean                      |
+| Feature_classes_to_Project (Optional) | Used only if Project_all_features_in_GeologicMap is False (unchecked). Specify which point, line, and polygon feature classes to project. Note that the tool will happily project feature classes that are not within the GeologicMap feature dataset. This may not be meaningful! | Multiple Value               |
+| DEM                                   | Digital elevation model that encompasses section line and buffered selection polygon. Z units should be equal to XY units of GeologicMap feature dataset. | Raster Dataset               |
+| Section_line                          | Feature class, feature layer, or selection that contains ONLY ONE element. Section line need not be straight. Zigs are OK and you can make a section along a stream course. Points to be projected onto section line are selected by buffering the section line with FLAT line ends. To project points that are beyond the ends of the section line, extend the section line. Points are projected to nearest point on section line using *LocateFeaturesAlongRoutes*. | Feature Layer                |
+| Start_quadrant                        | Where does section start? (This may not control the section orientation. If you don't get the results you expect, try flipping the section line.) | String                       |
+| Output_name_token                     | Short text token used to name output feature dataset and feature classes. The output feature dataset will be named CrossSection *Output_name_token*. If this feature dataset does not exist it will be created. Output feature classes will be named ed_CS*Output_name_tokenInput_featureclass_name* Suggested values are A, B, C, ... If the cross section has vertical exaggeration that is not 1, set the token to B5x, or C10x, or ... | String                       |
+| Vertical_exaggeration                 | Default is 1. If you change to another value, suggest you incorporate this value in the output name token. | Double                       |
+| Selection_distance                    | Distance, in GeologicMap XY units, within which point features are projected onto the cross section plane. | Double                       |
+| Add_LTYPE_and_PTTYPE                  | Feature classes CSxxMapUnitPolys, CSxxContactsAndFaults, and CSxxOrientationPoints will be created in the output feature dataset if they are not already present. Check this box to add LTYPE field to CSxxContactsAndFaults and PTTYPE field to CSxxOrientationPoints. | Boolean                      |
+| Force_exit                            | If checked, use sys.exit() to force an exit with error. Allows re-run of tool without re-entry of all parameters. Default is false (unchecked). | Boolean                      |
+| Scratch_workspace (Optional)          | If blank, output feature dataset will be used as scratch workspace. Temporary feature classes have names that begin with 'xxx'. Existing feature classes with these names will be overwritten. | Workspace or Feature Dataset |
+| Save_intermediate_data                | Default = NO (unchecked). This script creates temporary tables in the input geodatabase and temporary feature classes in the scratch workspace (default is the output feature dataset). If this box is unchecked, these tables and feature classes will not be deleted when the script finished. Check this box if you need these temporary data for troubleshooting. Note that using the default scratch workspace, saving intermediate data and then running the tool to create another feature dataset will not work. You must first delete the temporary data files within the first feature dataset. | Boolean                      |
 
 
 
-### Project Points to Cross Section
+### <a name="ProjectPoints"></a>Project Points to Cross Section
 
 *[GeMS_ProjectPtsToCrossSection_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_ProjectPtsToCrossSection_Arc10.py)*
 
@@ -442,20 +441,20 @@ Script **ProjectMap Data To Cross Section** is likely to be more useful. It will
 
 | **Parameter**                                 | **Explanation**                                              | **Data Type**                |
 | --------------------------------------------- | ------------------------------------------------------------ | ---------------------------- |
-| Featureclass_that_contains_cross-section_line | Line feature class that contains the cross-section line.  Typically, the CartographicLines feature class within the GeologicMap feature  dataset. | Feature Class                |
-| Cross-section_Label                           | One line needs to be selected from the feature class  that contains cross-section lines. Selection is on the value of the  "Label" field. Cross-section lines should have unique Label values. | String                       |
-| Point_class_to_be_projected                   | Point feature class that is to be projected. May be well  points, OrientationPoints, or other. | Feature Class                |
-| Key_field                                     | Field in point class to be projected that serves as a  primary key.   If there is an _ID field in the point feature class,  Key_field will be automatically reset to this _ID field. | Field                        |
-| Vertical_exaggeration                         | Desired vertical exaggeration. A real number. Default  value is 1.0. | Long                         |
-| DEM                                           | Digital elevation model that overlaps the points to be  projected. Vertical units should be same as horizontal units, or the vertical  exaggeration will be incorrect. | Raster Dataset               |
-| Max_projection_distance                       | Distance from cross-section line within which points  will be projected. Value is in map units. | Long                         |
-| Output_feature_dataset                        | Location of output data. Suggest use of one of the  GeMS-defined feature datasets CrossSectionA, CrossSectionB, ... If  appropriate feature dataset is not present, quit and run Create New Database  tool to create empty cross-section feature datasets, which can then be copied  and pasted into the existing map geodatabase. | Feature Dataset              |
-| Output_feature_class_name                     | Name of the output featureclass. Any existing  feature class with this name will be overwritten.   Note that feature class names must  be unique within a geodatabase. This suggests that, if there may be multiple  cross sections, the name of the enclosing feature dataset should be  incorporated within the feature class name. | String                       |
-| Scratch_workspace (Optional)                  | If left blank, defaults to the output feature dataset.  Several feature classes (xxx1, xxx2, and xxx4) will be written to this  workspace and then deleted. Any existing feature classes with these names  will be deleted. | Workspace or Feature Dataset |
+| Featureclass_that_contains_cross-section_line | Line feature class that contains the cross-section line. Typically, the CartographicLines feature class within the GeologicMap feature dataset. | Feature Class                |
+| Cross-section_Label                           | One line needs to be selected from the feature class that contains cross-section lines. Selection is on the value of the "Label" field. Cross-section lines should have unique Label values. | String                       |
+| Point_class_to_be_projected                   | Point feature class that is to be projected. May be well points, OrientationPoints, or other. | Feature Class                |
+| Key_field                                     | Field in point class to be projected that serves as a primary key. If there is an _ID field in the point feature class, Key_field will be automatically reset to this _ID field. | Field                        |
+| Vertical_exaggeration                         | Desired vertical exaggeration. A real number. Default value is 1.0. | Long                         |
+| DEM                                           | Digital elevation model that overlaps the points to be projected. Vertical units should be same as horizontal units, or the vertical exaggeration will be incorrect. | Raster Dataset               |
+| Max_projection_distance                       | Distance from cross-section line within which points will be projected. Value is in map units. | Long                         |
+| Output_feature_dataset                        | Location of output data. Suggest use of one of the GeMS-defined feature datasets CrossSectionA, CrossSectionB, ... If appropriate feature dataset is not present, quit and run Create New Database tool to create empty cross-section feature datasets, which can then be copied and pasted into the existing map geodatabase. | Feature Dataset              |
+| Output_feature_class_name                     | Name of the output featureclass. Any existing feature class with this name will be overwritten. Note that feature class names must be unique within a geodatabase. This suggests that, if there may be multiple cross sections, the name of the enclosing feature dataset should be incorporated within the feature class name. | String                       |
+| Scratch_workspace (Optional)                  | If left blank, defaults to the output feature dataset. Several feature classes (xxx1, xxx2, and xxx4) will be written to this workspace and then deleted. Any existing feature classes with these names will be deleted. | Workspace or Feature Dataset |
 
 
 
-### Purge Metadata
+### <a name="PurgeMetadata"></a>Purge Metadata
 
 *[GeMS_PurgeMetadata_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_PurgeMetadata_Arc10.py)*
 
@@ -471,8 +470,8 @@ This script will leave the directory that hosts the geodatabase with amultitude 
 
 | **Parameter**               | **Explanation**                                              | **Data Type* |
 | --------------------------- | ------------------------------------------------------------ | ------------ |
-| Input_geodatabase           |                                                              | Workspace    |
-| Output_directory (Optional) | Where .xml metadata files are created. If not  specified, defaults to directory that hosts input geodatabase. | Folder       |
+| Input_geodatabase           | An existing geodatabase. May be a file (.gdb) or personal (.mdb) geodatabase. | Workspace    |
+| Output_directory (Optional) | Where .xml metadata files are created. If not specified, defaults to directory that hosts input geodatabase. | Folder       |
 
 ##### Significant dependencies
 
@@ -480,7 +479,33 @@ The USGS EGIS tools must be installed for this script to work.
 
 
 
-### Set PlotAtScale values
+### <a name="RelationshipClasses"></a>Relationship Classes
+
+*[GeMS_RelationshipClasses1_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_RelationshipClasses1_Arc10.py)*
+
+A GeMS geodatabase has numerous implicit relationships. For example, 
+
+- table DescriptionOfMapUnits references table DataSources via the DefinitionSourceID
+- table DescriptionOfMapUnits references table GeoMaterialDict via GeoMaterial
+- feature class MapUnitPolys references table DescriptionOfMapUnits via MapUnit
+- feature class MapUnitPolys references table DataSources via DataSourceID
+- feature class MapUnitPolys references table Glossary via IdentifyConfidence
+
+These relationships may be made explicit as joins or relates (which live in an .mxd document) or as relationship classes which live in the geodatabase. **Relationship Classes** creates a number (though in many cases not all useful or all possible) of relationship classes within a GeMS-style database. 
+
+Note that: 
+
+- Relationship classes are named by the referencing table and field, e.g., DMU_DefinitionSource, DMU_GeoMaterial, MUP_MapUnit, MUP_DataSource, MUP_IdentityConfidence
+- Any existing relationship class with the same name is overwritten
+- This script creates a RelationshipClasses feature dataset. If this feature dataset already exists it is overwritten. Newly-created relationship classes are NOT placed in this feature dataset, though you may do so afterwards
+
+| **Parameter**    | **Explanation**                                              | **Data Type** |
+| ---------------- | ------------------------------------------------------------ | ------------- |
+| GeMS_geodatabase | Name of geodatabase to which relationship classes will be added. Note that any existing relationship classes with the same names will be deleted. | Workspace     |
+
+
+
+### <a name="SetPlotAtScaleValues"></a>Set PlotAtScale values
 
 *[GeMS_SetPlotAtScales_Arc10.py]()*
 
@@ -490,17 +515,17 @@ Sets values of item PlotAtScale so that a definition query
 
 limits displayed features to those that can be shown without crowding at the specified map scale. Note that MapScale is the DENOMINATOR of the scale ratio; that is, PlotAtScale of 24000 means feature can be plotted without crowding at map scales of 1:24,000 and larger. 
 
-Input feature class must have PlotAtScale field. If input feature class is named "OrientationPoints", point to be plotted of a too-close pair is biased towards (a) upright or overturned bedding (not bedding without facing direction), (b) bedding (not joint, foliation, lineation, ...), and (c) lower value of OrientationConfidenceDegrees.  Large feature classes (>1,000) and large Maximum_value_of_PlotAtScale (>100,000) lead to long calculation times. A more efficient algorithm might be in order. 
+Input feature class must have PlotAtScale field. If input feature class is named "OrientationPoints", point to be plotted of a too-close pair is biased towards (a) upright or overturned bedding (not bedding without facing direction), (b) bedding (not joint, foliation, lineation, ...), and (c) lower value of OrientationConfidenceDegrees. Large feature classes (>1,000) and large Maximum_value_of_PlotAtScale (>100,000) lead to long calculation times. A more efficient algorithm might be in order. 
 
 | **Parameter**                | **Explanation**                                              | **Data Type** |
 | ---------------------------- | ------------------------------------------------------------ | ------------- |
 | Feature_class                | Must have PlotAtScale field.                                 | Feature Class |
-| Minimum_separation _(mm)     | Set this on basis of symbol diameter, in mm on  the page. For FGDC structure symbols, 8 works OK. | Double        |
-| Maximum_value_of_PlotAtScale | Large values (e.g., >100,000) with large  feature classes (e.g., > 1,000 features) can take a LONG time to  calculate. | Double        |
+| Minimum_separation _(mm)     | Set this on basis of symbol diameter, in mm on the page. For FGDC structure symbols, 8 works OK. | Double        |
+| Maximum_value_of_PlotAtScale | Large values (e.g., >100,000) with large feature classes (e.g., > 1,000 features) can take a LONG time to calculate. | Double        |
 
 
 
-### Set Symbol Values
+### <a name="SetSymbolValues"></a>Set Symbol Values
 
 *[GeMS_SetSymbols_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_SetSymbols_Arc10.py)*
 
@@ -522,28 +547,28 @@ This script calculates Symbol for feature classes ContactsAndFaults, GeologicLin
 
 Symbols are only calculated for recognized Type values. Recognized *Type* values are given in file *[Type-FgdcSymbol.txt](https://github.com/usgs/GeMS_Tools/blob/master/Resources/Type-FgdcSymbol.txt)*, which is located in the Resources folder of GeMS Tools. This file may be edited to reflect your choices for *Type* values, add additional *Type* values, or change the correlation between *Type *and symbol ID. 
 
-| **Parameter**                                            | **Explanation**                                              | **Data Type**   |
-| -------------------------------------------------------- | ------------------------------------------------------------ | --------------- |
-| Feature_dataset                                          | The feature dataset with classes  xxxContactsAndFaults, xxxGeologicLines, and xxxOrientationPoints for which Symbol values are to be calculated. xxx may be null (the GeologicMap feature  dataset), "CSA" for CrossSectionA, or similar. | Feature Dataset |
-| Map_scale_denominator                                    | Denominator of the map scale fraction. For a  1:24,000-scale map, enter 24000. | Double          |
-| Certain_to_approximate_­threshold_mm_on_map              | The value of LocationConfidenceMeters,  converted to mm on the map, at which lines change from "certain"  (continuous) to "approximate" (dashed).  If map scale denominator is 24,000 and the  certain to approximate threshold is 1.0, lines with LocationConfidenceMeters  <= 24 will have continous-line symbols. If map scale denominator is 100,000 and the certain to approximate threshold is 2.5, lines with  LocationConfidenceMeters <= 250 will have continuous-line symbols. | Double          |
-| Use_inferred_short_dash_line_­symbols                    | FGDC-STD-013-2006 defines  "approximate" (long dash) and "inferred" (short dash)  symbols and distinguishes inferred on the basis of how-located, not  how-well-located. Yet by this how-located standard (not directly observed), most geologic lines are inferred, and this is not common usage.   Check this box to use "inferred"  symbols for lines with LocationConfidenceMeters greater than a threshold  value. | Boolean         |
-| Approximate_to_inferred_­threshold_mm_on_map  (Optional) | The value of LocationConfidenceMeters,  converted to mm on the map, at which lines change from  "approximate" (long dash) to "inferred" (short dash). If  threshold is 4 and map scale denominator is 24,000, lines with  LocationConfidenceMeters > 98 will be drawn with short dashes. | Double          |
-| Use_approximate_strike-and-dip_symbols                   | Default is checked. Uncheck to avoid use of  open-center symbols for approximately-oriented bedding. | Boolean         |
-| OrientationConfidenceDegrees_­threshold                  | FGDC-STD-013-2006 describes special symbols for  some common orientation-data types to denote "when the measurement of strike and (or) dip value is approximate but the location of observation is  accurate." For these types, if OrientationConfidenceDegrees > threshold  value, the approximate symbol is assigned. | Double          |
-| Set_polygon_symbols_and_labels                           | If checked, *Symbol* and *Label* values will be  calculated for MapUnitPolys, using values from table DescriptionOfMapUnits.  Default is checked. | Boolean         |
+| **Parameter**                                           | **Explanation**                                              | **Data Type**   |
+| ------------------------------------------------------- | ------------------------------------------------------------ | --------------- |
+| Feature_dataset                                         | The feature dataset with classes xxxContactsAndFaults, xxxGeologicLines, and xxxOrientationPoints for which Symbol values are to be calculated. xxx may be null (the GeologicMap feature dataset), "CSA" for CrossSectionA, or similar. | Feature Dataset |
+| Map_scale_denominator                                   | Denominator of the map scale fraction. For a 1:24,000-scale map, enter 24000. | Double          |
+| Certain_to_approximate_­threshold_mm_on_map             | The value of LocationConfidenceMeters, converted to mm on the map, at which lines change from "certain" (continuous) to "approximate" (dashed). If map scale denominator is 24,000 and the certain to approximate threshold is 1.0, lines with LocationConfidenceMeters <= 24 will have continous-line symbols. If map scale denominator is 100,000 and the certain to approximate threshold is 2.5, lines with LocationConfidenceMeters <= 250 will have continuous-line symbols. | Double          |
+| Use_inferred_short_dash_line_­symbols                   | FGDC-STD-013-2006 defines "approximate" (long dash) and "inferred" (short dash) symbols and distinguishes inferred on the basis of how-located, not how-well-located. Yet by this how-located standard (not directly observed), most geologic lines are inferred, and this is not common usage. Check this box to use "inferred" symbols for lines with LocationConfidenceMeters greater than a threshold value. | Boolean         |
+| Approximate_to_inferred_­threshold_mm_on_map (Optional) | The value of LocationConfidenceMeters, converted to mm on the map, at which lines change from "approximate" (long dash) to "inferred" (short dash). If threshold is 4 and map scale denominator is 24,000, lines with LocationConfidenceMeters > 98 will be drawn with short dashes. | Double          |
+| Use_approximate_strike-and-dip_symbols                  | Default is checked. Uncheck to avoid use of open-center symbols for approximately-oriented bedding. | Boolean         |
+| OrientationConfidenceDegrees_­threshold                 | FGDC-STD-013-2006 describes special symbols for some common orientation-data types to denote "when the measurement of strike and (or) dip value is approximate but the location of observation is accurate." For these types, if OrientationConfidenceDegrees > threshold value, the approximate symbol is assigned. | Double          |
+| Set_polygon_symbols_and_labels                          | If checked, *Symbol* and *Label* values will be calculated for MapUnitPolys, using values from table DescriptionOfMapUnits. Default is checked. | Boolean         |
 
 
 
-### Symbol to RGB
+### <a name="SymbolToRGB"></a>Symbol to RGB
 
 *[GeMS_WPGCMYK_RGB.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_WPGCMYK_RGB.py)*
 
-Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style geodatabase. Symbol values must be present and are assumed tor eference the WPGCYMK color set, which is included in style file USGS Symbols2.style.
+Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style geodatabase. Symbol values must be present and are assumed to reference the WPGCYMK color set, which is included in style file USGS Symbols2.style.
 
-| **Parameter**     | **Explanation** | **Data Type** |
-| ----------------- | --------------- | ------------- |
-| Input_geodatabase |                 | Workspace     |
+| **Parameter**     | **Explanation**                                              | **Data Type** |
+| ----------------- | ------------------------------------------------------------ | ------------- |
+| Input_geodatabase | An existing geodatabase. May be a file (.gdb) or personal (.mdb) geodatabase. | Workspace     |
 
 ##### Significant dependencies: 
 
@@ -552,7 +577,7 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 
 
 
-### Topology Check
+### <a name="TopologyCheck"></a>Topology Check
 
 *[GeMS_TopologyCheck_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_TopologyCheck_Arc10.py)*
 
@@ -564,88 +589,152 @@ The **Nodes** and **MapUnit adjacency** modules use functions *isFault* and *isC
 
 ```python
 def isFault(lType):
-      if lType.upper().find('FAULT') > -1:
-            return True
-      else:
-            return False
+   if lType.upper().find('FAULT') > -1:
+   	  return True
+   else:
+      return False
 
  def isContact(lType):
-      lType = lType.upper()
-      if lType.find('CONTACT') > -1:
-            return True
-      elif lType.find('FAULT'):
-            return False
-      elif lType.find('SHORE') > -1 or lType.find('WATER') >-1:
-            return True
-      elif lType.find('MAP') > -1: # is map boundary?
-            return False
-      elif lType.find('GLACIER') > -1 or lType.find('SNOW') >-1 or lType.find('ICE') > -1:
-            return True
-      else:
-            return False
-
+   lType = lType.upper()
+   if lType.find('CONTACT') > -1:
+      return True
+   elif lType.find('FAULT'):
+      return False
+   elif lType.find('SHORE') > -1 or lType.find('WATER') >-1:
+      return True
+   elif lType.find('MAP') > -1: # is map boundary?
+      return False
+   elif lType.find('GLACIER') > -1 or lType.find('SNOW') >-1 or lType.find('ICE') > -1:
+      return True
+   else:
+      return False
 ```
 
-| Parameter                                                | Explanation                                                  | Data Type      |
-| -------------------------------------------------------- | ------------------------------------------------------------ | -------------- |
-| Geodatabase                                              | Input Geodatabase. Note that code was developed  with file geodatabases (.gdb) and you may encounter bugs with a personal  geodatabase (.mdb). | Workspace      |
-| Validate_topology_of_all_­feature_datasets  (Optional)   | Default is unchecked (false). Check to evaluate  topology of all feature datasets within input geodatabase.   Evaluation of a feature dataset that lacks an  identifiable *ContactsAndFaults* feature  class will trigger an error. | Boolean        |
-| Validate_topology_of_these_­feature_datasets  (Optional) | Select specific feature datasets to evaluate.  Note that if no feature datasets are selected and Validate_topology_of_all_feature_datasets is unchecked the *GeologicMap* feature dataset will be  evaluated by default.  Evaluation of a feature dataset that lacks an  identifiable *ContactsAndFaults* feature  class will trigger an error.  Checking "Validate_topology_of_all_data_sets" overrides any selection made here. | Multiple Value |
-| Line_and_polygon_topology                                | Default is checked (true). Check to create and  validate an ArcGIS topology class for each feature dataset.  See discussion below. Any identified errors are written to feature classes *errors_xxxTopology_line,  errors_xxxTopology_point*, and *errors_xxxTopology_poly*. | Boolean        |
-| Nodes                                                    | Geologic map-logic imposes another set of  topological constraints on nodes (line junctions) in the ContactsAndFaults feature class. See discussion below. | Boolean        |
-| Fault_directions                                         | Fault lines that are contiguous generally should have the  same direction. This, for example, allows thrust teeth to consistently be on  same side. Fault lines are identified with the SQL query `"TYPE" LIKE '%fault%'` Nodes where fault direction changes are written  to feature class *errors_xxxFaultDirNodes*. [See discussion below](#FaultDirection). | Boolean        |
-| MapUnit_adjacency                                        | Creates tables, in the output HTML file, of  adjacent map units for three classes of lines. [See discussion below](#MapUnitAdjacency). | Boolean        |
-| Identify_duplicate_point_­features                       | Scans each point feature class and identifies possible duplicate features. Any duplicates are listed in tables *dups_XXXXXX.* See discussion below. | Boolean        |
-| Identify_short_lines_small_­polys_and_sliver_polys       | Scans ContactsAndFaults and MapUnitPolys feature classes to identify lines that are shorter than a threshold value, polygons that are smaller than a threshold value, and polygons that have  area-circumference ratios (polygon width) that are smaller than a threshold value.  Map scale denominator (below) must be set  correctly!  Identified features are written to feature  classes *errors_xxxShortArcs*, *errors_xxxSkinnyPolys*, and *errors_xxxSmallPolys*. | Boolean        |
-| Map_scale_denominator                                    | Value used to identify too-short arcs,  too-small polys, and too-skinny polys. Integer. | Long           |
-| minimum_line_length__mm                                  | Threshold value, in millimeters at map scale,  used to identify too-short arcs. | Double         |
-| minimum_poly_area__sq_mm                                 | Threshold value, in square millimeters at map  scale, used to identify too-small polygons. | Double         |
-| minimum_poly_width__mm                                   | Threshold value, in millimeters at map scale,  used to identify sliver polygons. | Double         |
-| force_exit_with_error                                    | Default is unchecked (false). When checked, forces an error upon normal completion of script. Useful when debugging, as  it returns focus to the script window while preserving all input values. | Boolean        |
+| Parameter                                               | Explanation                                                  | Data Type      |
+| ------------------------------------------------------- | ------------------------------------------------------------ | -------------- |
+| Geodatabase                                             | Input Geodatabase. Note that code was developed with file geodatabases (.gdb) and you may encounter bugs with a personal geodatabase (.mdb). | Workspace      |
+| Validate_topology_of_all_­feature_datasets (Optional)   | Default is unchecked (false). Check to evaluate topology of all feature datasets within input geodatabase.  Evaluation of a feature dataset that lacks an identifiable *ContactsAndFaults* feature class will trigger an error. | Boolean        |
+| Validate_topology_of_these_­feature_datasets (Optional) | Select specific feature datasets to evaluate. Note that if no feature datasets are selected and Validate_topology_of_all_feature_datasets is unchecked the *GeologicMap* feature dataset will be evaluated by default. Evaluation of a feature dataset that lacks an identifiable *ContactsAndFaults* feature class will trigger an error. Checking "Validate_topology_of_all_data_sets" overrides any selection made here. | Multiple Value |
+| Line_and_polygon_topology                               | Default is checked (true). Check to create and validate an ArcGIS topology class for each feature dataset. [See discussion below](#LineAndPolygonTopology). Any identified errors are written to feature classes *errors_xxxTopology_line, errors_xxxTopology_point*, and *errors_xxxTopology_poly*. | Boolean        |
+| Nodes                                                   | Geologic map-logic imposes another set of topological constraints on nodes (line junctions) in the ContactsAndFaults feature class. [See discussion below](#Nodes). | Boolean        |
+| Fault_directions                                        | Fault lines that are contiguous generally should have the same direction. This, for example, allows thrust teeth to consistently be on same side. Fault lines are identified with the SQL query `"TYPE" LIKE '%fault%'` Nodes where fault direction changes are written to feature class *errors_xxxFaultDirNodes*. [See discussion below](#FaultDirection). | Boolean        |
+| MapUnit_adjacency                                       | Creates tables, in the output HTML file, of adjacent map units for three classes of lines. [See discussion below](#MapUnitAdjacency). | Boolean        |
+| Identify_duplicate_point_­features                      | Scans each point feature class and identifies possible duplicate features. Any duplicates are listed in tables *dups_XXXXXX.* [See discussion below](#DuplicatePointFeatures). | Boolean        |
+| Identify_short_lines_small_­polys_and_sliver_polys      | Scans ContactsAndFaults and MapUnitPolys feature classes to identify lines that are shorter than a threshold value, polygons that are smaller than a threshold value, and polygons that have area-circumference ratios (polygon width) that are smaller than a threshold value. Map scale denominator (below) must be set correctly! Identified features are written to feature classes *errors_xxxShortArcs*, *errors_xxxSkinnyPolys*, and *errors_xxxSmallPolys*. | Boolean        |
+| Map_scale_denominator                                   | Value used to identify too-short arcs, too-small polys, and too-skinny polys. Integer. | Long           |
+| minimum_line_length__mm                                 | Threshold value, in millimeters at map scale, used to identify too-short arcs. | Double         |
+| minimum_poly_area__sq_mm                                | Threshold value, in square millimeters at map scale, used to identify too-small polygons. | Double         |
+| minimum_poly_width__mm                                  | Threshold value, in millimeters at map scale, used to identify sliver polygons. | Double         |
+| force_exit_with_error                                   | Default is unchecked (false). When checked, forces an error upon normal completion of script. Useful when debugging, as it returns focus to the script window while preserving all input values. | Boolean        |
 
-##### Line and polygon topology includes the following rules
+##### <a name="LineAndPolygonTopology"></a>Line and polygon topology includes the following rules
 
-- Must Not Overlap (Line) *xxxContactsAndFaults*  
-- Must Not Self-Overlap (Line) *xxxContactsAndFaults,  xxxGeologicLines*  
-- Must Not Self-Intersect (Line) *xxxContactsAndFaults,  xxxGeologicLines* 
-- Must Be Single Part (Line*) xxxContactsAndFaults,  xxxGeologicLInes*  
-- Must Not Overlap (Area) *xxxMapUnitPolys*  
+- Must Not Overlap (Line) *xxxContactsAndFaults* 
+- Must Not Self-Overlap (Line) *xxxContactsAndFaults, xxxGeologicLines* 
+- Must Not Self-Intersect (Line) *xxxContactsAndFaults, xxxGeologicLines* 
+- Must Be Single Part (Line*) xxxContactsAndFaults, xxxGeologicLInes* 
+- Must Not Overlap (Area) *xxxMapUnitPolys* 
 - Must Not Have Gaps (Area) *xxxMapUnitPolys* 
-- Boundary Must Be Covered By (Area-Line) *xxxMapUnitPolys /  xxxContactsAndFaults*   
+- Boundary Must Be Covered By (Area-Line) *xxxMapUnitPolys / xxxContactsAndFaults*  
 
-Note the lack of a rule *Must Not Have Dangles (Line)*. This is because dangling fault lines (and dangling concealed fault or contact lines) are common in geologic  maps and are not errors. Dangling contacts (which are errors) are identified by the **Nodes** option. 
+Note the lack of a rule *Must Not Have Dangles (Line)*. This is because dangling fault lines (and dangling concealed fault or contact lines) are common in geologic maps and are not errors. Dangling contacts (which are errors) are identified by the **Nodes** option. 
 
-##### Nodes may be evaluated by the following rules
+##### <a name="Nodes"></a>Nodes may be evaluated by the following rules
 
-- More than 4 lines never join at a node.  
-- Four lines join at a node only if two opposite lines are contacts  (not concealed) and the other lines are both of the same Type and one or both  is concealed. ***This explicitly disallows the possibility of faults that do not offset contacts.***  
-- Where three lines join, either none are concealed or all are  concealed. An exception is where two of the lines are the map boundary.   
-- There should be no pseudonodes (junctions between only two lines where both lines have same values for Type, LocationConfidenceMeters, ExistenceConfidence,  IdentityConfidence, and DataSourceID). Pseudonodes where the lines are identical—i.e., the line joins itself (forming a closed loop) are OK.   
-- Nodes with one line are dangles. Dangles are permissible where the  line is a fault or the line is concealed. Note that some fault dangles are  errors.   To evaluate conformance with these rules, the  input ContactsAndFaults feature class is first planarized, that is, all lines  are broken at intersections. Nodes that do not meet these constraints are  written to output feature class *errors_xxxBadNodes*.
+- More than 4 lines never join at a node. 
+- Four lines join at a node only if two opposite lines are contacts (not concealed) and the other lines are both of the same Type and one or both is concealed. ***This explicitly disallows the possibility of faults that do not offset contacts.*** 
+- Where three lines join, either none are concealed or all are concealed. An exception is where two of the lines are the map boundary.  
+- There should be no pseudonodes (junctions between only two lines where both lines have same values for Type, LocationConfidenceMeters, ExistenceConfidence, IdentityConfidence, and DataSourceID). Pseudonodes where the lines are identical—i.e., the line joins itself (forming a closed loop) are OK.  
+- Nodes with one line are dangles. Dangles are permissible where the line is a fault or the line is concealed. Note that some fault dangles are errors.  To evaluate conformance with these rules, the input ContactsAndFaults feature class is first planarized, that is, all lines are broken at intersections. Nodes that do not meet these constraints are written to output feature class *errors_xxxBadNodes*.
 
 ##### <a name="FaultDirection"></a>Fault direction
 
-Note that this routine may not identify some direction errors  where three fault arcs meet.   Also, some changes of fault-arc direction are intentional, for example on a scissors fault where the DOWN side changes along fault strike. 
+Note that this routine may not identify some direction errors where three fault arcs meet.  Also, some changes of fault-arc direction are intentional, for example on a scissors fault where the DOWN side changes along fault strike. 
 
 ##### <a name="MapUnitAdjacency"></a>Tables of MapUnit adjacency
 
 ContactsAndFaults can be IDENTITYed with MapUnitPolys to ascertain the map units on either side. Results are displayed in tables arranged by LEFT MAP UNIT (Y axis) and RIGHT MAP UNIT (X axis). Values on each axis are sorted by DescriptionOfMapUnits.HierarchyKey. Arcs in ContactsAndFaults are divided into 3 groups and a table is written for each:
 
-- Concealed contacts and faults (*IsConcealed  = 'Y')*  
-- Contacts (not concealed) (*isContact*  and *IsConcealed = 'N*')  
-- Faults (not concealed) (*isFault*  and *IsConcealed = 'N'*)  
+- Concealed contacts and faults (*IsConcealed = 'Y')* 
+- Contacts (not concealed) (*isContact* and *IsConcealed = 'N*') 
+- Faults (not concealed) (*isFault* and *IsConcealed = 'N'*) 
 
-These tables can be useful for identifying  mis-tagged polygons and lines. In the table for **Concealed contacts and faults**, all arcs should list along the diagonal (same unit on either side). Table **Contacts (not concealed)** should have no diagonal values (no internal contacts) and significant unconformities will correspond to rows & columns with large numbers of populated cells. Table **Faults  (not concealed)** makes it easy to identify faults that cut young map units; in many cases these are likely to be digitizing errors.   
+These tables can be useful for identifying mis-tagged polygons and lines. In the table for **Concealed contacts and faults**, all arcs should list along the diagonal (same unit on either side). Table **Contacts (not concealed)** should have no diagonal values (no internal contacts) and significant unconformities will correspond to rows & columns with large numbers of populated cells. Table **Faults (not concealed)** makes it easy to identify faults that cut young map units; in many cases these are likely to be digitizing errors.  
 
-Identifying information for concealed lines  that separate polygons with different MapUnit values and non-concealed  contacts that separate polygons with identical MapUnit values is written to  HTML tables **Bad concealed contacts and  faults** and **Internal contacts**.
+Identifying information for concealed lines that separate polygons with different MapUnit values and non-concealed contacts that separate polygons with identical MapUnit values is written to HTML tables **Bad concealed contacts and faults** and **Internal contacts**.
 
-##### Duplicate point features
+##### <a name="DuplicatePointFeatures"></a>Duplicate point features
 
-Flags those features that:   
+Flags those features that:  
 
-- Have the same location, and  
-- Have the same *Type* values,  and   
-- If attributes *Azimuth* and *Inclination* are present, have the same  *Azimuth* and *Inclination* values  
+- Have the same location, and 
+- Have the same *Type* values, and  
+- If attributes *Azimuth* and *Inclination* are present, have the same *Azimuth* and *Inclination* values 
 
 Note that entries in a geochem, geochron, or sample table that represent multiple samples taken at a single locale will (incorrectly) generate errors. 
 
+
+
+### <a name="TranslateToShapefiles"></a>Translate To Shapefiles
+
+*[GeMS_TranslateToShape_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_TranslateToShape_Arc10.py)*
+
+**Translate to Shapefiles** converts a GeMS-style ArcGIS geodatabase to two shapefile packages:
+
+- OPEN--Consists of shapefiles, additional .dbf files, and pipe-delimited text files. Field renaming is documented in output file *logfile.txt*. This package will be a complete transcription of the geodatabase without loss of any information. 
+- SIMPLE--Consists of shapefiles alone. Tables Glossary, DataSources, and DescriptionOfMapUnits are joined to selected feature classes within feature dataset GeologicMap, long fields are truncated, and these feature classes are written to shapefiles. Field renaming is documented in output file *logfile.txt*. This package is a partial (incomplete) transcription of the geodatabase, but will be easier to use than the OPEN package. 
+
+Output is written to directories *DBName*-simple and *DBName*-open, where *DBName* is the name of the input geodatabase, without gdb or mdb suffix. If these directories already exist, any files within them will be deleted. 
+
+| **Parameter**     | **Explanation**                                              | **Data Type** |
+| ----------------- | ------------------------------------------------------------ | ------------- |
+| Input_geodatabase | An existing geodatabase. May be a file (.gdb) or personal (.mdb) geodatabase. | Workspace     |
+| Output_workspace  | Must be an existing folder. Output folders *DBName*-open and *DBName*-simple will be written here, as well as temporary geodatabase xx*DBName*. | Folder        |
+
+ 
+
+### <a name="ValidateDatabase"></a>Validate Database
+
+*[GeMS_ValidateDatabase_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_ValidateDatabase_Arc10.py)*
+
+**Validate Database** audits a geodatabase for conformance with the GeMS schema. Checks include:
+
+- Schema errors: 
+
+  o Are required tables, feature datasets, and feature classes present?
+
+  o Are required fields present in required and optional tables and feature classes?
+
+  o Are required fields defined properly?
+
+
+- Schema extensions: are there tables, feature datasets, feature classes or fields that are not defined by the standard?
+
+
+- Is required content present?
+- Are _ID values unique?
+- Are all Source values defined in table DataSources?
+- Are there entries in DataSources which are unused elsewhere in the database?
+- Does table Glossary contain all required definitions?
+- Are there terms in table Glossary which are unused elsewhere in the database?
+- What map units are present on the map, in DescriptionOfMapUnits, in CorrelationOfMapUnits, and cross sections? Do they all match?
+- Are there any extra units in DescriptionOfMapUnits?
+- Are HierarchyKey values in DescriptionOfMapUnits properly formatted?
+- Are there any pseudonulls (single-space values) or trailing spaces in text fields?
+
+**Validate Database** lists contents of tables DataSources, DefinitionOfMapUnits, Glossary, and (if present) MiscellaneousMapInformation in human-readable form
+
+**Validate Database** also inventories the database and reports the number of rows, fields, and field definitions for all tables and feature classes. 
+
+Output is written to file *Output_workspace*/*Input_geodatabase*_Validation.html. 
+
+For more information, check tail of file [GeMS_ValidateDatabase_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_ValidateDatabase_Arc10.py). 
+
+***If ArcMap is open, any joins--e.g., MapUnitPolys to DescriptionOfMapUnits--may need to be removed. If, when running this script from ArcMap, it fails to inventory some feature classes, try running it from ArcCatalog.*** 
+
+Note that using this script with a geodatabase with a schema that differs significantly from GeMS may not yield a useful report.
+
+| **Parameter**               | **Explanation**                                              | **Data Type** |
+| --------------------------- | ------------------------------------------------------------ | ------------- |
+| Input_geodatabase           | Can be a file geodatase (.gdb) or a personal geodatabase (.mdb).  .gdb or .mdb extension must be included. | Workspace     |
+| Output_workspace (optional) | A directory that must exist and be writable. If no directory is specified, defaults to host directory for *Input_geodatabase*. | Folder        |

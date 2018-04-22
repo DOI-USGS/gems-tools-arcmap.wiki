@@ -18,11 +18,11 @@ Formal documentation of GeMS, useful resources, and historical documents are onl
 
 [Link to ArcGIS tool interface documentation](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) and some discussion on tool use
 
-## Some common issues
+## Some common tasks
 
 Links to short discussions about common issues using GeMS and ArcGIS
 
-Configuring ArcMap
+***[Configuring ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfiguringArcMap)***
 
 Coloring map-unit polygons
 
@@ -30,11 +30,11 @@ Working with multi-attribute lines
 
 ## Learning exercises
 
-#### Translate an existing digital geologic map
+Translate an existing digital geologic map
 
-#### Transcribe an existing analog geologic map
+Transcribe an existing analog geologic map
 
-#### Make a new geologic map
+Make a new geologic map
 
 
 
