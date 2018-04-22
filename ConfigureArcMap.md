@@ -14,7 +14,7 @@ I strongly encourage you to set a significant [Sticky-move tolerance](#StickyMov
 
 Tap **Customize** on the ArcMap toolbar and select **ArcMap Options...**
 
-![1524423421129](1524423421129.png) ![image2](https://github.com/usgs/GeMS_Tools/wiki/WikiImages\1524423457124.png)
+![1524423421129](1524423421129.png) [[WikiImages\1524423457124.png]]
 
 On the **General** tab of the **ArcMap Options** window, ensure that **Make relative paths the default for new map documents** is checked. 
 
