@@ -65,13 +65,13 @@ In the Add Toolbox window, navigate to your GeMS_Tools directory
 
 and select the appropriate toolbox (.tbx) file: **GeMS_ToolsArc10.5.tbx** if you are using ArcGIS 10.5 or higher, **GeMS_ToolsArc10.tbx** if you are using Arc 10--Arc 10.4. 
 
-I then usually right-click again on an empty area of the **ArcToolbox** window and **Save Settings... To Default**. But this seems to make little difference!  I find I usually have to re-add GeMS_Tools whenever I open a new .mxd.
+I then usually right-click again on an empty area of the **ArcToolbox** window and **Save Settings... To Default**. But this seems to make little difference!  I find I usually have to re-add GeMS_Tools whenever I open an .mxd.
 
   
 
 ### <a name="Snapping"></a>Snapping
 
-Load an editable feature class, such as ContactsAndFaults. Start Editing. On the Snapping toolbar, hit the dropdown and ensure that **Use Snapping** is checked (red below). You may want to also check **Snap to Sketch** (blue below) so that single-arc loops snap to themselves.
+Load an editable feature class, such as ContactsAndFaults. Start Editing. On the Snapping toolbar, hit the dropdown and ensure that **Use Snapping** is checked (red below). You may want to also check **Snap to Sketch** (blue below) so that single-arc loops can snap to themselves.
 
 [[WikiImages/Snapping.png]]
 
