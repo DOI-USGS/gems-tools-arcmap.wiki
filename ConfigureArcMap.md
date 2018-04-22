@@ -1,7 +1,3 @@
----
-typora-copy-images-to: WikiImages
----
-
 # Configure ArcMap
 
 How you configure ArcMap is a matter of preference. Here are some of mine. 
@@ -53,9 +49,9 @@ In the **Editing Options** window, on the **General** tab, set **Sticky move tol
 
 ### Add GeMS_Tools
 
-Open the **ArcToolbox** window ![1524424514270](C:\Users\rhaugerud\Code\GeMS_Tools.wiki\WikiImages\1524424514270.png)and right-click on an empty area to ![1524424632833](C:\Users\rhaugerud\Code\GeMS_Tools.wiki\WikiImages\1524424632833.png) to bring up the Add Toolbox window. 
+Open the **ArcToolbox** window [[WikiImages/ArcToolbox.png]]and right-click on an empty area to [[WikiImages/AddToolbox.png]] to bring up the Add Toolbox window. 
 
-In the Add Toolbox window, navigate to your GeMS_Tools directory ![1524425086350](C:\Users\rhaugerud\Code\GeMS_Tools.wiki\WikiImages\1524425086350.png)
+In the Add Toolbox window, navigate to your GeMS_Tools directory [[WikiImages/AddToolboxWindow.png]]
 
 and select the appropriate toolbox (.tbx) file: **GeMS_ToolsArc10.5.tbx** if you are using ArcGIS 10.5 or higher, **GeMS_ToolsArc10.tbx** if you are using Arc 10--Arc 10.4. 
 
@@ -66,8 +62,7 @@ I then usually right-click again on an empty area of the **ArcToolbox** window a
 ### <a name="Snapping"></a>Snapping
 
 Load an editable feature class, such as ContactsAndFaults. Start Editing. On the Snapping toolbar, hit the dropdown and ensure that **Use Snapping** is checked (red below). You may want to also check **Snap to Sketch** (blue below) so that single-arc loops snap to themselves.
-
- ![1524425642933](C:\Users\rhaugerud\Code\GeMS_Tools.wiki\WikiImages\1524425642933.png)
+[[WikiImages/Snapping.png]]
 
 
 
