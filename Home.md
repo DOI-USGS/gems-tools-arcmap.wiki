@@ -1,7 +1,3 @@
-# Working with GeMS
-
-## Introduction
-
 GeMS (**Ge**ologic **M**ap **S**chema) is a draft standard for encoding a geologic map in a GIS.  
 
 GeMS is focused on the publication (transfer and archiving) of a single geologic map, as well as creation of that map.  It is not designed for the collection of field data, or for storing many maps in a single database. GeMS is intended to be sufficiently inclusive and extensible to encode the great majority of existing and future geologic maps.  
@@ -20,13 +16,11 @@ Formal documentation of GeMS, useful resources, and historical documents are onl
 
 ## Some common tasks
 
-Short discussions about common issues using GeMS and ArcGIS
-
 ***[Configure ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfigureArcMap)***
 
-Coloring map-unit polygons
+[***Work with multi-attribute lines***](https://github.com/usgs/GeMS_Tools/wiki/MultiAttributeLines)
 
-Working with multi-attribute lines
+Make and color map-unit polygons
 
 ## Learning exercises
 

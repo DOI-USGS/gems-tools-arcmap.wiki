@@ -90,15 +90,10 @@ Many geologic map database schemas have characterized features--especially lines
 might, depending on map scale and the author’s intentions, translate to 
 
 	Type="contact”
-	
 	IsConcealed="N"
-	
 	LocationConfidenceMeters=150
-	
 	ExistenceConfidence="certain"
-	
 	IdentifyConfidence="certain"
-	
 	Symbol="01.01.03"
 
 This tool simplifies the translation from such schemas into GeMS.
@@ -113,21 +108,13 @@ This tool simplifies the translation from such schemas into GeMS.
 **Attribute By Key Values** requires an accessory keyvalue file. You must create a plain-text file (use gedit, Notepad or Wordpad, save as .txt) that looks like: 
 
 	ContactsAndFaults
-	
 	LTYPE|Type|LocationConfidenceMeters| ExistenceConfidence| IdentityConfidence| Symbol
-	
 	contact|contact| 20| certain| certain| 01.01.01
-	
-	contact-approximate|contact| 150| certain| certain| 01.01.03
-	
+	contact--approximate|contact| 150| certain| certain| 01.01.03
 	…
-	
 	OrientationPoints
-	
 	STYPE|Type|LocationConfidenceMeters|OrientationConfidenceDegrees|IdentityConfidence|Symbol
-	
 	bedding|bedding| 20| 5| certain| 06.01.01
-	
 	…
 
  An [example keyvalue file](https://github.com/usgs/GeMS_Tools/blob/master/Resources/Dig24K_KeyValues.txt) is provided with the toolbox, in the folder *GeMS_Tools\Resources.* Important aspects of the keyvalue file are: 
