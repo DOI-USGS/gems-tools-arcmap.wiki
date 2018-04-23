@@ -79,7 +79,7 @@ GeMS can be used in ALA-CARTE single-attribute mode, and with later conversion t
    1. If you already have a database, but without an LTYPE attribute to ContactsAndFaults: Stop Editing, Open the ContactsAndFaults attribute table, and Add Field... LTYPE (Text, length 50) to ContactsAndFaults. 
    2. (Optional) Create a domain of LTYPE values and attach this to ContactsAndFaults field LTYPE.
 2. Create lines, setting LTYPE values as you go. Or create lines and calculate LTYPE values after the fact, selecting multiple lines and using Field Calculator.  Save. Stop Editing. 
-3. Run script [Attribute By Key Values](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#AttributeByKeyValues) (in the GeMS Tools toolbox) to translate LTYPE values into corresponding values of Type, IsConcealed, LocationConfidenceMeters, etc.
+3. Run script [Attribute By Key Values](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#attribute-by-key-values) (in the GeMS Tools toolbox) to translate LTYPE values into corresponding values of Type, IsConcealed, LocationConfidenceMeters, etc.
 4. After database is complete, delete LTYPE field, 
 
 Steps 2 and 3 may be repeated as needed. 
