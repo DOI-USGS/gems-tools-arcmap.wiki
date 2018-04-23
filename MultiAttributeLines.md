@@ -84,6 +84,8 @@ GeMS can be used in ALA-CARTE single-attribute mode, and with later conversion t
 
 Steps 2 and 3 may be repeated as needed. 
 
+*[return to top](#Top)*
+
 
 
 ### <a name="UseFeatureTemplates"></a>Use feature templates
