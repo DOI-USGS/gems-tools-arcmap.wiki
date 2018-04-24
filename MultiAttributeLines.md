@@ -1,8 +1,10 @@
-# <a name="Top"></a>Multi-Attribute Lines
 
-​Once upon a time a concealed contact was represented in a GIS as a spatial object accompanied by the single attribute: LTYPE = "contact, concealed". Now, with **[GeMS, lines have multiple attributes](#MultipleLineAttributes)**: Type = "contact", IsConcealed="Y", LocationConfidenceMeters=100, ExistenceConfidence="certain", IdentityConfidence="certain". What a pain!  [**Why change?**](#WhyChange)
 
-It is extremely helpful to [**visualize the multiple attributes of GeMS lines**](#VisualizingMultipleLineAttributes). LocationConfidenceMeters makes more sense once we see it. 
+<a name="Top"></a>
+
+Once upon a time a concealed contact was represented in a GIS as a spatial object accompanied by the single attribute: LTYPE = "contact, concealed". Now, with GeMS, **[lines have multiple attributes](#MultipleLineAttributes)**: Type = "contact", IsConcealed="Y", LocationConfidenceMeters=100, ExistenceConfidence="certain", IdentityConfidence="certain". What a pain!  [**Why change?**](#WhyChange)
+
+It is extremely helpful to [**visualize the multiple attributes of GeMS lines**](#VisualizeMultipleLineAttributes). LocationConfidenceMeters makes more sense once we see it on the map. 
 
 How do you efficiently make the multi-attribute lines recommended by the GeMS schema? Here are several possibilities, arranged from most to least desirable:
 
@@ -14,9 +16,9 @@ Now you know how to work with multi-attribute lines. [**What attribute values do
 
 
 
-### <a name="MultipleLineAttributes"></a>Line attributes in GeMS
+### <a name="MultipleLineAttributes"></a>Multiple line attributes in GeMS
 
-ContactsAndFaults attributes in GeMS were chosen to provide robust line descriptions, build on the analysis of map lines contained in *[FGDC Digital Cartographic Standard for Geologic Map Symbolization](https://ngmdb.usgs.gov/fgdc_gds/)*, and facilitate reuse of map data. 
+ContactsAndFaults attributes in GeMS were chosen to provide robust line descriptions, build on the analysis of map lines contained in *[FGDC Digital Cartographic Standard for Geologic Map Symbolization](https://ngmdb.usgs.gov/fgdc_gds/)*, and facilitate reuse of map data.  
 
 Required line attributes include:
 
@@ -29,7 +31,9 @@ Required line attributes include:
 | IdentityConfidence       | certain, questionable, unspecified                           | Values must be defined in Glossary |
 | DataSourceID             | foreign key to DataSources table                             |                                    |
 
-The three confidence attributes and *DataSourceID* are feature-level metadata. The [draft GeMS standard](https://ngmdb.usgs.gov/Info/standards/GeMS/docs/GeMSv2_draft7g_ProvisionalRelease.pdf) (pages 9-12) has an extensive discussion of such feature-level metadata.
+Selection of values for these attributes is discussed in **[Choosing GeMS ContactsAndFaults attribute values](#ChoosingAttributes)**, below.
+
+The three confidence attributes and DataSourceID are feature-level metadata. The draft GeMS standard (pages 9-12) has an extensive discussion of such feature-level metadata.
 
 *LocationConfidenceMeters* is a floating-point number because it is a real-world quantity, not because we know values to within a gnat's eyelash.  Values of LocationConfidenceMeters are recorded as floating-point numbers because they are real, measurable quantities, not because they are precisely known. Even with a factor-of-two uncertainty, author-assigned values of LocationConfidenceMeters are preferable to an unreported value or a value assigned by a third party, perhaps years after the map was made.
 
@@ -47,7 +51,7 @@ While drafting  NCGMP09, the precursor to the GeMS standard, we discussed the po
 
 ### <a name="WhyChange"></a>Why change?
 
-Paper maps are compromises founded on the limitations of the medium. Only so much information can be packed into a given space on the paper map. We simplify our knowledge of the map so that this knowledge can be portrayed on the map sheet and stored in the library.  
+Paper maps are compromises founded on the limitations of the medium. Only so much information can be packed into a given space on the paper map. We simplify our knowledge so that it can be portrayed on the map sheet and stored in the library.  
 
 With the advent of digital databases for storing map information, the space-related compromises of our analog past are no longer necessary. We can make maps that are as rich as we wish them to be. A richer set of line attributes allows us to:
 
@@ -61,19 +65,61 @@ The transition from paper to digital media does not change the fundamental chara
 
 
 
-### <a name="VisualizingMultipleLineAttributes"></a>Visualizing multiple line attributes (especially LocationConfidenceMeters)
+### <a name="VisualizeMultipleLineAttributes"></a>Visualize multiple line attributes (especially LocationConfidenceMeters)
+
+While editing a database it is convenient to visualize, atthe same time, the multiple attributes of the lines in ContactsAndFaults.   
+
+**<u>A.</u>** Open up ArcMap.  Add several instances of the ContactsAndFaults feature class to your data frame.
+
+Rename these instances to (approximately) the attributes to be visualized. Note that LocationConfidenceMeters is drawn underneath the other layers.
+
+Highlight all the newly-added layers, right-click, and GROUP the layers. Give the group a useful name, perhaps “ContactsAndFaults.” [[WikiImages/AddCAFLayers.png]]
+
+[[WikiImages/GroupCAFLayers.png]]
+
+**<u>B.</u>** Double-click on layer LocationConfidenceMeters, or right-click on it and select **Properties...** This will open the **Layer Properties** window.
+
+[[WikiImages/LocationConfidenceMetersSymbology.png]]
+
+Select the **Symbology** tab.
+
+Under **Show:** (left side of **LayerProperties** window), select **Quantities—Proportional symbols**.
+
+Set **Fields Value:** to **LocationConfidenceMeters** and **Normalization** to **none**.Set **Unit:** to **Meters**. Under **Data represents**, select the **Distance from center** radio-button.
+
+Set **Base Symbol** to a simple zero-width line. I suggest choosing white or an intermediate gray as the line color.
+
+Select the **Display** tab. At the upper left corner of the window, make sure that **Scale symbols when a reference scale is set** is not checked. Set **Transparent:** to an intermediate value (perhaps 50%). Click **OK**.
+
+**<u>C.</u>** Double-click on layer ExistenceConfidence, or right-click and select “**Properties...**”
+
+Select the **Definition Query** tab. Click on “**QueryBuilder...**” Build a query that selects **“ExistenceConfidence”<> 'certain'.**  [[WikiImages/ExistenceConfidenceNEcertain.png]]
+
+Go to the **Symbology** tab. Under **Show:**, select **Features—Single symbol**. Click on **Symbol** to bring up the Symbol Selector. Click **Edit Symbol...**. to bring up the Symbol Property Editor.  Under **Properties:** **Type:** select **Marker Line Symbol**. Click on **Symbol...** and select something simple and open—perhaps a circle. Make it 6 or 8 pts across and red. **OK** your way out.
+
+**<u>D.</u>** Repeat with the IdentityConfidence layer, but make the symbol blue. Modify the Template (in Symbol Property Editor) so that markers for the IdentityConfidence layer are not superimposed on markers for the ExistenceConfidence layer.
+
+Note that IdentityConfidence and ExistenceConfidence could also be symbolized without definition queries, using Categories—Unique values (on the Symbology tab).
 
 
 
-### <a name="ImplementSingleAttributeLines"></a>Implement single-attribute lines in GeMS
 
 
+*[return to top](#Top)*
+
+
+
+### <a name="UseFeatureTemplates"></a>Use feature templates
+
+
+
+*[return to top](#Top)*
 
 
 
 ### <a name="PopulateRunScript"></a>Populate your database with single-attribute lines and later run a script
 
-GeMS can be used in ALA-CARTE single-attribute mode, and with later conversion to multiple line attributes. Necessary steps are 
+GeMS can be used in ALACARTE single-attribute mode, and with later conversion to multiple line attributes. Necessary steps are 
 
 1. Create an empty GeMS-style geodatabase using the [Create New Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#CreateNewDatabase) script. Check the box to add LTYPE, PTTYPE, and PTYPE attributes.  
    1. If you already have a database, but without an LTYPE attribute to ContactsAndFaults: Stop Editing, Open the ContactsAndFaults attribute table, and Add Field... LTYPE (Text, length 50) to ContactsAndFaults. 
@@ -88,7 +134,11 @@ Steps 2 and 3 may be repeated as needed.
 
 
 
-### <a name="UseFeatureTemplates"></a>Use feature templates
+### <a name="ImplementSingleAttributeLines"></a>Implement single-attribute lines in GeMS
+
+
+
+*[return to top](#Top)*
 
 
 
@@ -108,7 +158,7 @@ Some scripts that operate on ContactsAndFaults parse Type values into 3 classes:
 
 This suggests that for 1:24,000 scale and larger maps, well-defined features (which geologic contacts may not be!) are located within +/- 0.02 inches. At 1:24,000 scale, this is <u>±12 m on the ground.  If lines are originally located on 1:24,000 topographic maps, they cannot be more accurate (have smaller LocationConfidenceMeters values) than this</u>.
 
-A 1956 memo from USGS Chief Geologist W.H. Bradley suggests that accurately located ('certain') features are “*located from exposures or other evidence within 1/25 inch [on the map] of their true map position*” (quoted in FGDC-STD-013-2006, p. 18). At 1:24,000 scale, this is **±24 m on the ground** and at 1:100,000 scale, ±100 m on the ground. There have been significant departures from this suggestion because of the cost of drafting dashed lines, the unreadability of maps with abundant dashed lines, and the recognition that accuracy criteria relevant to the well-exposed desert Southwest are not useful in heavily timbered, drift- or loess-covered terrain elsewhere. The resulting confusion is one of the reasons for converting to an explicit LocationConfidenceMeters attribute.
+A 1956 memo from USGS Chief Geologist W.H. Bradley suggests that accurately located ('certain') features are “*located from exposures or other evidence within 1/25 inch [on the map] of their true map position*” (quoted in FGDC-STD-013-2006, p. 18). At 1:24,000 scale, this is **±24 m on the ground**; at 1:100,000 scale, ±100 m on the ground. There have been significant departures from this suggestion because of the cost of drafting dashed lines, the unreadability of maps with abundant dashed lines, and the recognition that accuracy criteria relevant to the well-exposed desert Southwest are not useful in heavily timbered, drift- or loess-covered terrain elsewhere. The resulting confusion is one of the reasons for using an explicit LocationConfidenceMeters attribute.
 
 What values of LocationConfidenceMeters should you use? If you are translating an existing dataset, appropriate values may be identified in the accompanying metadata. If not, ask the geologist who created the dataset what values are appropriate. Or guess at appropriate values, using Bradley's ±1mm (±1/25 inch) rule, and ask the geologist to confirm them. If the geologist is not available, use your best judgment. <u>In all cases,</u> [graphic depiction of LocationConfidenceMeters values](#VisualizingMultipleLineAttributes) <u>will be helpful in evaluating your choices</u>.
 
@@ -120,13 +170,13 @@ Map boundaries are part of the ContactsAndFaults featureclass, as they participa
 
 If there is no responsible geologist to interrogate, use your judgment. You could decide that all queried lines have ExistenceConfidence =questionable, unqueried lines have ExistenceConfidence = certain, and set IdentityConfidence = unspecified for all lines. Please explain what you did in the appropriate entry in DataSources (see below). You could also provide an explanation in the formal metadata for the feature class (or report as a whole).
 
-The **DataSourceID** field intentionally has  great flexibility. At one extreme, an entire map could have one DataSources entry, e.g., “This report. Contacts, faults, and map units were established in the field, from remote sensing data, and by inference, as well as from previously-published reports and oral and written communications from colleagues. Field work and compilation were done by the authors, assistants, and several colleagues over the last two decades.”  Not very informative, but formally correct.
+The **DataSourceID** field intentionally has  great flexibility. At one extreme, a database could have one DataSources entry, e.g., “This report. Contacts, faults, and map units were established in the field, from remote sensing data, and by inference, as well as from previously-published reports and oral and written communications from colleagues. Field work and compilation were done by the authors, assistants, and several colleagues over the last two decades.”  Not very informative, but formally correct.
 
 At the other extreme, you could create a separate DataSources entry for every combination of photo pair, field traverse, and bout of compilation and interpretation. This is probably too much detail for most database users!
 
-Where you transcribe an existing map (published or manuscript) and assign LocationConfidenceMeters, ExistenceConfidence, and(or) IdentityConfidence values, this should be noted in the DataSources entry, e.g.,“Doe, J., circa 1960, Geologic map of the Somewhere Quadrangle, unpublished USGS manuscript, scale 1:24,000. Digitally transcribed in 2014 by I.M.A. Geek who, with great trepidation, assigned values of LocationConfidenceMeters, ExistenceConfidence, and IdentityConfidence.” If the map was already published and the author was available and helped assign confidence values, say so.
+Where you transcribe an existing map (published or manuscript) and assign LocationConfidenceMeters, ExistenceConfidence, and(or) IdentityConfidence values, this should be noted in the DataSources entry. For example, “Doe, J., circa 1960, Geologic map of the Somewhere Quadrangle, unpublished USGS manuscript, scale 1:24,000. Digitally transcribed in 2014 by I.M.A. Geek who, with great trepidation, assigned values of LocationConfidenceMeters, ExistenceConfidence, and IdentityConfidence.” If the author was available and helped assign confidence values, say so.
 
-**If you truly don't know what the confidence values should be**. The GeMS schema suggests that in cases where confidences are truly unknown, ExistenceConfidence and IdentityConfidence may be set to “unspecified”.  LocationConfidenceMeters may be set to -9 to indicate an absence of information. If this is a new map—i.e., the authors are available but did not help—the reviewers should crucify the authors for this.
+**If you truly don't know what the confidence values should be**. The GeMS schema suggests that in cases where confidences are truly unknown, ExistenceConfidence and IdentityConfidence may be set to “unspecified”.  LocationConfidenceMeters may be set to -9 to indicate an absence of information. If this is a new map—that is, the authors are available but did not help—the reviewers should crucify the authors for this.
 
 **If you are too important to bother with multi-attribute lines**. Stuff “contact, approximate, queried” and similar values into the Type field, with appropriate definitions in the Glossary table. Set LocationConfidenceMeters to -9, ExCon and IdCon to “unspecified”, and use an arbitrary value for IsConcealed. Set all DataSourceIDs to 'DAS1' (= 'This report'). This will be a valid GeMS-style database. The reviewers should object. Your colleagues and your dog will shun you. 
 
