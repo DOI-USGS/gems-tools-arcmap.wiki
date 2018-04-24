@@ -1,4 +1,4 @@
-GeMS (<u>Ge</u>ologic <u>**M**</u>ap <u>**S**</u>chema) is a draft standard for encoding a geologic map in a GIS.  It is the successor to the [NCGMP09v1.1 database schema](https://pubs.usgs.gov/of/2010/1335/pdf/usgs_of2010-1335_NCGMP09.pdf) published in 2010. 
+GeMS (<u>**Ge**</u>ologic <u>**M**</u>ap <u>**S**</u>chema) is a draft standard for encoding a geologic map in a GIS.  It succeeds the [NCGMP09v1.1 database schema](https://pubs.usgs.gov/of/2010/1335/pdf/usgs_of2010-1335_NCGMP09.pdf) published in 2010. 
 
 GeMS is focused on the publication (transfer and archiving) of a single geologic map, as well as creation of that map.  GeMS is intended to be sufficiently inclusive and extensible to encode the great majority of existing and future geologic maps.  
 
