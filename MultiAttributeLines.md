@@ -95,7 +95,9 @@ Select the **Display** tab. At the upper left corner of the window, make sure th
 
 **<u>C.</u>** Double-click on layer ExistenceConfidence, or right-click and select “**Properties...**”
 
-Select the **Definition Query** tab. Click on “**QueryBuilder...**” Build a query that selects **“ExistenceConfidence”<> 'certain'.**  [[WikiImages/ExistenceConfidenceNEcertain.png]]
+Select the **Definition Query** tab. Click on “**QueryBuilder...**” Build a query that selects **“ExistenceConfidence”<> 'certain'.**  
+
+[[WikiImages/ExistenceConfidenceNEcertain.png]]
 
 Go to the **Symbology** tab. Under **Show:**, select **Features—Single symbol**. Click on **Symbol** to bring up the Symbol Selector. Click **Edit Symbol...**. to bring up the Symbol Property Editor.  Under **Properties:** **Type:** select **Marker Line Symbol**. Click on **Symbol...** and select something simple and open—perhaps a circle. Make it 6 or 8 pts across and red. **OK** your way out.
 
