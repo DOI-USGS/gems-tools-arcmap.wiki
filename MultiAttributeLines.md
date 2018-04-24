@@ -115,27 +115,27 @@ Symbolization somewhat like this is embodied in the layer file [ContactsAndFault
 
 ### <a name="UseFeatureTemplates"></a>Use feature templates
 
-Specifiying values for multiple line attributes is a significant amount of work and slows the process of creating new line features. However, if you are among the many who will be content to use clusters of predefined values for the multiple line attributes of the GeMS schema, the **feature templates** available in ArcMap since version 9.3 provide a reasonably satisfactory solution to this problem. Key aspects of feature templates are (1) they provide a point-and-click digitizing menu, and (2) they specify clusters of attribute values.
+Specifying values for multiple line attributes is a significant amount of work and slows the process of creating new line features. However, if you are among the many who will be content to use clusters of predefined values for the multiple line attributes of the GeMS schema, the **feature templates** available in ArcMap since version 9.3 provide a reasonably satisfactory solution to this problem Feature templates (1) provide a point-and-click digitizing menu, and (2) can specify clusters of attribute values.
 
-While the schema allows for an infinite variety of Type and LocationConfidenceMeters values, we need not use this variety.  Eventually we hope there are digitizing interfaces that encourage and ease the use of this variety. GeMS uses multiple line attributes in part to facilitate this change.
+While the GeMS schema allows for an infinite variety of Type and LocationConfidenceMeters values, we need not use this variety.  Eventually we hope there are digitizing interfaces that encourage and ease the use of this variety. 
 
-A. Create a proxy (or key) attribute in ContactsAndFaults that will signify the clusters of attribute values. Let's call it LTYPE.  You can do this manually in ArcMap or ArcCatalog. It is also an option when using the GeMS [Create New Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#CreateNewDatabase) script.
+**A.** Create a proxy (or key) attribute in ContactsAndFaults that will signify the clusters of attribute values. Let's call it LTYPE.  You can do this manually in ArcMap or ArcCatalog. It is also an option when using the GeMS [Create New Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#CreateNewDatabase) script.
 
-B. Make a list of commonly-used clusters of values. It should be relatively short—one or two dozen clusters at most. Select names for these clusters that indicate the associated attributes and, when sorted alphabetically, produce a useful ordering. Careful use of spaces helps. See the list below.
+**B.** Make a list of commonly-used clusters of values. It should be relatively short—one or two dozen clusters at most. Select names for these clusters that indicate the associated attributes and, when sorted alphabetically, produce a useful ordering. Careful use of spaces helps. See the list below.
 
 [[WikiImages/LTYPEList.png]]
 
-C. In ArcMap, add the ContactsAndFaults layer to a mapdocument. Open **Properties...**and set symbolization to **Categories—Uniquevalues**. Set **ValueField** to LTYPE. Use **Add Values** (or **Add All Values**) to addat least one value of LTYPE to the list of symbols. **OK** out.
+**C.** In ArcMap, add the ContactsAndFaults layer to a mapdocument. Open **Properties...**and set symbolization to **Categories—Uniquevalues**. Set **ValueField** to LTYPE. Use **Add Values** (or **Add All Values**) to addat least one value of LTYPE to the list of symbols. **OK** out.
 
 *Note that this requires that you have at least one arc in the Contacts­AndFaults feature class with a defined value of LTYPE. Add a temporary arc if you need to.*
 
-D. Back at the ArcMap Table of Contents, right-click on the ContactsAndFaults layer, select **Edit Features**, **Organize Feature Templates...**.The Organize Feature Templates window will open.
+**D.** Back at the ArcMap Table of Contents, right-click on the ContactsAndFaults layer, select **Edit Features**, **Organize Feature Templates...**.The Organize Feature Templates window will open.
 
 [[WikiImages/TemplateProperties.png]]
 
 Click on **New Template** which will launch the **Create New Templates Wizard**. Ensure that the ContactsAndFaults layer is selected (and perhaps that other layers are not) and click Next>. You should see a table with one or more templates named with values of LTYPE. Click Finish, then Close.
 
-E. Back at the ArcMap Table of Contents, right-click on the ContactsAndFaults layer, and select **Edit Features >  Start Editing**. You may need to go to the Editor toolbar, click the **Editor** **▼** dropdown, and select **Editing Windows>**  **Create Features**.  This will bring up the **Create Features** window which should display the template(s) you created in step 4. 
+**E.** Back at the ArcMap Table of Contents, right-click on the ContactsAndFaults layer, and select **Edit Features >  Start Editing**. You may need to go to the Editor toolbar, click the **Editor** **▼** dropdown, and select **Editing Windows>**  **Create Features**.  This will bring up the **Create Features** window which should display the template(s) you created in step 4. 
 
 Right-click on a template and select **Properties...**. Define attribute values for this particular template. I suggest that Name: and LTYPE be identical. Leave Contacts­AndFaults_ID empty. Click **OK**.
 
