@@ -95,6 +95,10 @@ Set **Base Symbol** to a simple zero-width line. I suggest choosing white or an 
 
 Select the **Display** tab. At the upper left corner of the window, make sure that **Scale symbols when a reference scale is set** is not checked. Set **Transparent:** to an intermediate value (perhaps 50%). Click **OK**.
 
+[[WikiImages/LocConfMExample.png]]
+
+*In image above, note semi-transparent white LocationConfidenceMeters envelopes of several widths.* 
+
 **<u>C.</u>** Double-click on layer ExistenceConfidence, or right-click and select “**Properties...**”
 
 Select the **Definition Query** tab. Click on “**QueryBuilder...**” Build a query that selects **“ExistenceConfidence”<> 'certain'.**  
