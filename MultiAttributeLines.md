@@ -67,7 +67,7 @@ The transition from paper to digital media does not change the fundamental chara
 
 ### <a name="VisualizeMultipleLineAttributes"></a>Visualize multiple line attributes (especially LocationConfidenceMeters)
 
-While editing a database it is convenient to visualize, atthe same time, the multiple attributes of the lines in ContactsAndFaults.   
+While editing a database it is convenient to visualize, at the same time, the multiple attributes of the lines in ContactsAndFaults.   
 
 **<u>A.</u>** Open up ArcMap.  Add several instances of the ContactsAndFaults feature class to your data frame.
 
@@ -87,7 +87,7 @@ Select the **Symbology** tab.
 
 Under **Show:** (left side of **LayerProperties** window), select **Quantities—Proportional symbols**.
 
-Set **Fields Value:** to **LocationConfidenceMeters** and **Normalization** to **none**.Set **Unit:** to **Meters**. Under **Data represents**, select the **Distance from center** radio-button.
+Set **Fields Value:** to **LocationConfidenceMeters** and **Normalization** to **none**. Set **Unit:** to **Meters**. Under **Data represents**, select the **Distance from center** radio-button.
 
 Set **Base Symbol** to a simple zero-width line. I suggest choosing white or an intermediate gray as the line color.
 
