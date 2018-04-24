@@ -14,7 +14,7 @@ How do you efficiently make the multi-attribute lines recommended by the GeMS sc
 
 Now you know how to work with multi-attribute lines. [**What attribute values do you choose?**](#ChoosingAttributes) 
 
-[**Values of Symbol can be calculated automatically**](#CalculateSymbolValues) once values of *Type*, *IsConcealed*, *ExistenceConfidence*, *IdentityConfidence*, and *LocationConfidenceMeters* are set. If you change map scale (and thus potentially change which lines are dashed and which are continous), this calculation is easily repeated. 
+[**Values of Symbol can be calculated automatically**](#CalculateSymbolValues) once values of *Type*, *IsConcealed*, *ExistenceConfidence*, *IdentityConfidence*, and *LocationConfidenceMeters* are set. If you change map scale--and thus potentially change which lines are dashed and which are continuous--this calculation is easily repeated. 
 
 
 
@@ -180,7 +180,9 @@ Steps 2 and 3 may be repeated as needed.
 
 ### <a name="ImplementSingleAttributeLines"></a>Implement single-attribute lines in GeMS
 
-If you are too important to bother with multi-attribute lines, you can implement single-attribute lines in GeMS and produce a quasi-valid database. Stuff “contact, approximate, queried” and similar values into the Type field, with appropriate definitions in the Glossary table. Set LocationConfidenceMeters to -9, ExCon and IdCon to “unspecified”, and use an arbitrary value for IsConcealed. Set all DataSourceIDs to 'DAS1' (= 'This report'). This will be a valid GeMS-style database. The reviewers should object. Your colleagues and your dog will shun you.
+If you are too important to bother with multi-attribute lines, you can implement single-attribute lines in GeMS and produce a quasi-valid database. Stuff “contact, approximate, queried” and similar values into the Type field, with appropriate definitions in the Glossary table. Set LocationConfidenceMeters to -9, ExCon and IdCon to “unspecified”, and use an arbitrary value for IsConcealed. Set all DataSourceIDs to 'DAS1' (= 'This report'). 
+
+This will be a valid GeMS-style database. The reviewers should object. Your colleagues and your dog will shun you.
 
 *[return to top](#Top)*
 
@@ -190,7 +192,7 @@ If you are too important to bother with multi-attribute lines, you can implement
 
 Here are some strategies for choosing values of the GeMS line attributes.
 
-**Type** values are generally easy to choose. Contact,fault, thrust fault, low-angle normal fault, gradational contact, map boundary, neatline, boundary of glacier or permanent snowfield: the universe of likely values is not large. You are free to make up your own values. All values of Type must be defined in the Glossary table within the geodatabase.  
+**Type** values are generally easy to choose. Contact, fault, thrust fault, low-angle normal fault, gradational contact, map boundary, neatline, boundary of glacier or permanent snowfield: the universe of likely values is not large. You are free to make up your own values. All values of Type must be defined in the Glossary table within the geodatabase.  
 
 Some scripts that operate on ContactsAndFaults parse Type values into 3 classes: contacts, faults, and map boundary.  If your fault Types all have 'fault' in them, and the map boundary Type contains 'map' and 'boundary', there should not be a problem.
 
