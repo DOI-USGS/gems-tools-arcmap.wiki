@@ -8,7 +8,9 @@ Formal documentation of GeMS, useful resources, and historical documents are onl
 
 We assume that our readers have some familiarity with ArcGIS and geologic maps. 
 
-This wiki documents the GeMS toolset and provides guidance on the use of GeMS in ArcGIS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from the GeMS Tools toolbox documentation, a half-day short course at the Geological Society of America 2014 Annual Meeting titled *Making Digital Geologic Maps with the NCGMP09 Database Schema*, and materials used to teach the NCGMP09/GeMS schema to geologic-GIS and field-geology classes at the University of Washington.  This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel impelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  
+This wiki documents the GeMS toolset and provides guidance on the use of GeMS in ArcGIS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from the GeMS Tools toolbox documentation, a half-day short course at the Geological Society of America 2014 Annual Meeting titled *Making Digital Geologic Maps with the NCGMP09 Database Schema*, and materials used to teach the NCGMP09/GeMS schema to geologic-GIS and field-geology classes at the University of Washington.  
+
+This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel impelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  
 
 ------
 
