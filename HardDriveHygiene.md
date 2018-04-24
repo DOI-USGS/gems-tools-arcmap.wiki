@@ -6,13 +6,13 @@ Goals:
 
 3+ sorts of stuff:
 
-- Tools: GeMS_Tools directory, USGS Symbols2.style, ... *can-be-replaced*; *generic, not specific to any project*
+- Tools: GeMS_Tools directory, USGS Symbols2.style, ... *can-be-replaced*; *not specific to any project*
 - Most base-map materials: DEMs, PLSS lines, scans of topo maps, ...  *can-be-replaced*; *some specific to a particular project*; *often bulky*
 - Geology: vectors (.gdb, .shp, .e00) which incorporate lots of expensive to irreplaceable hand editing, .mxd files with carefully-worked-out symbolization, scans of field sheets, ...  *must-be-backed-up*; *specific to a particular project*
 
 Here's a suggested directory structure:
 
-```
+```python
 My_GIS_workspace/
 	Projects/
 		Suquamish/  # or whatever your project name is
@@ -50,5 +50,5 @@ Maintain at least two .mxds, one for editing and analysis and one for publicatio
 
 You may find yourself *saving as...* an .mxd to clear it of accumulated cruft. If you do this, post-pend successively higher numbers to the name (Suquamish-edit2.mxd, Suquamish-edit3.mxd, ...) and always use the one with the highest number. After a while you can delete the old, lower-number versions.
 
-Don't stuff DEMs or non-Arc objects into your vector geology .gdb directories. An exception: GeMS_Tools Create Database script places a 00logfile.txt in the .gdb and Compact and Backup has an option to write to this file.  You may want to use 00logfile.txt to supplement the minimal logging that ESRI provides. 
+Don't stuff DEMs or non-Arc objects into your vector geology .gdb directories. An exception: GeMS_Tools [Create New Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolDocumentation#create-new-database) script places 00logfile.txt in the .gdb and [Compact and Backup](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolDocumentation#compact-and-backup) has an option to write to this file. You may want to use 00logfile.txt to supplement the minimal logging that ESRI provides. 
 
