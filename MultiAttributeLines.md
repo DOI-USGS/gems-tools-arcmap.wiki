@@ -87,7 +87,7 @@ Select the **Symbology** tab.
 
 Under **Show:** (left side of **LayerProperties** window), select **Quantities—Proportional symbols**.
 
-Set **Fields Value:** to **LocationConfidenceMeters** and **Normalization** to **none**. Set **Unit:** to **Meters**. Under **Data represents**, select the **Distance from center** radio-button.
+Set **Fields Value:** to **LocationConfidenceMeters** and **Normalization** to **none**. Set **Unit:** to **Meters**. Under **Data represents**, select the **Distance from Center** radio-button.
 
 Set **Base Symbol** to a simple zero-width line. I suggest choosing white or an intermediate gray as the line color.
 
@@ -102,10 +102,6 @@ Go to the **Symbology** tab. Under **Show:**, select **Features—Single symbol*
 **<u>D.</u>** Repeat with the IdentityConfidence layer, but make the symbol blue. Modify the Template (in Symbol Property Editor) so that markers for the IdentityConfidence layer are not superimposed on markers for the ExistenceConfidence layer.
 
 Note that IdentityConfidence and ExistenceConfidence could also be symbolized without definition queries, using Categories—Unique values (on the Symbology tab).
-
-
-
-
 
 *[return to top](#Top)*
 
