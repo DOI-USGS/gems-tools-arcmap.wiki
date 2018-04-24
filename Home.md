@@ -6,7 +6,7 @@ GeMS is a standard. That is, it is a more-or-less fixed schema intended to give 
 
 Formal documentation of GeMS, useful resources, and historical documents are online at http://ngmdb.usgs.gov/Info/standards/GeMS. Comments and questions about GeMS may be directed to *gems@usgs.gov*. 
 
-This wiki documents the GeMS toolset and provides guidance on the use of GeMS in ArcGIS. It is derived from the GeMS Tools toolbox documentation, a half-day short course at the Geological Society of America 2014 Annual Meeting titled *Making Digital Geologic Maps with the NCGMP09 Database Schema*, and materials used to teach the NCGMP09/GeMS schema to geologic-GIS and field-geology classes at the University of Washington.  This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel impelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  
+This wiki documents the GeMS toolset and provides guidance on the use of GeMS in ArcGIS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from the GeMS Tools toolbox documentation, a half-day short course at the Geological Society of America 2014 Annual Meeting titled *Making Digital Geologic Maps with the NCGMP09 Database Schema*, and materials used to teach the NCGMP09/GeMS schema to geologic-GIS and field-geology classes at the University of Washington.  This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel impelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  
 
 ------
 
@@ -18,7 +18,7 @@ Any use of trade, firm, or product names is for descriptive purposes only and do
 
 ## GeMS Tools, an ArcGIS toolbox
 
-[***Link to ArcGIS tool interface documentation***](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) and some discussion on tool use
+[***Link to ArcGIS tool interface documentation***](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) with some discussion on tool use
 
 ## Some common tasks
 
