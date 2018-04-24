@@ -8,19 +8,19 @@ Formal documentation of GeMS, useful resources, and historical documents are onl
 
 We assume that readers have some familiarity with ArcGIS and geologic maps. 
 
-This wiki documents the GeMS toolset for ArcGIS and provides suggestions for the use of GeMS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from earlier documentation of the GeMS Tools toolbox (see older versions of the tools), a half-day short course *Making Digital Geologic Maps with the NCGMP09 Database Schema* at the Geological Society of America 2014 Annual Meeting, and materials used to teach the NCGMP09/GeMS schema to *GIS for the Earth Sciences* and *Field Geology* classes at the University of Washington.  
+This wiki documents the GeMS toolset for ArcGIS and provides suggestions for the use of GeMS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from earlier documentation of GeMS_Tools (see older versions of the tools), a half-day short course *Making Digital Geologic Maps with the NCGMP09 Database Schema* at the Geological Society of America 2014 Annual Meeting, and materials used to teach the NCGMP09/GeMS schema to *GIS for the Earth Sciences* and *Field Geology* classes at the University of Washington.  
 
-This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel impelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  
+This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel compelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  
 
 ## GeMS Tools, an ArcGIS toolbox
 
-[***Link to ArcGIS tool interface documentation***](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) *with some discussion on tool use*
+[***Link to ArcGIS tool interface documentation***](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation)  *With some discussion on tool use*
 
 ## Some common tasks
 
 ***[Configure ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfigureArcMap)***
 
-***[Hard-drive hygiene](https://github.com/usgs/GeMS_Tools/wiki/HardDriveHygiene)****: Recommendations on directory structure*
+***[Hard-drive hygiene](https://github.com/usgs/GeMS_Tools/wiki/HardDriveHygiene)***  *Recommendations on directory structure*
 
 [***Work with multi-attribute lines***](https://github.com/usgs/GeMS_Tools/wiki/MultiAttributeLines)
 

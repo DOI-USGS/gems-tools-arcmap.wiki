@@ -1,12 +1,15 @@
-##  GeMS Tools Documentation
-
 GeMS Tools is an ArcGIS toolbox to facilitate working with the GeMS geologic map database schema. 
 
 To obtain and install GeMS Tools, see the README file at https://github.com/usgs/GeMS_Tools. 
 
-If you see a need to correct or improve this documentation, please feel free to clone this wiki, revise it
+If you see a need to correct or improve this documentation, please feel free to edit this wiki.  
 
-When stuff doesn't work: file and directory locks, namespaces, ...
+These scripts are far from perfect.  When things fail, here are a couple of workarounds.
+
+- Check for unexpected file and directory locks.  Have you Stopped Editing?  Is there another ArcMap process lurking somewhere with a lock on your database?  Quit everything Arc, open Windows Task Manager, check for orphan ArcMap and ArcCatalog process, and restart ArcMap.
+- Some of the scripts appear to run into name-space issues that I (RH) don't understand. Quit ArcMap and try running the script from ArcCatalog.
+
+Scripts **.docx to DMU**, **Deplanarize CAF**, **DMU to .docx**, and **FGDC CSDGM2 Metadata** are particularly problematic. MapOutline doesn't handle non-NAD27/NAD83 datums well. 
 
 Here is the current tool set. Click on a tool name for documentation. 
 
@@ -77,6 +80,7 @@ Values of UnitLabl in the manuscript must be unique.
 
 
 
+
 ### <a name="AttributebyKeyValues"></a>Attribute by Key Values
 
 *[GeMS_AttributeByKeyValues_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_AttributeByKeyValues_Arc10.py)*
@@ -119,7 +123,7 @@ This tool simplifies the translation from such schemas into GeMS.
 
  An [example keyvalue file](https://github.com/usgs/GeMS_Tools/blob/master/Resources/Dig24K_KeyValues.txt) is provided with the toolbox, in the folder *GeMS_Tools\Resources.* Important aspects of the keyvalue file are: 
 
-1. It contains one or more sets of header lines, such as lines 1, 2, and 7, 8 above. Header lines come in pairs: the first line identifies a feature class within the GeologicMap feature dataset. The second line names the independent attribute within that feature class and then the dependent attributes whose values will be calculated based upon the independent attribute. 
+1. It contains one or more sets of header lines, such as lines 1, 2, and 6, 7 above. Header lines come in pairs: the first line identifies a feature class within the GeologicMap feature dataset. The second line names the independent attribute within that feature class and then the dependent attributes whose values will be calculated based upon the independent attribute. 
 2. All lines after a pair of header lines are definitions for the respective values specified in that header line, until the next pair of header lines is encountered. 
 3. Values within lines are separated by the pipe symbol (|). This permits the use of commas within values. Trailing (or leading) spaces are acceptable, but not required. 
 
@@ -177,6 +181,7 @@ This tool may take several minutes to run.
 ##### Significant dependencies 
 
 - *[GeMS_definitions.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_Definition.py)*
+
 
 
 
