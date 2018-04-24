@@ -12,7 +12,9 @@ How do you efficiently make the multi-attribute lines recommended by the GeMS sc
 2. [**Populate your database with single-attribute (e.g., LTYPE) lines, and later run a script**](#PopulateRunScript) that translates values of LTYPE into appropriate values of TYPE, IsConcealed, LocationConfidenceMeters, etc. 
 3. **Blow it off**. [Implement single-attribute lines in GeMS](#ImplementSingleAttributeLines)
 
-Now you know how to work with multi-attribute lines. [**What attribute values do you choose?**](#ChoosingAttributes)
+Now you know how to work with multi-attribute lines. [**What attribute values do you choose?**](#ChoosingAttributes) 
+
+[**Values of Symbol can be calculated automatically**](#CalculateSymbolValues) once values of *Type*, *IsConcealed*, *ExistenceConfidence*, *IdentityConfidence*, and *LocationConfidenceMeters* are set. If you change map scale (and thus potentially change which lines are dashed and which are continous), this calculation is easily repeated. 
 
 
 
@@ -141,7 +143,9 @@ Right-click on a template and select **Properties...**. Define attribute values 
 
 Note that **Drawing Symbol** cannot be changed in the Template Properties window—you have to do this at the Table of Contents or in the **Symbology** tab of the **Layer Properties** window. 
 
-Create additional templates by right-clicking on a template and selecting **Copy**. This will immediately create a new template named “Copy of <template name>”—you don't need to Paste. Repeat as needed. For each new template, right-click, select **Properties**, and edit.
+Create additional templates by right-clicking on a template and selecting **Copy**. This will immediately create a new template named “Copy of <template name>”—you don't need to Paste. Repeat as needed. For each new template, right-click, select **Properties**, and edit. 
+
+Here are the templates in [ContactsAndFaults24k.lyr](https://github.com/usgs/GeMS_Tools/blob/master/Resources/ContactsAndFaults24K.lyr):
 
 [[WikiImages/ContactsAndFaults24klyr.png]]
 
@@ -150,7 +154,7 @@ Create additional templates by right-clicking on a template and selecting **Copy
 1. Select template names carefully. ArcMap imposes an alphabetical sort. Use spaces and special characters to get the ordering you need. You may decide that values of template name and LTYPE should be different.
 2. The point-and-click Create Features interface works well with a limited number of choices. Thin your template list to only those needed for a particular digitizing project.
 3. It is useful to distinguish between editing symbolization and publication symbolization. The symbols we use for publication often aren't sufficiently distinctive for easy editing on a complex backdrop. For a given project I maintain two .mxd files, one for editing and one for the final publication graphic. In the editing .mxd, I symbolize ContactsAndFaults on LTYPE, usually combined with additional ContactsAndFaults layers symbolized on ExistenceConfidence, IdentityConfidence, and LocationConfidenceMeters. In the publication .mxd, I symbolize ContactsAndFaults on Symbol.
-4. Creating an effective set of templates takes some time. Save time by saving your completed ContactsAndFaults layer—with sublayers, symbolization, and templates—to a .lyr file. See ContactsAndFaults24K.lyr, included with GeMS_Tools. For your next project, load this .lyr file and reset the data sources.
+4. Creating an effective set of templates takes some time. Save time by saving your completed ContactsAndFaults layer—with sublayers, symbolization, and templates—to a .lyr file. See [ContactsAndFaults24K.lyr](https://github.com/usgs/GeMS_Tools/blob/master/Resources/ContactsAndFaults24K.lyr), included with GeMS_Tools. For your next project, load this .lyr file and reset the data sources.
 5. **After a line has been created, changing the value of LTYPE does not change the values of associated attributes**. This is unfortunate. If you wish to change the LTYPE (or other key value) of an already-attributed line, you must also change the value of each dependent attribute.
 
 *[return to top](#Top)*
@@ -176,7 +180,7 @@ Steps 2 and 3 may be repeated as needed.
 
 ### <a name="ImplementSingleAttributeLines"></a>Implement single-attribute lines in GeMS
 
-
+If you are too important to bother with multi-attribute lines, you can implement single-attribute lines in GeMS and produce a quasi-valid database. Stuff “contact, approximate, queried” and similar values into the Type field, with appropriate definitions in the Glossary table. Set LocationConfidenceMeters to -9, ExCon and IdCon to “unspecified”, and use an arbitrary value for IsConcealed. Set all DataSourceIDs to 'DAS1' (= 'This report'). This will be a valid GeMS-style database. The reviewers should object. Your colleagues and your dog will shun you.
 
 *[return to top](#Top)*
 
@@ -218,6 +222,16 @@ Where you transcribe an existing map (published or manuscript) and assign Locati
 
 **If you truly don't know what the confidence values should be**. The GeMS schema suggests that in cases where confidences are truly unknown, ExistenceConfidence and IdentityConfidence may be set to “unspecified”.  LocationConfidenceMeters may be set to -9 to indicate an absence of information. If this is a new map—that is, the authors are available but did not help—the reviewers should crucify the authors for this.
 
-**If you are too important to bother with multi-attribute lines**. Stuff “contact, approximate, queried” and similar values into the Type field, with appropriate definitions in the Glossary table. Set LocationConfidenceMeters to -9, ExCon and IdCon to “unspecified”, and use an arbitrary value for IsConcealed. Set all DataSourceIDs to 'DAS1' (= 'This report'). This will be a valid GeMS-style database. The reviewers should object. Your colleagues and your dog will shun you. 
+*[return to top](#Top)*
+
+
+
+### <a name="CalculateSymbolValues"></a>Calculate Symbol values
+
+Script **[Set Symbol Values](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#set-symbol-values)** takes a feature dataset, map scale, and threshold values as input and calculates Symbol for some values of Type. Use this script to avoid thumbing through the FGDC symbolization standard; also to re-set symbols when you change map scale.
+
+[[WikiImages/SetSymbolValues.png]]
+
+For the script to work there must be *a priori* knowledge of *Type* values, yet in order to provide desirable flexibility the GeMS schema does not prescribe such values. This knowledge is provided in file [Type-FgdcSymbol.txt](https://github.com/usgs/GeMS_Tools/blob/master/Resources/Type-FgdcSymbol.txt), which is located in the [Resources subdirectory of GeMS_Tools](https://github.com/usgs/GeMS_Tools/tree/master/Resources).  The Type values in this file are taken from the FGDC symbolization standard. If you choose to use a different Type value for, e.g., *rotational or scissor fault, reverse-slip offset*, edit the appropriate line of  Type-FgdcSymbol.txt, inserting your *Type* value for this concept. You may add additional lines for *Type* values that are not already present in the file. 
 
 *[return to top](#Top)*
