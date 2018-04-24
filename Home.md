@@ -1,4 +1,4 @@
-GeMS (<u>**Ge**</u>ologic <u>**M**</u>ap <u>**S**</u>chema) is a draft standard for encoding a geologic map in a GIS.  It succeeds the [NCGMP09v1.1 database schema](https://pubs.usgs.gov/of/2010/1335/pdf/usgs_of2010-1335_NCGMP09.pdf) published in 2010. 
+[GeMS](http://ngmdb.usgs.gov/Info/standards/GeMS) (<u>**Ge**</u>ologic <u>**M**</u>ap <u>**S**</u>chema) is a draft standard for encoding a geologic map in a GIS.  It succeeds the [NCGMP09v1.1 database schema](https://pubs.usgs.gov/of/2010/1335/pdf/usgs_of2010-1335_NCGMP09.pdf) published in 2010. 
 
 GeMS is focused on the publication (transfer and archiving) of a single geologic map, as well as creation of that map.  GeMS is intended to be sufficiently inclusive and extensible to encode the great majority of existing and future geologic maps.  
 
@@ -8,15 +8,19 @@ Formal documentation of GeMS, useful resources, and historical documents are onl
 
 We assume that readers have some familiarity with ArcGIS and geologic maps. 
 
-This wiki documents the GeMS toolset and provides guidance on the use of GeMS in ArcGIS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from the GeMS Tools toolbox documentation, a half-day short course at the Geological Society of America 2014 Annual Meeting titled *Making Digital Geologic Maps with the NCGMP09 Database Schema*, and materials used to teach the NCGMP09/GeMS schema to geologic-GIS and field-geology classes at the University of Washington.  
+This wiki documents the GeMS toolset for ArcGIS and provides suggestions for the use of GeMS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from earlier documentation of the GeMS Tools toolbox (see older versions of the tools), a half-day short course at the Geological Society of America 2014 Annual Meeting titled *Making Digital Geologic Maps with the NCGMP09 Database Schema*, and materials used to teach the NCGMP09/GeMS schema to GIS for the Earth Sciences and Field Geology classes at the University of Washington.  
 
-This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel impelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  GeMS Tools, an ArcGIS toolbox
+This wiki is incomplete, incompletely edited, and idiosyncratic. If you have a GitHub account and feel impelled to fix any of this, please edit this wiki! New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged.  
 
-[***Link to ArcGIS tool interface documentation***](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) with some discussion on tool use
+## GeMS Tools, an ArcGIS toolbox
+
+[***Link to ArcGIS tool interface documentation***](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation) *with some discussion on tool use*
 
 ## Some common tasks
 
 ***[Configure ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfigureArcMap)***
+
+***[Hard-drive hygiene](https://github.com/usgs/GeMS_Tools/wiki/HardDriveHygiene)****: Recommendations on directory structure*
 
 [***Work with multi-attribute lines***](https://github.com/usgs/GeMS_Tools/wiki/MultiAttributeLines)
 
@@ -24,7 +28,7 @@ Make and color map-unit polygons
 
 ## Learning exercises
 
-Make a new geologic map
+Make a new geomorphic map
 
 Translate an existing digital geologic map
 
