@@ -70,14 +70,17 @@ The transition from paper to digital media does not change the fundamental chara
 While editing a database it is convenient to visualize, atthe same time, the multiple attributes of the lines in ContactsAndFaults.   
 
 **<u>A.</u>** Open up ArcMap.  Add several instances of the ContactsAndFaults feature class to your data frame.
+
 [[WikiImages/AddCAFLayers.png]]
 
 Rename these instances to (approximately) the attributes to be visualized. Note that LocationConfidenceMeters is drawn underneath the other layers.
 
 Highlight all the newly-added layers, right-click, and GROUP the layers. Give the group a useful name, perhaps “ContactsAndFaults.” 
+
 [[WikiImages/GroupCAFLayers.png]]
 
 **<u>B.</u>** Double-click on layer LocationConfidenceMeters, or right-click on it and select **Properties...** This will open the **Layer Properties** window.
+
 [[WikiImages/LocationConfidenceMetersSymbology.png]]
 
 Select the **Symbology** tab.
