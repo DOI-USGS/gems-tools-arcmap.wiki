@@ -38,7 +38,7 @@ Transcribe an existing analog geologic map
 
 The GeMS Tools software and this wiki are preliminary or provisional and are subject to revision. They are being provided to meet the need for timely best science. The software and this wiki have not received final approval by the U.S. Geological Survey (USGS). No warranty, expressed or implied, is made by the USGS or the U.S. Government as to the functionality of the software and related material nor shall the fact of release constitute any such warranty. The software and this wiki are provided on the condition that neither the USGS nor the U.S. Government shall be held liable for any damages resulting from the authorized or unauthorized use of the software.
 
-Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government!
+Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government.
 
 
 
