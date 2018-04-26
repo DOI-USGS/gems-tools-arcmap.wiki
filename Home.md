@@ -1,8 +1,8 @@
 [GeMS](http://ngmdb.usgs.gov/Info/standards/GeMS) (<u>**Ge**</u>ologic <u>**M**</u>ap <u>**S**</u>chema) is a draft standard for encoding a geologic map in a GIS.  It succeeds the [NCGMP09v1.1 database schema](https://pubs.usgs.gov/of/2010/1335/pdf/usgs_of2010-1335_NCGMP09.pdf) published in 2010. 
 
-GeMS is focused on the publication (transfer and archiving) of a single geologic map, as well as creation of that map.  GeMS is intended to be sufficiently inclusive and extensible to encode the great majority of existing and future geologic maps.
+GeMS is focused on the publication (transfer and archiving) of a single geologic map, as well as creation of that map.  GeMS is intended to be sufficiently inclusive and extensible to encode the great majority of existing and future geologic maps.  
 
-GeMS is a standard. That is, it is a more-or-less fixed schema intended to give geologic map producers and consumers the benefit of a stable data structure, consistent naming of data elements, and uniform expectations about database content. It is of necessity both a content standard and a format (in ESRI's ArcGIS) standard. It would be good to see GeMS implemented in another GIS.
+GeMS is a standard. That is, it is a more-or-less fixed schema intended to give geologic map producers and consumers the benefit of a stable data structure, consistent naming of data elements, and uniform expectations about database content. It is of necessity both a content standard and a format (in ESRI's ArcGIS) standard. It would be good to see GeMS implemented in another GIS. 
 
 Formal documentation of GeMS, useful resources, and historical documents are online at http://ngmdb.usgs.gov/Info/standards/GeMS. Comments and questions about GeMS may be directed to *gems@usgs.gov*. 
 
@@ -28,7 +28,7 @@ Make and color map-unit polygons
 
 ## Learning exercises
 
-Make a new geomorphic map
+[Make a new geomorphic map](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap)
 
 Translate an existing digital geologic map
 
