@@ -2,6 +2,8 @@
 
 <a name="Top"></a>
 
+[TOC]
+
 Once upon a time a concealed contact was represented in a GIS as a spatial object accompanied by the single attribute: LTYPE = "contact, concealed". Now, with GeMS, **[lines have multiple attributes](#MultipleLineAttributes)**: Type = "contact", IsConcealed="Y", LocationConfidenceMeters=100, ExistenceConfidence="certain", IdentityConfidence="certain". What a pain!  [**Why change?**](#WhyChange)
 
 It is extremely helpful to [**visualize the multiple attributes of GeMS lines**](#VisualizeMultipleLineAttributes). LocationConfidenceMeters makes more sense once we see it on the map. 
