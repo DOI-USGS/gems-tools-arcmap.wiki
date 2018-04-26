@@ -105,7 +105,7 @@ If you haven't already:
    1. On the Editor toolbar, click the **Editor▼** dropdown and select **Start Editing**
    2. On the Snapping toolbar, click the **Snapping**▼ dropdown and ensure that **Snap To Sketch** is checked. **SAVE**
 
-### 5. Interpret Geomorphology
+### 5. Map geomorphology
 
 #### a.  Think
 
@@ -163,25 +163,30 @@ When you have digitized a number of contacts it is useful to check that they hav
 
 2. While you are in the early stages of developing your map, [color MapUnitPolys by categories using MapUnit](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-categories-using-mapunit)
 3. While still viewing the **Layer Properties** window for MapUnitPolys, go to the **Display** tab and set **Transparent:** to 50% 
-4. While still viewing the **Layer Properties** window, you might wish to click the **Labels** tab, check the box to **Label features in this layer**, and set **Label Field:** to MapUnit
+4. While still viewing the **Layer Properties** window, you might wish to click the **Labels** tab, check the box **Label features in this layer**, and set **Label Field:** to MapUnit
 
-*These colors and labels are convenient kludges. Eventually you will [assign Symbol values to each polygon with the Set Symbol Values script and color using these values](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-category-using-symbol). Labels will be explicitly calculated and stored, so that we add queries (“?”) to labels for polygons whose IdentityConfidence = questionable. You will get a better map graphic if you then convert these labels to annotation so that they can be precisely positioned.*
+*These colors and labels are convenient kludges. Eventually you will [assign Symbol values to each polygon with the Set Symbol Values script and color using these values](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-category-using-symbol). Labels will be explicitly calculated and stored, so that we add queries (“?”) to labels for polygons with IdentityConfidence = questionable. You will get a better map graphic if you then convert these labels to annotation so that they can be precisely positioned.*
 
-### 6. Back up database
+#### e. Save your work
 
-### 7. Populate DMU
+1. **Editor**▼> **Save Edits**
+2. **Editor**▼> **Stop Editing**
+3. **SAVE** .mxd 
+4. [Compact and back up](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#compact-and-back-up)
 
-### 8. Complete feature attributes 
+#### f. Repeat steps a-e until area is mapped
 
-### 9. Set Symbol Values
+### 6. CMU and DMU
 
-### 10. Check topology
+### 7. Check topology
 
-### 11. Complete metadata tables (use Validate Database)
+run check topology script
 
-### 12. CMU and cross sections
+fix nodes (dangles, overruns, mis-snapped), bad IsConcealed values, internal contacts, 
 
-### 13. Finalize database
+### 8. Complete metadata tables (use Validate Database)
+
+### 9. Finalize database
 
 ​	Has DMU been revised? If yes, insert new values (name, fullname, description, ...). Has unit hierarchy changed? Fix hKey values. 	
 
@@ -200,6 +205,8 @@ When you have digitized a number of contacts it is useful to check that they hav
 ​	Delete unnecessary elements
 
 ​	Validate
+
+For USGS publication: 
 
 ​	Write formal metadata
 
