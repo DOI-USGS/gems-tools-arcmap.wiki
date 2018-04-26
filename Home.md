@@ -28,7 +28,7 @@ Make and color map-unit polygons
 
 ## Learning exercises
 
-[Make a new geomorphic map](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap)
+[***Make a new geomorphic map***](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap)
 
 Translate an existing digital geologic map
 
