@@ -52,12 +52,12 @@ Check out the link above. Then decide what your file system will look like. Here
 
 #### b.   Mosaic downloaded tiles, make images
 
-1. Make a new, empty file gdb, e.g., *MyLidarData*.gdb. This .gdb should be in your Projects folder, in subfolder *ThisProject*. 
+1. Make a new, empty file .gdb, e.g., *MyLidarData*.gdb. This .gdb should be in your Projects folder, in subfolder *ThisProject* 
 
 2. Start ArcMap or ArcCatalog
 3. If download contains multiple tiles, use the ArcGIS **Mosaic to New Raster** tool, with output inside the file gdb; otherwise, copy the single tile into the file gdb. Name new bare-earth raster *myarea*_be
 
-*If you use **Mosaic to New Raster** for lidar data, be sure to set **Pixel Type (optional)** to **<u>32_BIT_FLOAT</u>**. Number of Bands should be 1. For piecing together tiles from a single survey the Mosaic Operator and Mosaic Colormap Mode can be left at default values*
+*If you use **Mosaic to New Raster** for lidar data, be sure to set **Pixel Type (optional)** to **<u>32_BIT_FLOAT</u>**. Number of Bands should be 1. When piecing together tiles from a single survey the Mosaic Operator and Mosaic Colormap Mode can be left at default values*
 
 4. When you have successfully moved/merged the tile(s) from your lidar download into a file geodatabase, delete the zip file and the directory you unzipped it to 
 5. Using ArcGIS Hillshade command, make 3 hillshades:  myarea_be_ne, myarea_be_nw, myarea_be_v10. Put them all within *MyLidarData*.gdb
@@ -70,11 +70,11 @@ Check out the link above. Then decide what your file system will look like. Here
 
 ### 3. Download and install GeMS Tools
 
-If you haven't already, 
+If you haven't already: 
 
 1. Go to <https://github.com/usgs/GeMS_Tools>  
 
-2. Partway down left side of page, find button that says “Branch: master”.  Tap the button, select the Tags tab, and select “06Jan2018” (or the most recent tag). The button should now say “Tag: 06Jan2018 v”
+2. Partway down left side of page, find button that says “Branch: master”.  Tap the button, select the Tags tab, and select “06Jan2018” (or the most recent tag). The button should now say “Tag: 06Jan2018”
 
 3. At the right side of the page, find the green “Clone or download” button. Tap it, and select “Download ZIP”
 
@@ -84,13 +84,13 @@ If you haven't already,
 ### 4. Start ArcMap 
 
 1. Add the lidar bare-earth DEM and the derivative images you made to the map composition.  Turn off all of the layers except a NE or NW hillshade.  **SAVE** the map composition into your ThisProject folder. Name might be ThisProject-edit.mxd
-2. [Configure ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfigureArcMap). Note that you won't be able to set Snap-to-sketch until you have added a line feature class. 
+2. [Configure ArcMap](https://github.com/usgs/GeMS_Tools/wiki/ConfigureArcMap). Note that you won't be able to set Snap-to-sketch until you have added a line feature class to your map composition
 
 3. Open the ArcToolbox window. If **GeMS Tools** is not listed, [add the GeMS_Tools toolbox](https://github.com/usgs/GeMS_Tools/wiki/ConfigureArcMap#add-gems_tools)
 
 4. Expand **GeMS Tools** and make an empty GeMS-style database with the [Create New Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#create-new-database) script
    1. Output workspace is your ThisProject folder. Name of new geodatabase could be ThisProject.gdb  
-   2. For Spatial Reference System, click the select folder icon at right, open Layers, and take the option presented (which will be the Spatial Reference System for your lidar DEM and derivatives)
+   2. For Spatial Reference System, click the select folder icon at right, open **Layers**, and take the option presented (which will be the Spatial Reference System for your lidar DEM and derivatives)
    3. Check the following optional elements: CorrelationOfMapUnits, MiscellaneousMapInformation
    4. Ensure that **Add fields for cartographic representations** is unchecked 
    5. Check **Add LTYPE and PTTYPE**
@@ -109,17 +109,17 @@ If you haven't already,
 
 #### a.  Think
 
-What are your map units? Make a list of geomorphic surface types (for example, glaciated surface, hillslope, alluvial flat). This list may grow as you explore the DEM. As you map, you should discover that you can subdivide some surface types (especially alluvial flats) on the basis of cross-cutting relations and elevation differences that require different ages for different instances of the same surface type. For example, old alluvial flat, young alluvial flat, younger alluvial flat.
+What are your map units? Make a list of geomorphic surface types (for example, glaciated surface, hillslope, alluvial flat). This list may grow as you explore the DEM. As you map, you may discover that you can subdivide some surface types (especially alluvial flats) on the basis of cross-cutting relations and elevation differences that require different ages for different instances of the same surface type. For example, old alluvial flat, young alluvial flat, younger alluvial flat.
 
-How well can you locate contacts that separate different surface types? Most such contacts are breaks in slope and, where not rounded by subsequent history, can be located within a few raster cells, commonly within 3-5 meters. Poor DEM quality or human modification may obscure some contacts, decreasing the accuracy of location. Some contacts are subtle textural changes, or hard-to-define boundaries between assemblages of features (a worst case: ice melt-out terrain adjacent to landslide), and locational error will be greater. In this landscape, with this excellent DEM, the most significant limit to the accuracy of your map is likely to be the care with which you digitize boundaries. 
+How well can you locate contacts that separate different surface types? Most such contacts are breaks in slope and, where not rounded by subsequent history, can be located within a few raster cells, commonly within 3-5 meters. Poor DEM quality or human modification may obscure some contacts, decreasing the accuracy of location. Some contacts are subtle textural changes, or hard-to-define boundaries between assemblages of features (a worst case: ice melt-out terrain adjacent to landslide), and locational error will be greater. In this landscape, with an excellent lidar DEM, the most significant limit to the accuracy of your map is likely to be the care with which you digitize boundaries. 
 
-Human-modified surfaces are (for this exercise) generally uninteresting. You should attempt see through such modifications and map the surface before humans modified it. If there are areas where you cannot see through human modification, map “modified ground”. There will be small areas that are dominated by artifacts in the lidar DEM—mostly ‘crystal forest’ that is the result of very dense vegetation, very few ground returns, and inaccurate discrimination of ground and vegetation returns. You should attempt to ignore such artifacts.
+Human-modified surfaces are (for this exercise) generally uninteresting. Try to see through such modifications and map the surface before humans modified it. If there are areas where you cannot see through human modification, map “modified ground”. There will be small areas that are dominated by artifacts in the lidar DEM—mostly ‘crystal forest’ that is the result of very dense vegetation, very few ground returns, and inaccurate discrimination of ground and vegetation returns. Try to ignore such artifacts.
 
 #### b. Digitize contacts
 
 Your task is to outline the map area and divide it into areas that will become map-unit polygons. You need not digitize all contacts at once. It is quite reasonable to digitize part of the map, check topology, make and color polygons, and then return to digitize more contacts. 
 
-1. If you are not already in edit mode in the GeologicMap feature dataset, go to the Table of Contents pane, right-click on ContactsAndFaults24K--LTYPE and select **Edit Features** > **Start editing**. 
+1. If you are not already in edit mode in the GeologicMap feature dataset, go to the **Table of Contents** pane, right-click on ContactsAndFaults24K--LTYPE and select **Edit Features** > **Start editing**. 
 
 2. On the toolbar, click the **Editor▼**  dropdown and select **Editing Windows** > **Create Features** 
 
@@ -133,7 +133,7 @@ Your task is to outline the map area and divide it into areas that will become m
 6.  As you work, note whether the width of the grey LocationConfidenceMeters envelope is appropriate.  If not, 
     1.  Right-click on the arc, select **Attributes…**, and change the value of LocationConfidenceMeters
     2.  Next time, select a more appropriate feature template
-7.   **Editor▼** / **Save Edits** frequently
+7.   **Editor▼** > **Save Edits** frequently
 
 #### c.  Check topology
 
@@ -150,7 +150,7 @@ When you have digitized a number of contacts it is useful to check that they hav
 
 
 3.  If you are not already in Edit mode: In **Table of Contents** pane, right-click on ContactsAndFaults24K--LTYPE and select **Edit Features** > **Start Editing**
-4.  Pan and zoom around looking for topology errors, or use the Error Inspector window, available on the Topology toolbar. Fix any errors
+4.  Pan and zoom around looking for topology errors, or use the Error Inspector window, available on the Topology toolbar. Fix any errors, especially dangles, that will interfere with building polygons. **Editor**▼> **Save Edits**
 
 #### d. Make and color polygons
 
@@ -161,8 +161,8 @@ When you have digitized a number of contacts it is useful to check that they hav
     4.  If necessary, select and delete duplicate polygons
     5.  Select each newly-created polygon, right-click and select **Attributes...**, and type in a value for MapUnit. This will be a short (1-4 character) tag that identifies the map unit (e.g., modified land = m, hillslope = h, alluvial flat = al, ...). If you are uncertain about the identity of the polygon (e.g., it <u>might</u> be a landslide), enter "uncertain" as a value for IdentityConfidence. If you are certain, leave this value blank. 
 
-2. While you are in the early stages of developing your map, [color MapUnitPolys by category using MapUnit](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-category-using-mapunit)
-3. While still viewing the **Layer Properties** window for MapUnitPolys, go to the **Display** tab and set Transparent: to 50% 
+2. While you are in the early stages of developing your map, [color MapUnitPolys by categories using MapUnit](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-categories-using-mapunit)
+3. While still viewing the **Layer Properties** window for MapUnitPolys, go to the **Display** tab and set **Transparent:** to 50% 
 4. While still viewing the **Layer Properties** window, you might wish to click the **Labels** tab, check the box to **Label features in this layer**, and set **Label Field:** to MapUnit
 
 *These colors and labels are convenient kludges. Eventually you will [assign Symbol values to each polygon with the Set Symbol Values script and color using these values](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-category-using-symbol). Labels will be explicitly calculated and stored, so that we add queries (“?”) to labels for polygons whose IdentityConfidence = questionable. You will get a better map graphic if you then convert these labels to annotation so that they can be precisely positioned.*

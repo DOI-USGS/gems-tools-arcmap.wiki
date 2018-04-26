@@ -28,7 +28,7 @@ No experience.  Need a topology / shared editing to ensure no overlaps and coinc
 
 ### Color polygons
 
-##### Color by category using MapUnit
+##### Color by categories using MapUnit
 
 Type in MapUnit value (also Symbol, IdentityConfidence). May also attach a domain to MapUnit, use drop-down list (no typing mistakes, no new units, slow interface)
 
