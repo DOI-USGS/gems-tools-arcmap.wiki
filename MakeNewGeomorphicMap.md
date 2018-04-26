@@ -30,15 +30,15 @@ A geomorphic map shows the distribution of surfaces that form the upper bound of
 
 Check out the link above. Then decide what your file system will look like. Here's one possibility:
 
-`MyFileSystem/`
-
-​	`Projects/`
-
-​		`ThisProject/`
-
-​	`Resources/`
-
-​		`GeMS_Tools/`
+```
+    MyFileSystem/
+​	Projects/
+​            ThisProject/
+            AnotherProject/
+        Resources/
+ ​	    GeMS_Tools/
+            DEM_Library/
+```
 
 ### 2. Download lidar DEM and make derivative images
 
