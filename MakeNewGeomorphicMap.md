@@ -165,14 +165,14 @@ When you have digitized a number of contacts it is useful to check that they hav
 3. While still viewing the **Layer Properties** window for MapUnitPolys, go to the **Display** tab and set **Transparent:** to 50% 
 4. While still viewing the **Layer Properties** window, you might wish to click the **Labels** tab, check the box **Label features in this layer**, and set **Label Field:** to MapUnit
 
-*These colors and labels are convenient kludges. Eventually you will [assign Symbol values to each polygon with the Set Symbol Values script and color using these values](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-category-using-symbol). Labels will be explicitly calculated and stored, so that we add queries (“?”) to labels for polygons with IdentityConfidence = questionable. You will get a better map graphic if you then convert these labels to annotation so that they can be precisely positioned.*
+*These colors and labels are convenient kludges. Eventually you will [assign Symbol values to each polygon with the Set Symbol Values script and color using these values](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#match-symbol-to-style). Labels will be explicitly calculated and stored, so that we add queries (“?”) to labels for polygons with IdentityConfidence = questionable. You will get a better map graphic if you then convert these labels to annotation so that they can be precisely positioned.*
 
 #### e. Save your work
 
 1. **Editor**▼> **Save Edits**
 2. **Editor**▼> **Stop Editing**
 3. **SAVE** .mxd 
-4. [Compact and back up](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#compact-and-back-up)
+4. [Compact and back up](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#compact-and-back-up)
 
 #### f. Repeat steps a-e until area is mapped
 

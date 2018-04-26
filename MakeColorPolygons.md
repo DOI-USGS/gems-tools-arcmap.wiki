@@ -28,7 +28,7 @@ No experience.  Need a topology / shared editing to ensure no overlaps and coinc
 
 ### Color polygons
 
-##### Color by categories using MapUnit
+##### Color by Categories using MapUnit
 
 Type in MapUnit value (also Symbol, IdentityConfidence). May also attach a domain to MapUnit, use drop-down list (no typing mistakes, no new units, slow interface)
 
@@ -44,13 +44,13 @@ Type in MapUnit value (also Symbol, IdentityConfidence). May also attach a domai
 
 ​                                                          vi.     Adjust colors (double-click on each color box) as appropriate. 
 
-##### Color by Category using Symbol
+##### Match Symbol to style
 
 Run Set Symbol Values (must have partial DMU)
 
 Set layer symbolization
 
-##### Merge with an existing non-adjacent polygon and split
+##### Merge new polygon with existing non-adjacent polygon and explode
 
 ### What is the DataSourceID for a polygon?
 
