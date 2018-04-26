@@ -212,7 +212,7 @@ A 1956 memo from USGS Chief Geologist W.H. Bradley suggests that accurately loca
 
 What values of LocationConfidenceMeters should you use? If you are translating an existing dataset, appropriate values may be identified in the accompanying metadata. If not, ask the geologist who created the dataset what values are appropriate. Or guess at appropriate values, using Bradley's ±1mm (±1/25 inch) rule, and ask the geologist to confirm them. If the geologist is not available, use your best judgment. <u>In all cases,</u> [graphic depiction of LocationConfidenceMeters values](#VisualizingMultipleLineAttributes) <u>will be helpful in evaluating your choices</u>.
 
-<blockquote>Even with a factor-of-two uncertainty, author-assigned values of LocationConfidence­Meters are preferable to an unreported value or a value assigned by a third party, perhaps years after the map was made. --  *[GeMS (Geologic Map Schema)—a standard format for digital publication of geologic maps](https://ngmdb.usgs.gov/Info/standards/GeMS/docs/GeMSv2_draft7g_ProvisionalRelease.pdf), p. 11*<*blockquote>
+<blockquote>Even with a factor-of-two uncertainty, author-assigned values of LocationConfidence­Meters are preferable to an unreported value or a value assigned by a third party, perhaps years after the map was made. --  *[GeMS (Geologic Map Schema)—a standard format for digital publication of geologic maps](https://ngmdb.usgs.gov/Info/standards/GeMS/docs/GeMSv2_draft7g_ProvisionalRelease.pdf), p. 11**</blockquote>
 
 Map boundaries are part of the ContactsAndFaults featureclass, as they participate in the map topology, but they usually do not correspond to locatable real-world features. Set their LocationConfidenceMeters to 0.
 
