@@ -6,7 +6,7 @@ GeMS is a standard. That is, it is a more-or-less fixed schema intended to give 
 
 Formal documentation of GeMS, useful resources, and historical documents are online at http://ngmdb.usgs.gov/Info/standards/GeMS. Comments and questions about GeMS may be directed to *gems@usgs.gov*. 
 
-We assume that readers have some familiarity with ArcGIS and geologic maps. 
+We assume that readers have some familiarity with ArcGIS and geologic maps.
 
 This wiki documents the GeMS toolset for ArcGIS and provides suggestions for the use of GeMS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from earlier documentation of GeMS_Tools (see older versions of the tools), a half-day short course *Making Digital Geologic Maps with the NCGMP09 Database Schema* at the Geological Society of America 2014 Annual Meeting, and materials used to teach the NCGMP09/GeMS schema to *GIS for the Earth Sciences* and *Field Geology* classes at the University of Washington.  
 
@@ -38,7 +38,7 @@ Transcribe an existing analog geologic map
 
 The GeMS Tools software and this wiki are preliminary or provisional and are subject to revision. They are being provided to meet the need for timely best science. The software and this wiki have not received final approval by the U.S. Geological Survey (USGS). No warranty, expressed or implied, is made by the USGS or the U.S. Government as to the functionality of the software and related material nor shall the fact of release constitute any such warranty. The software and this wiki are provided on the condition that neither the USGS nor the U.S. Government shall be held liable for any damages resulting from the authorized or unauthorized use of the software.
 
-Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government.
+Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government!
 
 
 
