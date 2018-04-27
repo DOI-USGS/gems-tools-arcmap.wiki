@@ -8,9 +8,9 @@ Formal documentation of GeMS, useful resources, and historical documents are onl
 
 We assume that readers have some familiarity with ArcGIS and geologic maps.
 
-This wiki documents the GeMS toolset for ArcGIS and provides suggestions for the use of GeMS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from earlier documentation of GeMS_Tools (see older versions of the tools), a half-day short course *Making Digital Geologic Maps with the NCGMP09 Database Schema* at the Geological Society of America 2014 Annual Meeting, and materials used to teach the NCGMP09/GeMS schema to *GIS for the Earth Sciences* and *Field Geology* classes at the University of Washington.  
+This wiki documents the GeMS toolset for ArcGIS and makes suggestions for the use of GeMS. It is being developed for a 1-day workshop *Implementation of the GeMS database schema for geologic maps*, to be offered at the [May 2018 Digital Mapping Techniques meeting in Lexington, Kentucky](http://kgs.uky.edu/kgsweb/dmt18/index.htm). The wiki is derived from earlier documentation of GeMS_Tools (see older versions of the tools), a half-day short course *Making Digital Geologic Maps with the NCGMP09 Database Schema* at the Geological Society of America 2014 Annual Meeting, and materials used to teach the NCGMP09/GeMS schema to *GIS for the Earth Sciences* and *Field Geology* classes at the University of Washington.  
 
-This wiki is incomplete, incompletely edited, and idiosyncratic. If you feel compelled to fix any of this, please suggest changes! [Raise an issue](https://github.com/usgs/GeMS_Tools/issues/). Or fork the wiki, edit your version, and initiate a pull request. New pages, linked to this one, that describe how you accomplish a GeMS-related task are particularly encouraged. 
+This wiki is incomplete, incompletely edited, and idiosyncratic. If you feel compelled to fix any of this, please suggest changes! [Raise an issue](https://github.com/usgs/GeMS_Tools/issues/). Or clone the wiki, edit your version, zip up your new and(or) revised files, and send them to gems@usgs.gov with a note that briefly explains what you have done. New pages that describe how you accomplish a GeMS-related task are particularly encouraged. 
 
 ## GeMS Tools, an ArcGIS toolbox
 
@@ -25,6 +25,8 @@ This wiki is incomplete, incompletely edited, and idiosyncratic. If you feel com
 [***Work with multi-attribute lines***](https://github.com/usgs/GeMS_Tools/wiki/MultiAttributeLines)
 
 Make and color map-unit polygons
+
+[***Create CMU and DMU***](https://github.com/usgs/GeMS_Tools/wiki/CMUandDMU)
 
 ## Learning exercises
 
