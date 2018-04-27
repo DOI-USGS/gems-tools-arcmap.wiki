@@ -14,7 +14,7 @@ GeMS requires that the CMU and DMU be captured in the database report.
 
 ### CMU
 
-[[https://github.com/usgs/GeMS_Tools/wiki/WikiImages/CMUUSGSI2744.png]]
+[[/WikiImages/CMUUSGSI2744.png]]
 
 The CMU is fundamentally graphic. It may be created in Illustrator or Paint and stored as a PDF, PNG, or other variety of image file. GeMS allows this. GeMS also provides for representation of the CMU as a feature dataset within the map database. This facilitates consistent symbolization (same unit colors in CMU and map).  
 
