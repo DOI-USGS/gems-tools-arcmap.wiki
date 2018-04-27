@@ -42,7 +42,7 @@ Type in MapUnit value (also Symbol, IdentityConfidence). May also attach a domai
 
 ​                                                            v.     Add All Values 
 
-​                                                          vi.     Adjust colors (double-click on each color box) as appropriate. 
+​                                                          vi.     Adjust colors (double-click on each color box) as appropriate. Best to use fill colors without a border: select border, set width to 0.0 and color to No Color
 
 ##### Match Symbol to style
 

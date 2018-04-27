@@ -178,6 +178,12 @@ When you have digitized a number of contacts it is useful to check that they hav
 
 ### 6. CMU and DMU
 
+What are your map units? What are their relations to each other, by age, facies, or otherwise? 
+
+Before you can check the details of map topology (beyond what ArcGIS can natively do) or set final map-unit symbolization and labels it helps to at least partly complete the DescriptionOfMapUnits table (DMU). The CorrelationOfMapUnits diagram (CMU), represented in GeMS as a separate feature dataset, corresponds closely to the DMU; most of us find it easier to sketch out the CMU before tackling the DMU. 
+
+[Follow this link](https://github.com/usgs/GeMS_Tools/wiki/CMUandDMU). 
+
 ### 7. Check topology
 
 run check topology script

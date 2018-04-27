@@ -189,9 +189,9 @@ This tool may take several minutes to run.
 
 *[GeMS_Deplanarize_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_Deplanarize_Arc10.py)*
 
-**Deplanarize CAF** removes excess nodes from arcs in the ContactsAndFaults feature class of the GeologicMaps feature dataset of a GeMS-style geodatabase. *Note: This script has not been extensively tested. PLEASE back up your geodatabase before running this script. Examine the results for correctness.*
+**Deplanarize CAF** removes excess nodes from arcs in the ContactsAndFaults feature class of the GeologicMaps feature dataset of a GeMS-style geodatabase. *Note: This script has not been extensively tested. PLEASE back up your geodatabase before running it. Examine the results for correctness.*
 
-Arcs are IDENTITYed with MapUnitPolys to ascertain their bounding MapUnits. If 2 arcs meet at a node and have identical values for attributes Type, IsConcealed, ExistenceConfidence, IdentityConfidence, LocationConfidenceMeters, DataSourceID, Label, and Notes, they are merged. If 3 arcs meet at a node, the HierarchyKey values of the bounding map units are used to determine which pair of arcs bound the youngest polygon and thus should be continuous across that node if their values of attributes Type, IsConcealed, ExistenceConfidence, IdentityConfidence, LocationConfidenceMeters, DataSourceID, Label, and Notes are identical. If 4 arcs meet at a node, one of the arcs should be IsConcealed = 'Y'. The remaining 3 arcs are then treated as a 3-arc node.
+Arcs are IDENTITYed with MapUnitPolys to ascertain their bounding MapUnits. Arc-end points are created, labeled with XY, and sorted by XY to identify nodes. If 2 arcs meet at a node and have identical values for attributes Type, IsConcealed, ExistenceConfidence, IdentityConfidence, LocationConfidenceMeters, DataSourceID, Label, and Notes, they are merged. If 3 arcs meet at a node, the HierarchyKey values of the bounding map units are used to determine which pair of arcs bound the youngest polygon and thus should be continuous across that node if their values of attributes Type, IsConcealed, ExistenceConfidence, IdentityConfidence, LocationConfidenceMeters, DataSourceID, Label, and Notes are identical. If 4 arcs meet at a node, one of the arcs should be IsConcealed = 'Y'. The remaining 3 arcs are then treated as a 3-arc node.
 
 Input geodatabase is assumed to have a GeologicMap feature dataset that contains feature classes ContactAndFaults and MapUnitPolys and a DescriptionOfMapUnits table. 
 
@@ -549,6 +549,10 @@ Symbols are only calculated for recognized Type values. Recognized *Type* values
 | Use_approximate_strike-and-dip_symbols                  | Default is checked. Uncheck to avoid use of open-center symbols for approximately-oriented bedding. | Boolean         |
 | OrientationConfidenceDegrees_­threshold                 | FGDC-STD-013-2006 describes special symbols for some common orientation-data types to denote "when the measurement of strike and (or) dip value is approximate but the location of observation is accurate." For these types, if OrientationConfidenceDegrees > threshold value, the approximate symbol is assigned. | Double          |
 | Set_polygon_symbols_and_labels                          | If checked, *Symbol* and *Label* values will be calculated for MapUnitPolys, using values from table DescriptionOfMapUnits. Default is checked. | Boolean         |
+
+##### Significant dependencies
+
+If you check **Set_polygon_symbols_and_labels** there must be a *DescriptionOfMapUnits* table with rows for each map unit AND with values, for each map unit, of *MapUnit*, *IdentityConfidence*, *Symbol*, and *Label*.
 
 
 
