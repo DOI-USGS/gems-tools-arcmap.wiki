@@ -77,18 +77,18 @@ Open water
 
 The corresponding DMU table will have 6 rows: 
 
-| MapUnit    | Label      | Name                 | Description                                | HierarchyKey | Symbol     |
-| ---------- | ---------- | -------------------- | ------------------------------------------ | ------------ | ---------- |
-| &ltnull&gt | &ltnull&gt | Holocene Surfaces    | &ltnull&gt                                 | 1            | &ltnull&gt |
-| al         | al         | Alluvial flat        | Description of alluvial flat  map unit…    | 1-1          | 172        |
-| ls         | ls         | Landslide            | Description of landslide map  unit…        | 1-2          | 291        |
-| &ltnull&gt | &ltnull&gt | Pleistocene Surfaces | &ltnull&gt                                 | 2            | &ltnull&gt |
-| gu         | gu         | Glaciated upland     | Description of glaciated  upland map unit… | 2-1          | 606        |
-| wtr        | &ltnull&gt | Open water           | Description of open water unit...          | 3            | 411        |
+| MapUnit      | Label        | Name                 | Description                                | HierarchyKey | Symbol       |
+| ------------ | ------------ | -------------------- | ------------------------------------------ | ------------ | ------------ |
+| &lt;null&gt; | &lt;null&gt; | Holocene Surfaces    | &lt;null&gt;                               | 1            | &lt;null&gt; |
+| al           | al           | Alluvial flat        | Description of alluvial flat  map unit…    | 1-1          | 172          |
+| ls           | ls           | Landslide            | Description of landslide map  unit…        | 1-2          | 291          |
+| &lt;null&gt; | &lt;null&gt; | Pleistocene Surfaces | &lt;null&gt;                               | 2            | &lt;null&gt; |
+| gu           | gu           | Glaciated upland     | Description of glaciated  upland map unit… | 2-1          | 606          |
+| wtr          | &lt;null&gt; | Open water           | Description of open water unit...          | 3            | 411          |
 
 Note the absence of **MapUnit**, **Label**, and **Symbol** values for the headings (Holocene Surfaces, Pleistocene Surfaces). 
 
-**Label** is almost the same as MapUnit—but it is convenient to have a plain-ASCII identifier for map units, whereas some of our map units (probably none on this map) we choose to label with special non-ASCII characters in a [custom font](https://pubs.usgs.gov/tm/2006/11A02/FGDCgeostdTM11A2web_Sec32.pdf) ([download the font here](https://pubs.usgs.gov/tm/2006/11A02/fonts/FGDCGeoAge_win_unix.zip)), such as ^ to indicate the run-together TR that we use for Triassic. Label is a place to store these ASCII string that creates these non-ASCII values, if they are present. Headings, which are not labelled on the map as there do not have corresponding polys, and open water, which by tradition we do not label, have Label = &ltnull&gt. 
+**Label** is almost the same as MapUnit—but it is convenient to have a plain-ASCII identifier for map units, whereas some of our map units (probably none on this map) we choose to label with special non-ASCII characters in a [custom font](https://pubs.usgs.gov/tm/2006/11A02/FGDCgeostdTM11A2web_Sec32.pdf) ([download the font here](https://pubs.usgs.gov/tm/2006/11A02/fonts/FGDCGeoAge_win_unix.zip)), such as ^ to indicate the run-together TR that we use for Triassic. Label is a place to store these ASCII string that creates these non-ASCII values, if they are present. Headings, which are not labelled on the map as there do not have corresponding polys, and open water, which by tradition we do not label, have Label = &lt;null&gt;. 
 
 **Name** is the term given in boldface in a traditional map explanation, the fully-written out name of this map unit. 
 
@@ -96,7 +96,7 @@ Note the absence of **MapUnit**, **Label**, and **Symbol** values for the headin
 
 **HierarchyKey** is a specially-formatted string (see the GeMS documentation for rules) that expresses the order and arrangement of the DMU. It tells us that alluvial flat (HKey = 1-1) and landslide (HKey = 1-2) are siblings. Landslide (HKey = 1-2) is a variety of Holocene Surfaces (HKey = 1). That Holocene Surfaces (HKey = 1) come before (because they are younger than) Pleistocene Surfaces (HKey = 2).
 
-Typically the **Symbol** field contains tokens for fill symbols in an ArcGIS .style file. The values given here are for colors defined in [USGS Symbols2.style](https://github.com/usgs/GeMS_Tools/blob/master/Resources/USGS_Symbols2.zip). Note that Symbol has values (does not = &ltnull&gt) only for rows that have corresponding polygons in MapUnitPolys. Heading rows do not have symbol values. 
+Typically the **Symbol** field contains tokens for fill symbols in an ArcGIS .style file. The values given here are for colors defined in [USGS Symbols2.style](https://github.com/usgs/GeMS_Tools/blob/master/Resources/USGS_Symbols2.zip). Note that Symbol has values (does not = &lt;null&gt;) only for rows that have corresponding polygons in MapUnitPolys. Heading rows do not have symbol values. 
 
  
 
