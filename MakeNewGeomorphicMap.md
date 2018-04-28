@@ -180,17 +180,96 @@ When you have digitized a number of contacts it is useful to check that they hav
 
 What are your map units? What are their relations to each other, by age, facies, or otherwise? 
 
-Before you can check the details of map topology (beyond what ArcGIS can natively do) or set final map-unit symbolization and labels it helps to at least partly complete the DescriptionOfMapUnits table (DMU). The CorrelationOfMapUnits diagram (CMU), represented in GeMS as a separate feature dataset, corresponds closely to the DMU; most of us find it easier to sketch out the CMU before tackling the DMU. 
+Before you can check the details of map topology (beyond what ArcGIS can natively do), or set final map-unit symbolization and labels, it helps to partly complete the DescriptionOfMapUnits table (DMU). The CorrelationOfMapUnits diagram (CMU), represented in GeMS as a separate feature dataset, corresponds closely to the DMU; most of us find it easier to sketch out the CMU before tackling the DMU. 
 
-[Follow this link](https://github.com/usgs/GeMS_Tools/wiki/CMUandDMU). 
+[Follow this link](https://github.com/usgs/GeMS_Tools/wiki/CMUandDMU) for advice on building a CMU and DMU. While you need not complete the DMU at this time, you do need a row, with values of MapUnit, Name, Label, and HierarchyKey for each unit on your map. 
 
 ### 7. Check topology
 
-run check topology script
+#### a. Run the [Topology Check](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#TopologyCheck) script on your database with these inputs:
 
-fix nodes (dangles, overruns, mis-snapped), bad IsConcealed values, internal contacts, 
+​	**Geodatabase**:  *ThisProject*.gdb	
 
-### 8. Complete metadata tables (use Validate Database)
+​	**Validate topology of all feature datasets (optional)**:   unchecked (default)
+
+​	**Validate topology of specified datasets (optional)**:  no entries
+
+​	next 5 check boxes: checked (default)
+
+​	**Identify short lines, small polys, and sliver polys**: uncheck
+
+​	**Map scale denominator**: 20000
+
+​	minima for line length, poly area, and poly width: accept defaults
+
+​	**force exit with error**: unchecked (default)
+
+ [Topology Check](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#TopologyCheck) will generate an HTML report (*ThisProject*.gdb-TopologyReport.html) and a geodatabase *ThisProject*-errors.gdb. Look at both. 
+
+To your map composition (ThisProject-edit.mxd), add these feature classes from database ThisProjectx-errors.gdb/GeologicMap:  
+
+- ContactsAndFaults_MUPid
+
+
+- errors_BadNodes
+- errors_GeologicMapTopology_line
+- errors_GeologicMapTopology_poly
+
+If any (or all) of these are not present in the -errors database, congratulations!  Go to step 8. 
+
+Otherwise, work through the following. Some errors may show up under several headings: don't be surprised that once you've fixed some line or polygon topology errors the map-unit adjacency errors are no longer relevant. You may want to save edits, stop editing, and re-run [Topology Check](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#TopologyCheck) to refresh the lists of things to fix. 
+
+#### b. Line, polygon, and point topology errors 
+
+Expect to find one line error around the edge of the map. Ignore it.  Other errors need fixing. 
+
+#### c. Node geometry (errors_BadNodes)
+
+Change symbolization of errors_BadNodes to a large, light-colored spot without a border. Place it (in Drawing-order view) beneath ContactsAndFaults.  If you have a reference scale set for this data frame (on ArcMap toolbar, **View** > **Data Frame Properties...** > **General** tab), set it to &lt;none&gt;. 
+
+Right-click on errors_BadNodes and **Open Attribute Table**. If there are more than a few rows, you may find it useful to sort the table on **NodeStatus**, then **ArcType** (right-click on the **NodeStatus** header and select **Advanced Sorting...**). 
+
+Your task is to work through errors_BadNodes, fixing each problem identified or convincing yourself (and eventually your map editor) that the identified problem is actually OK. 
+
+1. Right-click on ContactsAndFaults--LTYPE, **Edit Features** > **Start Editing** 
+2. Go to the first line in the errors_BadNodes attribute table, click on the selection box at the left edge of the first row to highlight the row, and right-click **Pan To** or right-click **Zoom To**
+3. **Editor**▼> **Save Edits**
+
+#### d. Fault direction (errors_FaultDirNodes)
+
+Fault arcs are commonly broken as they change from concealed to unconcealed, or become more or less well located, or have different DataSourceIDs.  But, especially for ornamented (thrust teeth, bar-and-ball, etc.) fault arcs for which we use directionality to control which side the ornament is on, the direction should remain the same.  Errors_FaultDirNodes identifies fault-arc junctions where the directionality does not change, that is, both fault-arc ends at that point are TO, or FROM, instead of the one TO and one FROM that we expect.  
+
+Not all of the nodes identified in errors_FaultDirNodes are truly errors. 
+
+1. Where three fault arcs meet (one fault truncated by another), at least two of the nodes must be TO or FROM. This need not be an error
+2. Representation of a scissors fault along which the down-thrown direction changes requires a node where both fault-arc directions are TO or FROM 
+
+Add errors_FaultDirNodes to your map composition. Open the attribute table. Work through it, checking each identified node to see if one of the fault arcs that meet there need to be flipped. Flipping one arc may require flipping one or more others farther along the fault.  **Editor**▼> **Save Edits**
+
+#### e. Map Unit adjacency (tables in xx_TopologyReport.html)
+
+Contacts, faults, and map-unit polygons should follow several rules:
+
+- Concealed contacts and faults should have the same map unit on each side. 
+- As a matter of practice many geologic map publishers don't draw internal contacts (e.g., one landslide against another, though this may be the most common exception). 
+- If there are no lateral, facies-dependent map-unit boundaries (e.g., wetland against alluvium), no intrusions, and no lithodemic units, map units should only be in unfaulted contact with immediately older and younger units, unless there are significant unconformities. 
+- We generally don't expect to see many faults cutting young map units. 
+
+Inventories of contact and fault arcs categorized and organized by their adjacent map units readily disclose violations of these rules. ThisProject.gdb-TopologyReport.html contains 3 such inventories. 
+
+- Table **Concealed contacts and faults** should only have entries along the diagonal
+- Table **Contacts (not concealed)** should have NO entries along the diagonal, unless the author/editor/publisher choose to allow internal (within map-unit) contacts
+- Table **Faults (not concealed)** should have few, or no, entries in the upper left (young against young) corner
+
+If you see violations, fix them. Some entries in these tables are hyperlinked to an accompanying entry in table Internal Contacts. I find it easiest to locate internal contacts with a selection (*LEFT_MapUnit = RIGHT_MapUnit*) on ContactsAndFaults_MUPid.  Mistaken concealed contacts (off diagonal entries in Concealed contacts and faults) can be located with *LEFT_MapUnit <> RIGHT_MapUnit AND IsConcealed = 'Y'*. Too-young faults can be found with *Type IN ('fault', 'normal fault', ...) AND LEFT_MapUnit = 'XX' AND RIGHT_MapUnit = 'YY'*, where values of XX and YY are read from the **Faults (not concealed)** table. 
+
+**Editor**▼> **Save Edits**. **Editor**▼> **Stop Editing**. 
+
+Repeat Topology Check until you are satified your database is clean. 
+
+Then (re)Set ID values
+
+### 8. Complete metadata (use Validate Database)
 
 ### 9. Finalize database
 

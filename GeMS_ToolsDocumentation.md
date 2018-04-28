@@ -579,7 +579,7 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 
 **Topology Check** evaluates topological aspects of feature datasets in a GeMS-style geologic map geodatabase. It does not substantially alter the input geodatabase. Output is a new geodatabase *inGeodatabase_*errors.gdb and an HTML file *inGeodatabase*_topologyReport.html. For each feature dataset evaluated the output geodatabase will contain a feature dataset of the same name that contains feature classes which identify possible errors of various kinds. Default is that only the GeologicMap feature dataset is evaluated. 
 
-Note that not all possible topological errors will be identifiedby this script. Some “errors” flagged by this script may be acceptable. Use your judgment!
+Note that not all possible topological errors will be identified by this script. Some “errors” flagged by this script may be acceptable. Use your judgment!
 
 The **Nodes** and **MapUnit adjacency** modules use functions *isFault* and *isContact*. These functions, listed below, may need to be modified for some geodatabases. 
 
