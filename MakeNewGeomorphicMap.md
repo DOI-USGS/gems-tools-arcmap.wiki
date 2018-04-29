@@ -120,20 +120,24 @@ Human-modified surfaces are (for this exercise) generally uninteresting. Try to 
 Your task is to outline the map area and divide it into areas that will become map-unit polygons. You need not digitize all contacts at once. It is quite reasonable to digitize part of the map, check topology, make and color polygons, and then return to digitize more contacts. 
 
 1. If you are not already in edit mode in the GeologicMap feature dataset, go to the **Table of Contents** pane, right-click on ContactsAndFaults24K--LTYPE and select **Edit Features** > **Start editing**. 
-
 2. On the toolbar, click the **Editor▼**  dropdown and select **Editing Windows** > **Create Features** 
-
 3. Click the **Snapping▼** dropdown on the ArcMap toolbar and ensure that **Use Snapping** is set. This is important! Click the **Snapping** dropdown again and ensure that **Snap To Sketch** is checked. **SAVE**
-
 4. Digitize your map boundary first 
    1. Select the “contact  10 m” template and digitize the boundary
    2. With the Edit Tool (tail-less arrow to right of **Editor**▼ on the Editing toolbar), select the just-digitized boundary. Right-click and select Attributes…  Set Type = "map boundary”. Set LocationConfidenceMeters = 0.  (*Why?*)  Select the map boundary and, using the Split tool (on Editor toolbar), break it into a couple of pieces 
-
-5.  Select an appropriate feature template from the LTYPE list in the **Create Features** pane and start digitizing. Work from younger to older, mostly. 1st line is map boundary; 2nd set of lines might be waterlines; 3rd, boundaries of modified land (if you map any)
-6.  As you work, note whether the width of the grey LocationConfidenceMeters envelope is appropriate.  If not, 
+5. Select an appropriate feature template from the LTYPE list in the **Create Features** pane and start digitizing. Work from younger to older, mostly. 1st line is map boundary; 2nd set of lines might be waterlines; 3rd, boundaries of modified land (if you map any)
+6. As you work, note whether the width of the grey LocationConfidenceMeters envelope is appropriate.  If not, 
     1.  Right-click on the arc, select **Attributes…**, and change the value of LocationConfidenceMeters
     2.  Next time, select a more appropriate feature template
-7.   **Editor▼** > **Save Edits** frequently
+7. **Editor▼** > **Save Edits** frequently
+8. At the end of each digitizing session, or whenever you change the source material (lidar, scanned field sheet, aerial image, etc.), set DataSourceID values
+    1. Open the ContactsAndFaults2k--LTYPE attribute table
+    2. RIght-click on column header DataSourceID and Sort Ascending
+    3. Select rows with no value for DataSourceID
+    4. Use the Field Calculator... to set DataSourceID to an appropriate value
+        1. Note that you need to double-quote "  " the value, as it is a string
+        2. Value will correspond to an entry (that need not yet exist) in table DataSources
+        3. Value might be "DAS02", or "lidar", or "ESRI World Imagery", or ...
 
 #### c.  Check topology
 
@@ -221,7 +225,7 @@ Otherwise, work through the following. Some errors may show up under several hea
 
 #### b. Line, polygon, and point topology errors 
 
-Expect to find one line error around the edge of the map. Ignore it.  Other errors need fixing. 
+Expect to find one line error around the edge of the map. Ignore it.  Other errors need to be fixed. 
 
 #### c. Node geometry (errors_BadNodes)
 
@@ -233,7 +237,11 @@ Your task is to work through errors_BadNodes, fixing each problem identified or 
 
 1. Right-click on ContactsAndFaults--LTYPE, **Edit Features** > **Start Editing** 
 2. Go to the first line in the errors_BadNodes attribute table, click on the selection box at the left edge of the first row to highlight the row, and right-click **Pan To** or right-click **Zoom To**
-3. **Editor**▼> **Save Edits**
+3. Line overshoot and undershoots can be readily dealt with by Trim and Extend tools on the Advanced Editing toolbar. If a line is misplaced and needs moving:
+   1. Is this your line (it won't need a new DataSourceID value if you move it)? Double-click on the line to Edit Vertices and move/add/delete vertices as needed
+   2. Is this a line from another source? Best to digitize a new, intersecting line, then grab old and new lines, Planarize Lines (Advanced Editing toolbar), and delete the unneeded parts
+4. Does polygon geometry need to change to match the revised linework? Use Split Polygons (Advanced Editing toolbar) to divide the old poly(s). Then select polys to be joined and **Editor ▼ Merge**
+4. **Editor**▼> **Save Edits**
 
 #### d. Fault direction (errors_FaultDirNodes)
 
@@ -241,10 +249,12 @@ Fault arcs are commonly broken as they change from concealed to unconcealed, or 
 
 Not all of the nodes identified in errors_FaultDirNodes are truly errors. 
 
-1. Where three fault arcs meet (one fault truncated by another), at least two of the nodes must be TO or FROM. This need not be an error
-2. Representation of a scissors fault along which the down-thrown direction changes requires a node where both fault-arc directions are TO or FROM 
+1. Where three fault arcs meet (a T or Y, one fault truncated by another), at least two of the nodes must be TO or FROM and this generates a point in errors_FaultDirNodes. This is not an error, unless it is the wrong arcs that are both TO or FROM. Three arcs that are all To or all FROM is probably an error
+2. Representation of a scissors fault along which the down-thrown direction changes requires a node where both fault-arc directions are TO or both are FROM
 
-Add errors_FaultDirNodes to your map composition. Open the attribute table. Work through it, checking each identified node to see if one of the fault arcs that meet there need to be flipped. Flipping one arc may require flipping one or more others farther along the fault.  **Editor**▼> **Save Edits**
+Add errors_FaultDirNodes to your map composition. Open the attribute table. Work through it, checking each identified node to see if one of the fault arcs that meet there need to be flipped. Flipping one arc may require flipping one or more additional arcs farther along the fault.  
+
+**Editor**▼> **Save Edits**
 
 #### e. Map Unit adjacency (tables in xx_TopologyReport.html)
 
@@ -261,15 +271,23 @@ Inventories of contact and fault arcs categorized and organized by their adjacen
 - Table **Contacts (not concealed)** should have NO entries along the diagonal, unless the author/editor/publisher choose to allow internal (within map-unit) contacts
 - Table **Faults (not concealed)** should have few, or no, entries in the upper left (young against young) corner
 
-If you see violations, fix them. Some entries in these tables are hyperlinked to an accompanying entry in table Internal Contacts. I find it easiest to locate internal contacts with a selection (*LEFT_MapUnit = RIGHT_MapUnit*) on ContactsAndFaults_MUPid.  Mistaken concealed contacts (off diagonal entries in Concealed contacts and faults) can be located with *LEFT_MapUnit <> RIGHT_MapUnit AND IsConcealed = 'Y'*. Too-young faults can be found with *Type IN ('fault', 'normal fault', ...) AND LEFT_MapUnit = 'XX' AND RIGHT_MapUnit = 'YY'*, where values of XX and YY are read from the **Faults (not concealed)** table. 
+If you see problems, fix them. I find it easiest to locate internal contacts with a selection (*LEFT_MapUnit = RIGHT_MapUnit*) on ContactsAndFaults_MUPid.  Mistaken concealed contacts (off diagonal entries in Concealed contacts and faults) can be located with *LEFT_MapUnit <> RIGHT_MapUnit AND IsConcealed = 'Y'*. Too-young faults can be found with *Type IN ('fault', 'normal fault', ...) AND LEFT_MapUnit = 'XX' AND RIGHT_MapUnit = 'YY'*, where values of XX and YY are read from the **Faults (not concealed)** table. 
 
 **Editor**▼> **Save Edits**. **Editor**▼> **Stop Editing**. 
 
-Repeat Topology Check until you are satified your database is clean. 
+#### f. Repeat until done
 
-Then (re)Set ID values
+Re-run [Topology Check](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#TopologyCheck) and fix errors until you are satisfied your database is clean. 
 
 ### 8. Complete metadata (use Validate Database)
+
+Set DataSourceIDs
+
+(re)Set ID values
+
+Run Validate Database
+
+Fill in DataSources, Glossary, anything else noted
 
 ### 9. Finalize database
 
