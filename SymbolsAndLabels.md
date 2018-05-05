@@ -32,7 +32,6 @@ If **Set Symbol Values** finds unrecognized Type values, you may either:
    This will thin any too-close bedding, foliation, joint, etc, features to a density appropriate for the given map scale
 
 2. Run the GeMS_Tools [**Inclination Numbers**](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#InclinationNumbers) script. **Inclination Numbers** assumes that values of PlotAtScale exist and are appropriate! The script will 
-
    1. Create a new point feature class OrientationPointLabels with attributes OrientationPointsID, Inclination, and PlotAtScale. All of these are taken from OrientationPoints. Positions for these points are taken from the corresponding OrientationPoints position with an offset that is calculated from the map scale, Azimuth (in OrientationPoints), and whether the point corresponds to a linear (lineation, fold axis) or planar (bedding, foliation) feature. Points are not created for OrientationPoints features with Type values that contain "horizontal" or "vertical"
    2. Creates and installs a layer that symbolizes these dip and plunge numbers
 
