@@ -56,12 +56,11 @@ Symbolization and labeling as described here are likely more appropriate for a p
          3. Add multiple MapUnitPolys--labels layers. (Group them.)  Set different definition queries for each layer so that as you zoom in more and more polys are labeled. 
 
 4. If there are rows in feature class OrientationPoints:
+   1. On the OrientationPoints layer, right-click and select **Properties...**
+   2. On the **Symbolization** tab, under **Show:**, select **Categories**, **Match to symbols in a style**. Set **Value Field** to Symbol. Under **Match to symbols in Style**, select (or **Browse...** to) USGS Symbols2.style. Click **Match Symbols**
+   3. Set symbol rotation. Still on the **Symbolization** tab, at the lower right, click on **Advanced▼**> **Rotation...** to open the **Rotate** window. Ensure that **Rotation Style:** is **Geographic**. Set **Rotate Points by Angle in this field:** to Azimuth. **OK** to exit the **Rotate** window
+   4. **OK** to exit the Layer Properties window 
 
-         1. On the OrientationPoints layer, right-click and select **Properties...**
-         2. On the **Symbolization** tab, under **Show:**, select **Categories**, **Match to symbols in a style**. Set **Value Field** to Symbol. Under **Match to symbols in Style**, select (or **Browse...** to) USGS Symbols2.style. Click **Match Symbols**
-         3. Set symbol rotation. Still on the **Symbolization** tab, at the lower right, click on **Advanced▼**> **Rotation...** to open the **Rotate** window. Ensure that **Rotation Style:** is **Geographic**. Set **Rotate Points by Angle in this field:** to Azimuth. **OK** to exit the **Rotate** window
-         4. **OK** to exit the Layer Properties window 
-
-   5. **Save**
+5. **Save**
 
       
