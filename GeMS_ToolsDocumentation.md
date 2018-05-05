@@ -304,6 +304,21 @@ If this script fails because of locking issues, try (a) Stop Editing, or (b) sav
 | Feature_dataset       | The feature dataset with class OrientationPoints for which inclination annotation is to be created. | Feature Dataset |
 | Map_scale_denominator | Denominator of the map scale fraction. For a 1:24,000-scale map, enter 24000. | Double          |
 
+##### Significant dependencies
+
+Inclination Numbers calls function isPlanar, defined in GeMS_utilityFunctions.py: 
+
+```
+returns True if orientationType is a planar (not linear) feature
+def isPlanar(orientationType):
+    planarTypes = ['joint','bedding','cleavage','foliation','parting']
+    isPlanarType = False
+    for pT in planarTypes:
+        if pT in orientationType.lower():
+            isPlanarType = True
+    return isPlanarType
+```
+
 
 
 ###<a name="MakePolygons"></a>Make Polygons
@@ -497,7 +512,7 @@ Note that:
 
 
 
-### <a name="SetPlotAtScaleValues"></a>Set PlotAtScale values
+### <a name="SetPlotAtScaleValues"></a>Set PlotAtScale Values
 
 *[GeMS_SetPlotAtScales_Arc10.py]()*
 
@@ -525,7 +540,7 @@ Input feature class must have PlotAtScale field. If input feature class is named
 
 Values for line symbols are calculated on the basis of map scale and the GeMS attributes *Type*, *IsConcealed*, *LocationConfidenceMeters*, *ExistenceConfidence*,and *IdentityConfidence*. 
 
-Values for orientation point symbols are calculated from *Type* and *OrientationConfidenceDegrees*,e.g.,
+Values for orientation point symbols are calculated from *Type* and *OrientationConfidenceDegrees*, for example,
 
 ```python
 for Type = bedding:
@@ -669,7 +684,11 @@ Flags those features that:
 
 Note that entries in a geochem, geochron, or sample table that represent multiple samples taken at a single locale will (incorrectly) generate errors. 
 
+##### <a name"SmallFeatures"></a>Small feature inventory
 
+Uses the values for minimum line length, minimum polygon area, and minimum polygon width to identify arcs and polygons that are, perhaps, too small. Note that none of these are in any sense errors in the content of the geologic map. 
+
+These inventories may be useful to find digitizing errors and to help enforce cartographic standards regarding minimum map-unit polygon size. 
 
 ### <a name="TranslateToShapefiles"></a>Translate To Shapefiles
 
