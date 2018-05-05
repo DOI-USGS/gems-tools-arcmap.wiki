@@ -33,6 +33,10 @@ Make and color map-unit polygons
 
 [***Create CMU and DMU***](https://github.com/usgs/GeMS_Tools/wiki/CMUandDMU)
 
+[***Topology Check***](https://github.com/usgs/GeMS_Tools/wiki/TopologyCheck) *Find topology errors that Arc cannot*
+
+[***Set Symbol and Label values***](https://github.com/usgs/GeMS_Tools/wiki/SymbolsAndLabels)
+
 ## Learning exercises
 
 [***Make a new geomorphic map***](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap)
