@@ -5,9 +5,9 @@ This exercise was developed for a senior-level *GIS for Earth Sciences* class. I
 - Learn GeMS 
 - Improve your ArcMap skills
 
-PRODUCT: a draft geomorphic map report. Includes a geodatabase and 4 other files:
+PRODUCT: a draft geomorphic map report. Includes 5 files:
 
-1. .gdb of database
+1. .gdb (database), zipped for transport
 2. .pdf of map sheet, described below
 3. a short summary earth history (perhaps a bulleted list; can be .txt, .docx, .html, or .pdf)
 4. .html output from **Topology Check** script
