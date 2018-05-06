@@ -20,6 +20,8 @@ REQUIREMENTS:
 - Map sheet has map graphic at a scale of circa 1:20,000, Correlation of Map Units diagram, Explanation of Symbols, Title, Author, Scale, Date, location diagram
 - Map database (.gdb) conforms to GeMS schema: GeologicMap and CorrelationOfMapUnits feature datasets; populated DescriptionOfMapUnits, Glossary, and DataSources tables. Passes Topology Check and Validate Database scripts. *Note that, for this project, null values in DMU fields GeoMaterial, GeoMaterialConfidence, ParagraphStyle, AreaFillRGB, and AreaFillPatternDescription are acceptable*
 
+While these instructions are for making a new geomorphic map, making a geologic map (heads-up digitizing from field sheets, aerial images, topography, and other existing maps) is similar. 
+
 ### 0. Geologic map or geomorphic map?
 
 A geologic map shows the distribution of earth materials which are classified—largely—by age. Such maps are both descriptive (showing observations) and predictive (suggesting the presence of materials where they have not been observed). They are of significance both for their direct utility in showing where to find granite, groundwater, and gold, and for the earth history that they disclose.  Making a geologic map generally requires a significant amount of expensive field work and is not a task that can be completed in the short time frame of this exercise. 
@@ -124,7 +126,7 @@ Your task is to outline the map area and divide it into areas that will become m
 3. Click the **Snapping▼** dropdown on the ArcMap toolbar and ensure that **Use Snapping** is set. This is important! Click the **Snapping** dropdown again and ensure that **Snap To Sketch** is checked. **SAVE**
 4. Digitize your map boundary first 
    1. Select the “contact  10 m” template and digitize the boundary
-   2. With the Edit Tool (tail-less arrow to right of **Editor**▼ on the Editing toolbar), select the just-digitized boundary. Right-click and select Attributes…  Set Type = "map boundary”. Set LocationConfidenceMeters = 0.  (*Why?*)  Select the map boundary and, using the Split tool (on Editor toolbar), break it into a couple of pieces 
+   2. With the Edit Tool (tail-less arrow to right of **Editor**▼ on the Editing toolbar), select the just-digitized boundary. Right-click and select Attributes…  Set Type = "map boundary”. Set IsConcealed = "N". Set ExistenceConfidence and IdentityConfidence = "certain". Set LocationConfidenceMeters = 0.  (*Why?*)  Select the map boundary and, using the Split tool (on Editor toolbar), break it into a couple of pieces 
 5. Select an appropriate feature template from the LTYPE list in the **Create Features** pane and start digitizing. Work from younger to older, mostly. 1st line is map boundary; 2nd set of lines might be waterlines; 3rd, boundaries of modified land (if you map any)
 6. As you work, note whether the width of the grey LocationConfidenceMeters envelope is appropriate.  If not, 
     1.  Right-click on the arc, select **Attributes…**, and change the value of LocationConfidenceMeters
@@ -141,7 +143,7 @@ Your task is to outline the map area and divide it into areas that will become m
 
 #### c.  Check topology
 
-When you have digitized a number of contacts it is useful to check that they have correct topology (no dangles, no overlaps, no self-intersections) before you make polygons. Topology is not difficult to build from scratch with the ArcGIS tools, but you may find it easier to use the GeMS [Make Topology](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#make-topology) script: 
+When you have digitized a number of contacts it is useful to check that they have correct topology (no dangles, no overlaps, no self-intersections) before you make polygons. Topology is not difficult to build from scratch using the ArcGIS Topology wizard, but you may find it easier to use the GeMS [Make Topology](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#make-topology) script: 
 
 1. Open the ArcToolbox window. Expand GeMS Tools. Double-click on **Make Topology**. 
    1. For **Input feature dataset**, select the GeologicMap feature dataset of your geodatabase. **Use MUP rules** may be checked or unchecked--at this point it may be moot, as you may have no map-unit polygons 
