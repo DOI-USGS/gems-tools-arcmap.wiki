@@ -24,7 +24,7 @@ Then, to create the CMU in the GeMS database:
 
 1. Check the **CorrelationOfMapUnits** box when you [create a new database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#create-new-database).  If you want to add a CMU to an existing database, create a new scratch database (CorrelationOfMapUnits box checked) with the same spatial reference framework as the existing database and copy/paste the scratch CMU into the existing database.
 2. Choose the scale at which you will draw the CMU. (Same as the map scale is convenient.) Write this down someplace, perhaps as a one-line note in 00logfile.txt within the database. Get your agency's specification for minimum CMU box size  (USGS: 0.45" x 0.25") and convert this to map units at your chosen scale
-3. Open up your editing .mxd (ThisProject-edit.mxd). In the **Table of Contents** pane, right-click on MapUnitPolys and select **Save as Layer File...**  *(Note that we assume you have neither filled out the DMU table nor run Set Symbol Values and your unit polygons are symbolized by MapUnit)*
+3. Open up your editing .mxd (ThisProject-edit.mxd). In the **Table of Contents** pane, right-click on MapUnitPolys and select **Save as Layer File...**  *(Note that we assume you have neither filled out the DMU table nor run Set Symbol Values, and that your unit polygons are symbolized by MapUnit)*
 4. Start a new map document (**File** / **New...**) 
    1. Tap the **Add Data** button, navigate to the layer file you just saved, and add it to your map composition
    2. Rename this layer, from MapUnitPolys (probably) to CMUMapUnitPolys (probably)
@@ -48,25 +48,34 @@ Once you have the CMU sketched out you can outline the DMU.  **Please read Appen
 
 There are several ways to make a GeMS DMU table. None of them are perfect. 
 
-1. Edit the database DMU table directly. Enter values in fields as they occur to you and revise as needed.  
+1. Edit the database DMU table directly. Enter values in fields as they occur to you and revise as needed.  Works well for a small DMU, but you may stumble at editing a several hundred word unit description in a little box in the ArcMap table interface
 
-   1. Works well for a small DMU, but you may stumble at editing a several hundred word unit description in a little box in the ArcMap table interface
-2. Build the DMU in Excel. **Load** the values into the database DMU table
-   1. Works well except for long (>256 character) fields which the Excel-to-Arc connection will not handle
+2. Build the DMU in Excel. Save the Excel file as "Excel 97-2003 Workbook (*.xls)". In the Catalog window of ArcMap (or ArcCatalog), right-click on the DescriptionOfMapUnits table in your database and **Load** > **Load Data...**  to wake up the **Simple Data Loader**. Navigate to your spreadsheet page and load the values. 
+
+   This works well <u>except for long (> circa 256 character) fields, such as many map-unit descriptions</u>,  which the Excel-to-Arc connection will not handle
+
 3. Build the DMU in an Excel, or Word, table. Copy and paste contents of table cells--especially Descriptions--into the database DMU table 
-4. Enter MapUnit (and other) values in the database table. Build the DMU, especially the Description field. in Excel, dump to a CSV file, and write a small script that reads the CSV file, builds MapUnitDescriptionDict, and runs an update cursor on the database DMU table, writing MapUnitDescriptionDict values to the appropriate lines
-   1. Works pretty well, except that it requires a bit of coding and handling non-ASCII characters can be challenging
+
+4. Enter MapUnit (and other) values in the database table. Build the DMU, especially the Description field. in Excel, dump to a CSV file, and write a small script that reads the CSV file, builds MapUnitDescriptionDict, and runs an update cursor on the database DMU table, writing MapUnitDescriptionDict values to the appropriate lines.
+
+   Works pretty well, except that it requires a bit of coding and handling non-ASCII characters can be challenging 
+
 5. Build the DMU in Word, using the [USGS map document template](https://github.com/usgs/GeMS_Tools/blob/master/Docs/MapManuscript_v1-0_04-11.dotx) (in the GeMS_Tools/Docs directory), and feed the Word file to script [.docx to DMU](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#.docxtoDMU). 
-   1. Would be excellent if it consistently worked. Unfortunately the format-parsing code in .docx to DMU is not as robust as it should be
-   2. Requires installing the lxml package, which some find difficult, or impossible because of lack of administrator privilege
-   3. Requires that you correctly use MSWord character and paragraph styles
+
+   This would be excellent if it consistently worked. Unfortunately the format-parsing code in .docx to DMU is not as robust as it should be. It eequires installing the lxml package, which some find difficult, or impossible because of lack of administrator privilege. And it requires that you correctly use MSWord character and paragraph styles
 
 
-**For most users and most maps it will be easiest to** 
+**For many users and many maps it will be easiest to** 
 
-1. **Start the DMU directly in the table interface in ArcMap (#1 above)**
-2. **Flesh the DMU out in an Excel or Word table, then copy/paste values from the Excel/Word table into the Description and FullName fields in the database DMU table (#3 above)**
-3. **Read the HTML transcription of the DMU table generated by the [Validate Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#ValidateDatabase) script to ensure that the database DMU table says what you intend it to**
+1. Start the DMU directly in the table interface in ArcMap (#1 above)
+2. Flesh the DMU out in an Excel or Word table, then copy/paste values from the Excel/Word table into the Description and FullName fields in the database DMU table (#3 above)
+3. Read the HTML transcription of the DMU table generated by the [Validate Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#ValidateDatabase) script to ensure that the database DMU table says what you intend it to
+
+**If you are translating or transcribing an existing map it may be easiest to**
+
+1. Build the DMU completely in Excel (option 2 above) and **Load** all fields except Description into the Arc DMU table
+2. Copy and paste Descriptions from Excel into the Arc table
+3. Read the HTML transcription of the DMU table generated by the [Validate Database](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#ValidateDatabase) script to ensure that the database DMU table says what you intend it to
 
 If you have installed the Python lxml module on your computer, use script [DMU to .docx](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#DMUto.docx) to convert the database DMU table to a WORD .docx file with full formatting. Use this file to check content and, perhaps, as the final report text, though some editing (e.g., deletion of redundant map-unit ages, formatting of some font effects) will likely be required. Note that this requires that ParagraphStyle values be present and conform to the values used in the  [USGS map document template](https://github.com/usgs/GeMS_Tools/blob/master/Docs/MapManuscript_v1-0_04-11.dotx).  
 
@@ -122,7 +131,7 @@ GeMS requires several other attributes for rows in the DMU table.
 
 **AreaFillRGB**   {Red, Green, Blue} tuples that specify the suggested color (e.g., '255,255,255', ‘124,005,255’) of area fill for symbolizing this MapUnit. Use of consistent syntax is important to enable computer programs to read this field and display intended color. Each color value is an integer between 0 and 255; values are zero-padded so that there are 3 digits to each R, G, and B value; and color values are separated by commas with no space: NNN,NNN,NNN. Especially important to non-Esri users unable to use the .style file. Null values permitted (e.g., for headings, headnotes). 
 
-If values in the Symbol field are identifiers for colors in the WPGCMYK shadeset (encapsulated in [USGS Symbols2.style](https://github.com/usgs/GeMS_Tools/blob/master/Resources/USGS_Symbols2.zip)), use the **[Symbol to RGB](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#SymbolToRGB)** script in GeMS Tools to set AreaFillRGB values.
+If values in the Symbol field are identifiers for colors in the WPGCMYK shadeset (encapsulated in [USGS Symbols2.style](https://github.com/usgs/GeMS_Tools/blob/master/Resources/USGS_Symbols2.zip)), you may use the **[Symbol to RGB](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#SymbolToRGB)** script in GeMS Tools to set AreaFillRGB values.
 
 **AreaFillPatternDescription**  Text description (e.g., 'random small red dashes') provided as a convenience for users who must recreate symbolization. Especially important to non-Esri users unable to use the .style file. Null values permitted (e.g., for headings, headnotes, unpatterned map units). 
 

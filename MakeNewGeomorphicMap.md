@@ -163,10 +163,10 @@ When you have digitized a number of contacts it is useful to check that they hav
 
 1.  There are at least three ways to [make polygons](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#make-polygons).  Here we review just one (digitize arcs/build polys as you go) 
     1.  If you are not already in edit mode, start editing within the GeologicMap feature dataset
-    2.  Select lines that bound one or more polygons
+    2.  Select lines that bound one or more polygons-to-be
     3.  Use the Make polygons tool (wrench over box in Advanced Editing toolbar) [[WikiImages/MakePolygonsTool.png]]
     4.  If necessary, select and delete duplicate polygons
-    5.  Select each newly-created polygon, right-click and select **Attributes...**, and type in a value for MapUnit. This will be a short (1-4 character) tag that identifies the map unit (e.g., modified land = m, hillslope = h, alluvial flat = al, ...). If you are uncertain about the identity of the polygon (e.g., it <u>might</u> be a landslide), enter "uncertain" as a value for IdentityConfidence. If you are certain, leave this value blank. 
+    5.  Select each newly-created polygon, right-click and select **Attributes...**, and type in a value for MapUnit. This will be a short (1-4 character) tag that identifies the map unit (for example, modified land = m, hillslope = h, alluvial flat = al, ...). If you are uncertain about the identity of the polygon (for example, it <u>might</u> be a landslide), enter "uncertain" as a value for IdentityConfidence. If you are certain, leave this value blank. 
 
 2. While you are in the early stages of developing your map, [color MapUnitPolys by categories using MapUnit](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons#color-by-categories-using-mapunit)
 3. While still viewing the **Layer Properties** window for MapUnitPolys, go to the **Display** tab and set **Transparent:** to 50% 

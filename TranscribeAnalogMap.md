@@ -49,7 +49,7 @@ Create a library of feature templates that correspond to the feature types prese
 
    ![1525556841629](C:\Users\rhaugerud\Code\GeMS_Tools.wiki\WikiImages\TemplatePropertiesCopy.png)
 
-   Edit these properties. Set **Name:** to a line type (for example, "fault, concealed", or "approximate contact") in the map you are transcribing. Set **LTYPE** to the same value. 
+   Edit these properties. Set **Name:** to a line type (for example, "fault, concealed", or "approximate contact") in the map you are transcribing. Set **LTYPE** to the same value. I find it helpful to pick names that alphabetize into an easily-comprehended order. 
 
    Set as many of the GeMS attributes as you can: if the LTYPE is "fault" and this is a 1:24,000-scale map, Type = "fault", IsConcealed = "N", LocationConfidenceMeters = "24", ExistenceConfidence = "certain", IdentityConfidence = "certain".  Symbol = "02.01.01". DataSourceID might be "USGS I-854B" (if you are transcribing USGS I-854B). 
 
@@ -86,9 +86,9 @@ Save your work!
 
 ### e. Set DataSourceIDs, DataSources entry. (re)Set ID Values
 
-DataSource entry: should start with a complete reference to the map you are transcribing, followed by statement "Transcribed by yourname from a georeferenced image of the source map, with RMSE = xx meters."  Note that you assigned LCM values, and why you chose the values you did.  If you chose to omit certain features (isograds, borrow pits), say so. 
+If you have not [set DataSourceID values with feature templates](#c.-create-templates-for-map-features), start editing, open feature attribute tables, and use the Field Calculator to set DataSourceID (and OrientationSourceID, AnalysisSourceID, etc.) values.   
 
-
+Table DataSources will probably have only one entry. **DataSources_ID** should correspond to the DataSourceID you gave to map features. **Source** should be a complete reference to the map you are transcribing.  **Notes** should include a statement *Transcribed by yourname from a georeferenced image of the source map, with RMSE = xx meters.*  State that you assigned LCM values, and why you chose the values you did.  If you chose to not transcribe certain classes of features (isograds, borrow pits), state which classes of features you did not transcribe. 
 
 ### f. CMU and DMU
 
