@@ -1,9 +1,19 @@
-CompleteMetadata
+Feature level metadata
 
-Set DataSourceIDs
+​	Set DataSourceIDs
 
-(re)Set ID Values
+​	Set IdConf and ExConf values
 
-Run Validate Database
+​	(re)Set ID Values
 
-Fill in DataSources, Glossary, anything else noted
+​	Run Validate Database
+
+​	Fill in DataSources, Glossary, anything else noted 
+
+Report-level metadata
+
+​	Use the Fort metadata wizard
+
+​	Note that Database may be part of a larger work, not a free-standing report 
+
+In between: metadata for each ArcGIS object (table, feature class, feature dataset)

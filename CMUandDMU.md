@@ -50,7 +50,9 @@ There are several ways to make a GeMS DMU table. None of them are perfect.
 
 1. Edit the database DMU table directly. Enter values in fields as they occur to you and revise as needed.  Works well for a small DMU, but you may stumble at editing a several hundred word unit description in a little box in the ArcMap table interface
 
-2. Build the DMU in Excel. Save the Excel file as "Excel 97-2003 Workbook (*.xls)". In the Catalog window of ArcMap (or ArcCatalog), right-click on the DescriptionOfMapUnits table in your database and **Load** > **Load Data...**  to wake up the **Simple Data Loader**. Navigate to your spreadsheet page and load the values. 
+2. Build the DMU in Excel. Columns in your Excel worksheet will be the DMU table attributes: MapUnit, Age, Label, FullName, Description, HierarchyKey, GeoMaterial, GeoMaterialConfidence, etc. Name these columns in a header row. 
+
+   Save the Excel file as "Excel 97-2003 Workbook (*.xls)". In the Catalog window of ArcMap (or ArcCatalog), right-click on the DescriptionOfMapUnits table in your database and **Load** > **Load Data...**  to wake up the **Simple Data Loader**. Navigate to your spreadsheet page and load the values. 
 
    This works well <u>except for long (> circa 256 character) fields, such as many map-unit descriptions</u>,  which the Excel-to-Arc connection will not handle
 
@@ -58,7 +60,7 @@ There are several ways to make a GeMS DMU table. None of them are perfect.
 
 4. Enter MapUnit (and other) values in the database table. Build the DMU, especially the Description field. in Excel, dump to a CSV file, and write a small script that reads the CSV file, builds MapUnitDescriptionDict, and runs an update cursor on the database DMU table, writing MapUnitDescriptionDict values to the appropriate lines.
 
-   Works pretty well, except that it requires a bit of coding and handling non-ASCII characters can be challenging 
+   This works pretty well, except that it requires a bit of coding and handling non-ASCII characters can be challenging 
 
 5. Build the DMU in Word, using the [USGS map document template](https://github.com/usgs/GeMS_Tools/blob/master/Docs/MapManuscript_v1-0_04-11.dotx) (in the GeMS_Tools/Docs directory), and feed the Word file to script [.docx to DMU](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#.docxtoDMU). 
 

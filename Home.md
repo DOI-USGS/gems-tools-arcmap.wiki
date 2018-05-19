@@ -1,6 +1,5 @@
 
 ### THIS WIKI IS UNDER CONSTRUCTION 
-_Check back in mid-May for something more complete._
 ***
 
 This wiki documents the [GeMS](http://ngmdb.usgs.gov/Info/standards/GeMS) (<u>**Ge**</u>ologic <u>**M**</u>ap <u>**S**</u>chema) tools for ArcGIS and makes suggestions for the use of GeMS. GeMS is a draft standard for encoding a geologic map in a GIS.  It succeeds the [NCGMP09v1.1 database schema](https://pubs.usgs.gov/of/2010/1335/pdf/usgs_of2010-1335_NCGMP09.pdf) published in 2010. 
@@ -29,7 +28,7 @@ This wiki is incomplete, incompletely edited, and idiosyncratic. If you feel com
 
 [***Work with multi-attribute lines***](https://github.com/usgs/GeMS_Tools/wiki/MultiAttributeLines)
 
-Make and color map-unit polygons
+***[Make and color map-unit polygons](https://github.com/usgs/GeMS_Tools/wiki/MakeColorPolygons)***
 
 [***Create CMU and DMU***](https://github.com/usgs/GeMS_Tools/wiki/CMUandDMU)
 
@@ -37,13 +36,17 @@ Make and color map-unit polygons
 
 [***Set Symbol and Label values***](https://github.com/usgs/GeMS_Tools/wiki/SymbolsAndLabels)
 
+***[Complete metadata](https://github.com/usgs/GeMS_Tools/wiki/CompleteMetadata)***
+
+***[Finalize database](https://github.com/usgs/GeMS_Tools/wiki/FinalizeDatabase)***
+
 ## Learning exercises
 
 [***Make a new geomorphic map***](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap)
 
-Translate an existing digital geologic map
+[***Translate an existing digital geologic map***](https://github.com/usgs/GeMS_Tools/wiki/TranslateDigitalMap)
 
-Transcribe an existing analog geologic map
+[***Transcribe an existing analog geologic map***](https://github.com/usgs/GeMS_Tools/wiki/TranscribeAnalogMap)
 
 ------
 

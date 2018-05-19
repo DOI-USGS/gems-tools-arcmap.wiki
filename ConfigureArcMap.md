@@ -1,6 +1,6 @@
 How you configure ArcMap is a matter of preference. Here are some of mine. 
 
-I strongly encourage you to set a significant [Sticky-move tolerance](#StickyMoveTolerance) and enable [Snapping](#Snapping). Other suggestions here are more optional.
+I strongly encourage you to set a significant [Sticky-move tolerance](#StickyMoveTolerance) and enable [Snapping](#Snapping). Other suggestions below are more optional.
 
 
 

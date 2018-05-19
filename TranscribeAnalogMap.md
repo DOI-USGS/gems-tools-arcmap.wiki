@@ -1,16 +1,16 @@
-Transcribing an existing analog map is similar to [making a new map](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap) (heads-up digitizing. but without the need to think about earth history). And it is similar to translating an existing digital map in that most of the text material (map-unit descriptions, Type definitions) can be copied and pasted. perhaps with a bit of OCR thrown in. 
+Transcribing an existing analog map is similar to [making a new map](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap) (heads-up digitizing). but without the need to think about earth history. And it is similar to translating an existing digital map in that most of the text material (map-unit descriptions, Type definitions) can be copied and pasted, perhaps with a bit of OCR thrown in. 
 
-### a. Inventory the map
+### 1. Inventory the map
 
 What feature classes will you need? Are there any cross sections? Will you digitize a *Correlation of Map Units* diagram, or save it as an image file?  Make a list of the database elements you will need. 
 
 Does the *Explanation of Symbols* accurately reflect the kinds of features on the map, or will you have to add other feature types? If you will need additional feature types, note them. 
 
-Where do map unit descriptions reside? Are they on the map sheet, in a separate pamphlet, or missing? Are they available as machine-comprehensible text, or will you need to feed an image to Optical Character Recognition (OCR) software?  
+Where do map unit descriptions reside? Are they on the map sheet, in a separate pamphlet, or missing? Are they available as machine-comprehensible text, or will you need to feed an image of the text to Optical Character Recognition (OCR) software?  
 
 If OCR is in order, do you have OCR software?  It may be available to you in Adobe Acrobat, or perhaps it was bundled with your all-in-one printer driver.  If you need OCR software and don't have it, search the web. Free stuff (may mean lots of ads) is available. 
 
-### b. Start ArcMap, select reference map and projection, create empty database
+### 2. Start ArcMap, select reference map and projection, create empty database
 
 1. Make a new folder for this project if you haven't done so already. See [Hard Drive Hygiene](https://github.com/usgs/GeMS_Tools/wiki/HardDriveHygiene)
 
@@ -37,7 +37,7 @@ If OCR is in order, do you have OCR software?  It may be available to you in Ado
 
 5. **Save**
 
-### c. Create templates for map features 
+### 3. Create templates for map features 
 
 Create a library of feature templates that correspond to the feature types present in the map you are transcribing. You should be able to use the *Explanation of Symbols* on the map as a guide to what you need. 
 
@@ -73,7 +73,7 @@ Create a library of feature templates that correspond to the feature types prese
 
 4. **Save** .mxd
 
-### d. Heads-up digitize, making polys as you go
+### 4. Heads-up digitize, making polys as you go
 
 See steps [5b](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap#b.-digitize-contacts), [5c](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap#c.-check-topology), and [5d](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap#d.-make-and-color-polygons) in [MakeNewGeomorphicMap](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap). 
 
@@ -84,16 +84,16 @@ Save your work!
 3. **Save** .mxd 
 4. [Compact and back up](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#compact-and-back-up)
 
-### e. Set DataSourceIDs, DataSources entry. (re)Set ID Values
+### 5. Set DataSourceIDs, DataSources entry. (re)Set ID Values
 
 If you have not [set DataSourceID values with feature templates](#c.-create-templates-for-map-features), start editing, open feature attribute tables, and use the Field Calculator to set DataSourceID (and OrientationSourceID, AnalysisSourceID, etc.) values.   
 
 Table DataSources will probably have only one entry. **DataSources_ID** should correspond to the DataSourceID you gave to map features. **Source** should be a complete reference to the map you are transcribing.  **Notes** should include a statement *Transcribed by yourname from a georeferenced image of the source map, with RMSE = xx meters.*  State that you assigned LCM values, and why you chose the values you did.  If you chose to not transcribe certain classes of features (isograds, borrow pits), state which classes of features you did not transcribe. 
 
-### f. CMU and DMU
+### 6. CMU and DMU
 
-Topology Check
+### 7. Topology Check
 
-Complete metadata
+### 8. Complete metadata
 
-Finalize database
+### 9. Finalize database
