@@ -81,7 +81,7 @@ If you have installed the Python lxml module on your computer, use script [DMU t
 
 ### A simplified DMU example, with explanation
 
-Suppose a simple [geomorphic map](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap#0.-geologic-map-or-geomorphic-map) has units "alluvial flat", "landslide", "glaciated upland", and "open water". *Note that by convention we don't show open water as a unit in the graphic CMU or text DMU, but open water is necessarily a unit in the GIS representation of many maps, as it covers area and interlocks with other map units.* We might choose to organize these units under two headings: "Holocene Surfaces" (younger, includes alluvial flat and landslide) and "Pleistocene surfaces" (older, includes glaciated upland). 
+Suppose a simple [geomorphic map](https://github.com/usgs/GeMS_Tools/wiki/MakeNewGeomorphicMap#0-geologic-map-or-geomorphic-map) has units "alluvial flat", "landslide", "glaciated upland", and "open water". *Note that by convention we don't show open water as a unit in the graphic CMU or text DMU, but open water is necessarily a unit in the GIS representation of many maps, as it covers area and interlocks with other map units.* We might choose to organize these units under two headings: "Holocene Surfaces" (younger, includes alluvial flat and landslide) and "Pleistocene surfaces" (older, includes glaciated upland). 
 
 ```
 Holocene Surfaces   
