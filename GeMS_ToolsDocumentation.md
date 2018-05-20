@@ -21,7 +21,7 @@ Here is the current tool set. Click on a tool name to jump to its documentation.
 | [Compact and Backup](#CompactAndBackup) | X | | X |  |
 | [Create New Database](#CreateNewDatabase) | X | | |  |
 | [Deplanarize CAF](#DeplanarizeCAF) | X | | |  |
-| [DMU to .docx](#DMUto.docx) |  | | X | X |
+| [DMU to .docx](#DMUtodocx) |  | | X | X |
 | [FGDC CSDGM2 Metadata](#FGDCCSDGM2) |  | | X |  |
 | [Inclination Numbers](#InclinationNumbers) |  | X | |  |
 | [Make Polygons](#MakePolygons) | X | | |  |
@@ -207,7 +207,7 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 
 
-### <a name="DMUto.docx"></a>DMU to .docx
+### <a name="DMUtodocx"></a>DMU to .docx
 
 *[GeMS_DMUtoDocx_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_DocxToDMU_Arc10.py)*
 
