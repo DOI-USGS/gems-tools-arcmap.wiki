@@ -207,7 +207,7 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 
 
-### <a name"DMUto.docx"></a>DMU to .docx
+### <a name="DMUto.docx"></a>DMU to .docx
 
 *[GeMS_DMUtoDocx_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_DocxToDMU_Arc10.py)*
 
