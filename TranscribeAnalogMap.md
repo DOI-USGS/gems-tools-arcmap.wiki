@@ -84,16 +84,16 @@ Save your work!
 3. **Save** .mxd 
 4. [Compact and back up](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#compact-and-back-up)
 
-### 5. Set DataSourceIDs, DataSources entry. (re)Set ID Values
+### 5. Set DataSourceIDs and DataSources entry
 
 If you have not [set DataSourceID values with feature templates](#c.-create-templates-for-map-features), start editing, open feature attribute tables, and use the Field Calculator to set DataSourceID (and OrientationSourceID, AnalysisSourceID, etc.) values.   
 
 Table DataSources will probably have only one entry. **DataSources_ID** should correspond to the DataSourceID you gave to map features. **Source** should be a complete reference to the map you are transcribing.  **Notes** should include a statement *Transcribed by yourname from a georeferenced image of the source map, with RMSE = xx meters.*  State that you assigned LCM values, and why you chose the values you did.  If you chose to not transcribe certain classes of features (isograds, borrow pits), state which classes of features you did not transcribe. 
 
-### 6. CMU and DMU
+### 6. [CMU and DMU](https://github.com/usgs/GeMS_Tools/wiki/CMUandDMU)
 
-### 7. Topology Check
+### 7. [Topology Check](https://github.com/usgs/GeMS_Tools/wiki/TopologyCheck)
 
-### 8. Complete metadata
+### 8. [Complete metadata](https://github.com/usgs/GeMS_Tools/wiki/CompleteMetadata)
 
-### 9. Finalize database
+### 9. [Finalize database](https://github.com/usgs/GeMS_Tools/wiki/FinalizeDatabase)

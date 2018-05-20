@@ -20,7 +20,7 @@ The GeMS_Tools [**Set Symbol Values**](https://github.com/usgs/GeMS_Tools/wiki/G
 If **Set Symbol Values** finds unrecognized Type values, you may either:
 
 
-   1. Edit  your local copy of **Type-FgdcSymbol.txt** (in the **Resources** folder of your **GeMS_Tools** folder) to include additional Type values and re-run **Set Symbol Values**, or
+   1. Edit  your local copy of **Type-FgdcSymbol.txt** (in the **Resources** folder of your **GeMS_Tools** folder) to include additional Type values and corresponding FGDC symbol identifiers, then re-run **Set Symbol Values**, or
    2. Add missing Symbol values by hand-editing the relevant feature class attribute table
 
 ### c. If feature class OrientationPoints is present and has rows 

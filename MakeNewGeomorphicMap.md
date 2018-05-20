@@ -214,42 +214,10 @@ Run the **Topology Check** script on your database.  [Follow this link for furth
 
 At this point your lines may be symbolized primarily via **LTYPE** and your map-unit polys are colored and labled by **MapUnit**. The GeMS default is that all features are symbolized on Symbol, and that MapUnit polys are labeled with **Label**.  [Follow this link for instructions](https://github.com/usgs/GeMS_Tools/wiki/SymbolsAndLabels). 
 
-### 9. Complete metadata (use Validate Database)
-
-Set DataSourceIDs
-
-(re)Set ID values
-
-Symbol and Label values
-
-Run Validate Database
-
-Fill in DataSources, Glossary, anything else noted
+### 9. [Complete metadata](https://github.com/usgs/GeMS_Tools/wiki/CompleteMetadata) 
 
 ### 10. Finalize database
 
-​	Has DMU been revised? If yes, insert new values (name, fullname, description, ...). Has unit hierarchy changed? Fix hKey values. 	
+​Has the DMU been revised? If yes, insert new values (name, fullname, description, ...). Has unit hierarchy changed? Fix HierarchyKey values. 	
 
-​	Missing values:
-
-​		repeat 
-
-​			Validate
-
-​			if need be, reset IDs, complete metadata tables
-
-​		until Validate = OK
-
-​	Back up
-
-​	Delete unnecessary elements
-
-​	Validate
-
-For USGS publication: 
-
-​	Write formal metadata
-
-​	Dump a map-specific .style file
-
-​	Translate to Shape
+Then follow instructions to [finalize your database](https://github.com/usgs/GeMS_Tools/wiki/FinalizeDatabase).
