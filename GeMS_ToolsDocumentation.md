@@ -1,6 +1,6 @@
 GeMS Tools is an ArcGIS toolbox to facilitate working with the GeMS geologic map database schema. 
 
-To obtain and install GeMS Tools, see the README file at https://github.com/usgs/GeMS_Tools. 
+To obtain and install GeMS Tools, see the README file at https://github.com/usgs/gems-tools-arcmap. 
 
 If you see a need to correct or improve this documentation, please feel free to edit this wiki.  
 
