@@ -764,5 +764,5 @@ Note that using this script with a geodatabase with a schema that differs signif
 
 | **Parameter**               | **Explanation**                                              | **Data Type** |
 | --------------------------- | ------------------------------------------------------------ | ------------- |
-| Input_geodatabase           | Can be a file geodatase (.gdb) or a personal geodatabase (.mdb).  .gdb or .mdb extension must be included. | Workspace     |
+| Input_geodatabase           | A file geodatase (.gdb). The .gdb extension must be included. | Workspace     |
 | Output_workspace (optional) | A directory that must exist and be writable. If no directory is specified, defaults to host directory for *Input_geodatabase*. | Folder        |
