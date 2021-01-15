@@ -22,7 +22,10 @@ Here is the current tool set. Click on a tool name to jump to its documentation.
 | [Create New Database](#CreateNewDatabase) | X | | |  |
 | [Deplanarize CAF](#DeplanarizeCAF) | X | | |  |
 | [DMU to .docx](#DMUtodocx) |  | | X | X |
-| [FGDC CSDGM2 Metadata](#FGDCCSDGM2) |  | | X |  |
+| [FGDC Metadata, step 1](#FGDCCSDGM2-1) |  | | X |  |
+| [FGDC Metadata, step 2](#FGDCCSDGM2-2) |  | | X |  |
+| [FGDC Metadata, step 3](#FGDCCSDGM2-3) |  | | X |  |
+| [Fix string values](#FixStrings) |  |  | X |  |
 | [Inclination Numbers](#InclinationNumbers) |  | X | |  |
 | [Make Polygons](#MakePolygons) | X | | |  |
 | [Make Topology](#MakeTopology) | X | | |  |
@@ -318,6 +321,18 @@ def isPlanar(orientationType):
             isPlanarType = True
     return isPlanarType
 ```
+
+###<a name="FixStrings"></a>Fix Strings
+
+*[GeMS_FixStrings_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FixStrings_Arc10.py)*
+
+**Fix string values**:
+
+Cleans up text strings in a GeMS database. Removes leading and trailing spaces and fixes bad values.
+
+| **Parameter**                         | **Explanation**                                              | **Data Type** |
+| ------------------------------------- | ------------------------------------------------------------ | ------------- |
+| input_geodatabase                     | An existing GeMS-style geodatabase.                          | Workspace     |
 
 
 
