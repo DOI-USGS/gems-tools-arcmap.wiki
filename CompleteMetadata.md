@@ -21,11 +21,11 @@ GeMS stores metadata at three levels:
    3. Run the [Set ID Values](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#SetIDValues) script
    4. Repeat until there are no problems with missing values, unused entries, or duplicate ID values
 
-3. Run script FGDC Metadata, step 1 to export, from Arc, a preliminary formal metadata record for the geodatabase as a whole. Fire up the Metadata Wizard (https://github.com/usgs/fort-pymdwizard) and complete this record. See documentation in this wiki, or read the script tool interface. Validate the edited XML metadata. Revise as needed. 
+3. Run script [FGDC Metadata, step 1](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#FGDC-1) to export, from Arc, a preliminary formal metadata record for the geodatabase as a whole. Fire up the Metadata Wizard (https://github.com/usgs/fort-pymdwizard) and complete this record. See documentation in this wiki, or read the script tool interface. Validate the edited XML metadata. Revise as needed. 
 
-4. When geodatabase-level metadata are complete, run script FGDC Metadata, step 2 to create standalone XML metadata for each table, feature dataset, and feature class within the geodatabase. If necessary, edit/validate/revise the resulting metadata files. 
+4. When geodatabase-level metadata are complete, run script [FGDC Metadata, step 1](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#FGDC-1) to create standalone XML metadata for each table, feature dataset, and feature class within the geodatabase. If necessary, edit/validate/revise the resulting metadata files. 
 
-5. Run script FGDC Metadata, step 3 which imports all the standalone XML metadata back into the database.
+5. Run script [FGDC Metadata, step 3](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#FGDC-3) which imports all the standalone XML metadata back into the database.
 
    A couple of suggestions:
 
