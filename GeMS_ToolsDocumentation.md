@@ -250,7 +250,7 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 *[GeMS_FGDC1_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FGDC1_Arc10.py)*
 
-**FGDC Metadata, step 1** helps elaborate CSDGM2-style metadata for all elements of a GeMS-style geodatabase. 
+**FGDC Metadata, step 1** helps elaborate FGDC CSDGM2-style metadata for all elements of a GeMS-style geodatabase. 
 
 This script:
 
@@ -270,11 +270,7 @@ This script:
 
 * Writes resulting modified metadata to a standalone XML file named <GeMS-style database>-metadata.xml.
 
-Before running this script, ensure that database is complete and clean by running Validate Database tool. 
-
-Run this script.
-
-After running this script, use a standalone XML metadata editor (e.g., USGS Metadata Wizard) to complete the XML metadata. In particular
+Before running this script, ensure that database is complete and clean by running Validate Database tool. Run this script. After running this script, use a standalone XML metadata editor (e.g., USGS Metadata Wizard) to complete the XML metadata. In particular
 
 * Citation will need completing or improving. Note that most geologic-map databases are not published by themselves; usually they are part of a larger work (a map report). Identify the larger work. The title of the database probably should not be identical to (but likely includes) the title of the larger work. The originator(s) of the database may or may not be the same as the originator(s)/author(s) of the larger work. 
 
@@ -284,13 +280,7 @@ After running this script, use a standalone XML metadata editor (e.g., USGS Meta
 
 * You may wish to describe the process steps relevant to creation of the database.
 
-Then validate the edited XML metadata. Revise as needed. When complete,
-
-Run script **FGDC Metadata, step 2** to create standalone XML metadata for each table, feature dataset, and feature class within the database. 
-
-Edit/validate/revise the resulting metadata files, and save. 
-
-Run script **FGDC Metadata, step 3** which imports all the standalone XML metadata back into the database.
+Then validate the edited XML metadata. Revise as needed. When complete, run script [FGDC Metadata, step 2](#FGDC-2) to create standalone XML metadata for each table, feature dataset, and feature class within the database. Edit/validate/revise the resulting metadata files, and save. Run script [FGDC Metadata, step 3](#FGDC-3) which imports all the standalone XML metadata back into the database.
 
 
 | Parameter                       | Explanation                                                  | Data Type |
@@ -299,6 +289,27 @@ Run script **FGDC Metadata, step 3** which imports all the standalone XML metada
 
 
 
+### <a name="FGDC-2"></a>FGDC Metadata, step 2
+
+*[GeMS_FGDC2_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FGDC2_Arc10.py)*
+
+**FGDC Metadata, step 2** helps elaborate FGDC CSDGM2-style metadata for all elements of a GeMS-style geodatabase. This script copies XML metadata for GeMS-style database as a whole and modifies copies to create formal metadata for objects (tables, feature datasets, feature classes) in the database. It does not create metadata for rasters. 
+
+Modifications to input XML metadata are:
+
+* Updating <eainfo> branch using entity descriptions, enumerated value domains, and other domain descriptions taken from the GeMS documentation (transcribed in file GeMS_Definitions.py in Scripts subdirectory of the GeMS_Tools directory) and the input database. These descriptions may be supplemented by a workgroup- or project-specific definition file, most easily created by editing a copy of my_GeMS_Definitions.py, found in the Resources subdirectory of the GeMS_Tools directory. 
+
+* Pruning <dataqual><lineage><srcinfo> branches to include only those appropriate to the object
+
+* Replacing <spdinfo> and <spref> branches with thosepovided automatically for the object by ArcGIS (but not for non-spatial tables)
+
+* Modifying <title> and <supplinfo> text
+
+After running this tool, look at file <input geodatabase>-metadataLog.txt to see what elements remain undescribed. You may provide descriptions by hand editing, or add descriptions to the definionExtensions file and re-run this script. 
+
+Input metadata are expected to conform to the FGDC CSDGM standard. Output metadata approximate this standard. Output may need further ediiting (e.g., with the USGS Metadata Wizard). Use Peter Schweitzer's metadata parser (mp.exe, available as tool USGS MP Metadata Translator (Conversion) in ArcGIS) to check your work.
+
+At present the modified metadata are written to stand-alone XML files. After running this script and performing any subsequent hand editing, you should (1, optionall) purge the geoprocessing history from the database and (2) import the XML metadata into the database with script [FGDC Metadata, step 3](#FGDC-3).
 
 | Parameter                       | Explanation                                                  | Data Type |
 | ------------------------------- | ------------------------------------------------------------ | --------- |
