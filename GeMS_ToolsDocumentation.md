@@ -22,9 +22,9 @@ Here is the current tool set. Click on a tool name to jump to its documentation.
 | [Create New Database](#CreateNewDatabase) | X | | |  |
 | [Deplanarize CAF](#DeplanarizeCAF) | X | | |  |
 | [DMU to .docx](#DMUtodocx) |  | | X | X |
-| [FGDC Metadata, step 1](#FGDCCSDGM2-1) |  | | X |  |
-| [FGDC Metadata, step 2](#FGDCCSDGM2-2) |  | | X |  |
-| [FGDC Metadata, step 3](#FGDCCSDGM2-3) |  | | X |  |
+| [FGDC Metadata, step 1](#FGDC-1) |  | | X |  |
+| [FGDC Metadata, step 2](#FGDC-2) |  | | X |  |
+| [FGDC Metadata, step 3](#FGDC-3) |  | | X |  |
 | [Fix string values](#FixStrings) |  |  | X |  |
 | [Inclination Numbers](#InclinationNumbers) |  | X | |  |
 | [Make Polygons](#MakePolygons) | X | | |  |
@@ -246,9 +246,9 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 
 
-### <a name="FGDCCSDGM-1"></a>FGDC Metadata, step 1
+### <a name="FGDC-1"></a>FGDC Metadata, step 1
 
-*[GeMS_MetadataCSDGM2_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FGDC1_Arc10.py)*
+*[GeMS_FGDC1_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FGDC1_Arc10.py)*
 
 **FGDC Metadata, step 1** helps elaborate CSDGM2-style metadata for all elements of a GeMS-style geodatabase. 
 
@@ -286,11 +286,11 @@ After running this script, use a standalone XML metadata editor (e.g., USGS Meta
 
 Then validate the edited XML metadata. Revise as needed. When complete,
 
-Run script CSDGM Metadata, step 2 to create standalone XML metadata for each table, feature dataset, and feature class within the database. 
+Run script **FGDC Metadata, step 2** to create standalone XML metadata for each table, feature dataset, and feature class within the database. 
 
 Edit/validate/revise the resulting metadata files, and save. 
 
-Run script CSDGM Metadata, step 3 which imports all the standalone XML metadata back into the database.
+Run script **FGDC Metadata, step 3** which imports all the standalone XML metadata back into the database.
 
 
 | Parameter                       | Explanation                                                  | Data Type |
