@@ -246,49 +246,66 @@ Nodes are named by their XY coordinates recorded to within 0.01 map units. We as
 
 
 
+### <a name="FGDCCSDGM-1"></a>FGDC Metadata, step 1
 
+*[GeMS_MetadataCSDGM2_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FGDC1_Arc10.py)*
 
-### <a name="FGDCCSDGM2"></a>FGDC CSDGM2 Metadata
+**FGDC Metadata, step 1** helps elaborate CSDGM2-style metadata for all elements of a GeMS-style geodatabase. 
 
-*[GeMS_MetadataCSDGM2_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_MetadataCSDGM2_Arc10.py)*
+This script:
 
-**FGDC CSDGM2 Metadata** helps elaborate CSDGM2-style metadata for all elements of a GeMS-style geodatabase. 
+* Exports existing ArcGIS metadata to FGDC-format XML.
 
-Writing CSDGM2-style metadata for a geologic-map database presents several challenges:
+* Adds (or replaces) the <supplinfo> branch with a statement that this is a GeMS-style database.
 
-1.    Dataset citation, description, status, spatial domain, keywords, point of contact, data quality, spatial reference framework, and distribution information should be correct and useful.
+* Creates a <dataqual> branch if none is present.
 
-2.    Entity descriptions and entity-attribute information should be correct and useful. 
+* Adds <dataqual><attracc><attraccr>branch with statement referring to ExistenceConfidene and IdentityConfidence attributes within database.
 
-3.    Similar, but not identical, metadata records should be created for the database as a whole and each element (table, feature dataset, and feature class) within the database.
+* Adds <dataqual><posacc><horizpa><horizpar> branch with statement referring to LocationConfidenceMeters attributes within database. 
 
-4.    Metadata should somehow depict the composite nature of a geologic-map database which typically contains several nested datasets. CSDGM2 is most apt for a single dataset. 
+* Adds <dataqual><lineage><srcinfo> branches, one per datasource, that correspond to rows within DataSources table witin database. 
 
-5.    Metadata should be formally correct.
+* Adds (or replaces) <eainfo> branch with statement that summarizes objects (tables, feature datasets, feature classes) within database. 
 
-This script addresses challenges 2, 3, 4, and 5. Entity descriptions and entity-attribute information are supplied from the GeMS documentation and the information contained within database tables DescriptionOfMapUnits, Glossary, and DataSources. You complete a single master metadata record (that for GeologicMap) and other metadata records are constructed by the script. The composite nature of the database is briefly described in a Supplemental Information statement that resides within the Description branch of Identifying Information. Because construction of metadata is scripted AND final records are passed through ArcGIS, they should be formally correct, though you might check this with the mp data parser. 
+* Writes resulting modified metadata to a standalone XML file named <GeMS-style database>-metadata.xml.
 
-You are still responsible for meeting challenge 1. To use this tool, 
+Before running this script, ensure that database is complete and clean by running Validate Database tool. 
 
-- Run script Validate Database to ensure that the database is complete and there are no missing DMU, Glossary, or DataSources entries.
+Run this script.
 
-- In ArcCatalog, go to Customize>Options>Metadata and set Metadata Style to "FGDC CSDGM Metadata". OK and exit. 
+After running this script, use a standalone XML metadata editor (e.g., USGS Metadata Wizard) to complete the XML metadata. In particular
 
-- In ArcCatalog, use the ArcGIS metadata editor to complete the record for the Geologic Map feature dataset. Save. NOTE THAT whatever errors or you create in this master metadata record will be faithfully propagated to metadata records for all parts of the database!
+* Citation will need completing or improving. Note that most geologic-map databases are not published by themselves; usually they are part of a larger work (a map report). Identify the larger work. The title of the database probably should not be identical to (but likely includes) the title of the larger work. The originator(s) of the database may or may not be the same as the originator(s)/author(s) of the larger work. 
 
-- Run this script from the Windows command line. 
+* Data quality/Data sources will need significant editing, parsing the concatenated "Source" and "Notes" fields from the DataSources table, now in the datasource title field, into the various fields required by the CSDGM schema.
 
-- Look at file *geodatabasename*-metadataLog.txt to see what parts of which metadata records need to be completed by hand using the ArcCatalog metadata editor. This will occur wherever you extend the database schema beyond the schema outlined in the GeMS documentation. *If you expect to make metadata for many databases that have the same extensions, modify file GeMS_Definition.py to include descriptions of your extensions.*
+* If you used the Topology Check and Validate Database scripts, you may want to add a statement about the logical consistency of the database.
 
-- Inspect metadata records in ArcCatalog (the Description tab) to see that they are complete. 
+* You may wish to describe the process steps relevant to creation of the database.
 
+Then validate the edited XML metadata. Revise as needed. When complete,
 
-You want ISO metadata? Change your Metadata Style and fix records using the ArcCatalog metadata editor. Export as ISO of your flavor, insofar as ArcCatalog allows. Let us know how this works.
+Run script CSDGM Metadata, step 2 to create standalone XML metadata for each table, feature dataset, and feature class within the database. 
+
+Edit/validate/revise the resulting metadata files, and save. 
+
+Run script CSDGM Metadata, step 3 which imports all the standalone XML metadata back into the database.
+
 
 | Parameter                       | Explanation                                                  | Data Type |
 | ------------------------------- | ------------------------------------------------------------ | --------- |
 | GeMS-style_geodatabase          |                                                              | Workspace |
+
+
+
+
+| Parameter                       | Explanation                                                  | Data Type |
+| ------------------------------- | ------------------------------------------------------------ | --------- |
+| GeMS-style_geodatabase          |                                                              | Workspace |
+| XML metadata                    | Stand-alone XML metadata for input GeMS-style database. Typically prepared with script CSDGM metadata, step 1, and then extensively modified using an XML metadata editor such as the USGS FORT Metadata Wizard. Note that we do NOT extract this XML from the input database. This is because--at least at version 10.5 of ArcGIS--the FGDC metadata import-export cycle is not conservative: you do not get out what you put in. | File |
 | definitionExtensions (Optional) | Optional: file with extensions to definitions given in GeMS_Definitions.py. Useful for persistent entity and field descriptions, amongst other things. See file [my_GeMSDefinitions.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/my_GeMSDefinitions.py), in Scripts directory of GeMS_Tools, for an example and further directions. | File      |
+
 
 
 
@@ -296,13 +313,12 @@ You want ISO metadata? Change your Metadata Style and fix records using the ArcC
 
 *[GeMS_FixStrings_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FixStrings_Arc10.py)*
 
-**Fix string values**:
-
-Cleans up text strings in a GeMS database. Removes leading and trailing spaces and fixes bad values.
+**Fix string values** cleans up text strings in a GeMS database. Removes leading and trailing spaces and fixes bad values.
 
 | **Parameter**                         | **Explanation**                                              | **Data Type** |
 | ------------------------------------- | ------------------------------------------------------------ | ------------- |
 | input_geodatabase                     | An existing GeMS-style geodatabase.                          | Workspace     |
+
 
 
 ### <a name="InclinationNumbers"></a>Inclination Numbers
