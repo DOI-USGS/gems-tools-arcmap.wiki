@@ -349,7 +349,7 @@ and similar. Any error messages from the import process are deleted; to preserve
 
 *[GeMS_FixStrings_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FixStrings_Arc10.py)*
 
-**Fix string values** cleans up text strings in a GeMS database. Removes leading and trailing spaces and fixes bad values.
+**Fix strings** cleans up text strings in a GeMS database. Removes leading and trailing spaces and fixes bad values.
 
 | **Parameter**                         | **Explanation**                                              | **Data Type** |
 | ------------------------------------- | ------------------------------------------------------------ | ------------- |
