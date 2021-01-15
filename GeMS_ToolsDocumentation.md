@@ -318,6 +318,31 @@ At present the modified metadata are written to stand-alone XML files. After run
 | definitionExtensions (Optional) | Optional: file with extensions to definitions given in GeMS_Definitions.py. Useful for persistent entity and field descriptions, amongst other things. See file [my_GeMSDefinitions.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/my_GeMSDefinitions.py), in Scripts directory of GeMS_Tools, for an example and further directions. | File      |
 
 
+### <a name="FGDC-3"></a>FGDC Metadata, step 3
+
+*[GeMS_FGDC3_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FGDC3_Arc10.py)*
+
+**FGDC Metadata, step 3** helps elaborate FGDC CSDGM2-style metadata for all elements of a GeMS-style geodatabase. The script imports standalone XML metadata files into a GeMS-style geologic map database. XML files may be prepared with tools CSDGM Metadata, step1 and CSDGM Metadata, step2 and hand editing with a standalone metadata editor such as the USGS Metadata Wizard.
+
+Given a database named DB.gdb, XML files are assumed to be named
+
+* DB-metadata.xml
+
+* DB_Glossary-metadata.xml
+
+* DB_GeologicMap-metadata.xml
+
+* DB_ContactsAndFaults-metadata.xml
+
+and similar. Any error messages from the import process are deleted; to preserve them, edit the script to set debug = True.
+
+| Parameter                       | Explanation                                                  | Data Type |
+| ------------------------------- | ------------------------------------------------------------ | --------- |
+| GeMS-style_geodatabase          |                                                              | Workspace |
+| xml directory (optional)        | Directory which contains XML metadata files. Default is the directory which hosts the GeMS_style_geodatabase. | Folder |
+
+
+
 
 
 ### <a name="FixStrings"></a>Fix Strings
