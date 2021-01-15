@@ -18,10 +18,14 @@ GeMS stores metadata at three levels:
 
    1. Fix missing values (except for xxxID values)
    2. Add missing entries to tables DataSources and Glossary. Remove unused entries
-   3. Run the [(re)Set ID Values](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#(re)SetIDValues) script
+   3. Run the [Set ID Values](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#SetIDValues) script
    4. Repeat until there are no problems with missing values, unused entries, or duplicate ID values
 
-3. Fire up the Metadata Wizard (https://github.com/usgs/fort-pymdwizard) to create a formal metadata record for the geodatabase as a whole.  Much of the required material is present within a GeMS database, in the file [GeMS_Definitions.py](https://github.com/usgs/GeMS_Tools/Scripts/GeMS_Definitions.py), and in the GeMS documentation. I (RH) have a half-finished set of scripts to extract this material and supply it to the Metadata Wizard, but it's nowhere near ready
+3. Run script FGDC Metadata, step 1 to export, from Arc, a preliminary formal metadata record for the geodatabase as a whole. Fire up the Metadata Wizard (https://github.com/usgs/fort-pymdwizard) and complete this record. See documentation in this wiki, or read the script tool interface. Validate the edited XML metadata. Revise as needed. 
+
+4. When geodatabase-level metadata are complete, run script FGDC Metadata, step 2 to create standalone XML metadata for each table, feature dataset, and feature class within the geodatabase. If necessary, edit/validate/revise the resulting metadata files. 
+
+5. Run script FGDC Metadata, step 3 which imports all the standalone XML metadata back into the database.
 
    A couple of suggestions:
 
