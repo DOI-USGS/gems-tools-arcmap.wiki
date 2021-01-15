@@ -292,6 +292,19 @@ You want ISO metadata? Change your Metadata Style and fix records using the ArcC
 
 
 
+### <a name="FixStrings"></a>Fix Strings
+
+*[GeMS_FixStrings_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FixStrings_Arc10.py)*
+
+**Fix string values**:
+
+Cleans up text strings in a GeMS database. Removes leading and trailing spaces and fixes bad values.
+
+| **Parameter**                         | **Explanation**                                              | **Data Type** |
+| ------------------------------------- | ------------------------------------------------------------ | ------------- |
+| input_geodatabase                     | An existing GeMS-style geodatabase.                          | Workspace     |
+
+
 ### <a name="InclinationNumbers"></a>Inclination Numbers
 
 *[GeMS_InclinationNumbers_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_InclinationNumbers_Arc10.py)*
@@ -322,21 +335,8 @@ def isPlanar(orientationType):
     return isPlanarType
 ```
 
-###<a name="FixStrings"></a>Fix Strings
 
-*[GeMS_FixStrings_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_FixStrings_Arc10.py)*
-
-**Fix string values**:
-
-Cleans up text strings in a GeMS database. Removes leading and trailing spaces and fixes bad values.
-
-| **Parameter**                         | **Explanation**                                              | **Data Type** |
-| ------------------------------------- | ------------------------------------------------------------ | ------------- |
-| input_geodatabase                     | An existing GeMS-style geodatabase.                          | Workspace     |
-
-
-
-###<a name="MakePolygons"></a>Make Polygons
+### <a name="MakePolygons"></a>Make Polygons
 
 *[GeMS_MakePolys3_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_MakePolys3_Arc10.py)*
 
