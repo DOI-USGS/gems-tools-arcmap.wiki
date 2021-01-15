@@ -758,7 +758,7 @@ Databases with a variety of schema may meet these criteria. **Validate Database*
 Output is written to several files in *Output_workspace*: *Input*.gdb-Validation.html, *Input*.gdb-ValidationErrors.html, *Input*.gdb-vFgdcMetadata.txt, *Input*.gdb-vFgdcMetadata.xml, and *Input*.gdb-vFgdcMetadataErrors.txt.  Topology errors are recorded in *Input*_Validation.gdb.
 
 
-***If ArcMap is open, any joins--e.g., MapUnitPolys to DescriptionOfMapUnits--may need to be removed. If, when running this script from ArcMap, it fails to inventory some feature classes, try running it from ArcCatalog.*** 
+***If ArcMap is open, any joins--e.g., MapUnitPolys to DescriptionOfMapUnits--may need to be removed. If, when running this script from ArcMap, it fails to inventory some feature classes, try running it from ArcCatalog. If MapUnitPolys, ContactsAndFaults, or a similar feature class in another feature dataset participates in a relationship class--e.g., feature-linked annotation--ArcGIS may crash when the script attempts to copy the feature class into the Validation gdb to check topology.*** 
 
 Note that using this script with a geodatabase with a schema that differs significantly from GeMS may not yield a useful report.
 
@@ -766,3 +766,6 @@ Note that using this script with a geodatabase with a schema that differs signif
 | --------------------------- | ------------------------------------------------------------ | ------------- |
 | Input_geodatabase           | A file geodatase (.gdb). The .gdb extension must be included. | Workspace     |
 | Output_workspace (optional) | A directory that must exist and be writable. If no directory is specified, defaults to host directory for *Input_geodatabase*. | Folder        |
+| Refresh GeoMaterialDict     | Databases built with earlier versions of the GeMS toolbox will generate numerous errors associated with GeoMaterialDict and GeoMaterial values. Check this box to replace the GeoMaterialDict table in the database with the current version. The GeoMaterials domain (available as a picklist while editing the DescriptionOfMapUnits table) is also replaced. ***This option permanently modifies the geodatabase. Perhaps you should back it up before using this option.*** | Boolean |
+| Skip topology checks        | If checked, potentially time-consuming topology checks will be skipped and database will FAIL level 2 and level 3 compliance checks. This may be useful when testing for other aspects of compliance with the GeMS schema. | Boolean |
+| Delete unused Glossary and DataSources rows | Automatically delete any rows in Glossary and DataSources that describe Terms and Sources that are unused elsewhere in the database. If deleted rows have missing required values these still show up as errors. Rerun the Validate Database script to clear such errors. Deletion of a Glossary row may render a DataSource row unneeded. Rerun the Validate Database script to discover such errors. ***This option permanently modifies the geodatabase. Perhaps you should back it up before using this option.*** | Boolean |
