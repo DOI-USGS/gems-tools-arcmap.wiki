@@ -25,6 +25,7 @@ Here is the current tool set. Click on a tool name to jump to its documentation.
 | [FGDC Metadata, step 2](#FGDC-2) |  | | X |  |
 | [FGDC Metadata, step 3](#FGDC-3) |  | | X |  |
 | [Fix string values](#FixStrings) |  |  | X |  |
+| [Geologic Names Check](#GeolexCheck) | | | X | X |
 | [Inclination Numbers](#InclinationNumbers) |  | X | |  |
 | [Make Polygons](#MakePolygons) | X | | |  |
 | [Make Topology](#MakeTopology) | X | | |  |
@@ -338,6 +339,21 @@ and similar. Any error messages from the import process are deleted; to preserve
 | **Parameter**                         | **Explanation**                                              | **Data Type** |
 | ------------------------------------- | ------------------------------------------------------------ | ------------- |
 | input_geodatabase                     | An existing GeMS-style geodatabase.                          | Workspace     |
+
+
+
+### <a name="GeolexCheck"></a>Geologic Names Check
+
+*[GeMS_GeolexCheck_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_GeolexCheck_Arc10.py)*
+
+**Geologic Names Check** automates some of the steps in a geologic names review as required by USGS publication policy. It searches within the DescriptionOfMapUnits table for names and usages found in the U.S. Geologic Names Lexicon (Geolex) and provides a report template in spreadsheet form for the author and reviewer to use during the review process. The tool reports the Geolex names found within the map unit name, the usages associated with those names, and whether or not the author's choice of geographic extent matches that found in Geolex. Comparisons of age and status (formal vs informal) are not at this time considered.
+
+| **Parameter**                         | **Explanation**                                              | **Data Type** |
+| ------------------------------------- | ------------------------------------------------------------ | ------------- |
+| DMU_Table                     | a GeMS-compliant DescriptionOfMapUnits table. Must contain the fields HierarchyKey, MapUnit, Fullname, and Age, but they may be in any order, need not be CamelCase, and there are no special constraints on how the values are formatted. Values in Name are searched for Geolex names. If no Geolex name is found, Fullname is searched as well.        | Workspace     |
+| States_extent | One or more (comma separated) state or territory abbreviations. Examples are "WA", or "ID,OR,WA" | String |
+| open_report_when_completed? (optional) | Should the Excel report file be opened when the script has finished running? | Boolean|
+
 
 
 
