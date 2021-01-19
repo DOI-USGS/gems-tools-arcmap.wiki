@@ -350,7 +350,7 @@ and similar. Any error messages from the import process are deleted; to preserve
 
 | **Parameter**                         | **Explanation**                                              | **Data Type** |
 | ------------------------------------- | ------------------------------------------------------------ | ------------- |
-| DMU_Table                     | a GeMS-compliant DescriptionOfMapUnits table. Must contain the fields HierarchyKey, MapUnit, Fullname, and Age, but they may be in any order, need not be CamelCase, and there are no special constraints on how the values are formatted. Values in Name are searched for Geolex names. If no Geolex name is found, Fullname is searched as well.        | Workspace     |
+| DMU_Table                     | a GeMS-compliant DescriptionOfMapUnits table. Must contain the fields HierarchyKey, MapUnit, Fullname, and Age, but they may be in any order, need not be CamelCase, and there are no special constraints on how the values are formatted. Values in Name are searched for Geolex names. If no Geolex name is found, Fullname is searched as well.        | Table  |
 | States_extent | One or more (comma separated) state or territory abbreviations. Examples are "WA", or "ID,OR,WA" | String |
 | open_report_when_completed? (optional) | Should the Excel report file be opened when the script has finished running? | Boolean|
 
