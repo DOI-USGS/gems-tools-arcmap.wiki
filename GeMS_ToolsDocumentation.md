@@ -361,7 +361,7 @@ and similar. Any error messages from the import process are deleted; to preserve
 
 *[GeMS_InclinationNumbers_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_InclinationNumbers_Arc10.py)*
 
-Creates annotation feature class OrientationPointLabels with dip and plunge numbers for appropriate features within OrientationPoints. Adds a layer representing the new annotation feature class to your map composition. 
+Creates point feature class OrientationPointLabels with dip and plunge numbers for appropriate features within OrientationPoints. Adds a layer representing the new feature class to your map composition. 
 
 Note that this script invokes a definition query using PlotAtScale values. These must exist! If the output layer appears to be empty, open layer properties and delete the definition query. Do you see inclination numbers? Good. Run **Set PlotAtScales** and then rerun **Inclination Numbers**
 
