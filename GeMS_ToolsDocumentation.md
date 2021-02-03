@@ -675,7 +675,7 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 
 *[GeMS_TopologyCheck_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_TopologyCheck_Arc10.py)*
 
-**Topology Check** analyzes a map-like feature dataset within a GeMS database for topology appropriate for a geologic map. It assumes there is a DescriptionOfMapUnits table within the host geodatabase. Analysis does not alter the input geodatabase. Tool is very useful for catching digitizing errors related to poorly-controlled snapping. See head of the script file for more information. 
+**Topology Check** analyzes a map-like feature dataset within a GeMS database for topology appropriate for a geologic map. It assumes there is a DescriptionOfMapUnits table within the host geodatabase. Analysis does not alter the input geodatabase. The tool is very useful for catching digitizing errors related to poorly-controlled snapping. See head of the script file for more information. 
 
 Not all geologic-map topology errors will be identified. Some of the features identified may not be errors. Use your judgement!
 
