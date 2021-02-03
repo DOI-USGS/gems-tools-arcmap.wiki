@@ -681,16 +681,16 @@ Not all geologic-map topology errors will be identified. Some of the features id
 
 Output is a folder _inGdb_\_Topology, located in the same folder as the input geodatabase, that contains geodatabase _inGdb_\_TopologyCheck.gdb and HTML file _FDS_.html, where _FDS_ is the name of the analyzed feature dataset. Within _inGdb_\_TopologyCheck.gdb/_FDS_ are several feature classes:
 * _**xxx**_**ContactsAndFaults**---copy of input ContactsAndFaults
-* **_xxx_MapUnitPolys**---copy of input MapUnitPoints
-* **_xxx_ContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
-* **_xxx_ContactsAndFaults_unplanarized**---unplanarized CAF
+* _**xxx**_**MapUnitPolys**---copy of input MapUnitPoints
+* _**xxx**_**ContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
+* _**xxx**_**ContactsAndFaults_unplanarized**---unplanarized CAF
 * **errors\__xxx_\_BadNodes**---nodes with probable geologic-topology inconsistencies
 * **errors\__xxx_\_FaultFlipNodes**---nodes at which fault-line direction changes. Probably one fault line should be flipped
 * **_FDS_\_topology**---ESRI topology class
 * **errors\__FDS_\_line**---ESRI topology errors
 * **errors\__FDS_\_point**---" "
 * **errors\__FDS_\_poly**---" "
-* **_xxx_MissingConcealedCAF_nodes**---nodes at which a concealed contact could be drawn
+* _**xxx**_**MissingConcealedCAF_nodes**---nodes at which a concealed contact could be drawn
 
 _xxx_ is a short token that signifies the feature dataset. Feature classes errors_\_FDS_\_line, errors_\_FDS_\_point, and errors_\_FDS_\_poly are each only present if there are errors of that geometry. 
 
