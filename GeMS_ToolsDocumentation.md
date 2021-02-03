@@ -698,7 +698,7 @@ For each feature class within which duplicate point features are detected, a tab
 * dups\__FC_
 is written, where _FC_ is the name of the feature class. 
 
-**BadNodes **includes:
+**errors\__xxx_\_BadNodes** includes:
 * 1-arc nodes that are not faults (i.e., non-fault dangles)
 * 2-arc nodes at which there is a change in Type, or one arc is concealed and one is not 
 * 3-arc nodes at which:
