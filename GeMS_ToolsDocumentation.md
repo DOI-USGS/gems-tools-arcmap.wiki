@@ -680,7 +680,7 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 Not all geologic-map topology errors will be identified. Some of the features identified may not be errors. Use your judgement!
 
 Output is a folder _inGdb_\_Topology, located in the same folder as the input geodatabase, that contains geodatabase _inGdb_\_TopologyCheck.gdb and HTML file _FDS_.html, where _FDS_ is the name of the analyzed feature dataset. Within _inGdb_\_TopologyCheck.gdb/_FDS_ are several feature classes:
-* ** _xxx_ContactsAndFaults**---copy of input ContactsAndFaults
+* _**xxx**_**ContactsAndFaults**---copy of input ContactsAndFaults
 * **_xxx_MapUnitPolys**---copy of input MapUnitPoints
 * **_xxx_ContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
 * **_xxx_ContactsAndFaults_unplanarized**---unplanarized CAF
