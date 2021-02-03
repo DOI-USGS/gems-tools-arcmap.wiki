@@ -679,7 +679,7 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 
 Not all geologic-map topology errors will be identified. Some of the features identified may not be errors. Use your judgement!
 
-Output is a folder _inGDb_\_Topology, located in the same folder as the input geodatabase, that contains geodatabase _inGdb_\_TopologyCheck.gdb and HTML file _FDS_.html, where _FDS_ is the name of the analyzed feature dataset. Within _inGdb_\_TopologyCheck.gdb/_FDS_ are several feature classes:
+Output is a folder _inGdb_\_Topology, located in the same folder as the input geodatabase, that contains geodatabase _inGdb_\_TopologyCheck.gdb and HTML file _FDS_.html, where _FDS_ is the name of the analyzed feature dataset. Within _inGdb_\_TopologyCheck.gdb/_FDS_ are several feature classes:
 * **xxxContactsAndFaults**---copy of input ContactsAndFaults
 * **xxxMapUnitPolys**---copy of input MapUnitPoints
 * **xxxContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
@@ -687,17 +687,18 @@ Output is a folder _inGDb_\_Topology, located in the same folder as the input ge
 * **errors\__xxx_\_BadNodes**---nodes with probable geologic-topology inconsistencies
 * **errors\__xxx_\_FaultFlipNodes**---nodes at which fault-line direction changes. Probably one fault line should be flipped
 * **_FDS_\_topology**---ESRI topology class
-* **errors_FDS_\_line**---ESRI topology errors
-* **errors_FDS_\_point**---" "
-* **errors_<FDS>_\_poly**---" "
+* **errors\__FDS_\_line**---ESRI topology errors
+* **errors\__FDS_\_point**---" "
+* **errors\__FDS_\_poly**---" "
 * **xxxMissingConcealedCAF_nodes**---nodes at which a concealed contact could be drawn
+
 _xxx_ is a short token that signifies the feature dataset. Feature classes errors_\_FDS_\_line, errors_\_FDS_\_point, and errors_\_FDS_\_poly are each only present if there are errors of that geometry. 
 
 For each feature class within which duplicate point features are detected, a table 
 * dups\__FC_
 is written, where _FC_ is the name of the feature class. 
 
-BadNodes includes:
+**BadNodes **includes:
 * 1-arc nodes that are not faults (i.e., non-fault dangles)
 * 2-arc nodes at which there is a change in Type, or one arc is concealed and one is not 
 * 3-arc nodes at which:
