@@ -746,9 +746,7 @@ def isFault(lType):
 | Parameter                                               | Explanation                                                  | Data Type      |
 | ------------------------------------------------------- | ------------------------------------------------------------ | -------------- |
 | Feature dataset   | A map-like feature dataset. Contains xxxContactsAndFaults (arcs) and xxxMapUnitPolys (polygon) feature classes.| Feature dataset      |
-| HKey test value   | MapUnits with HierarchyKey values less than HKey test value are deemed covering units beneath which one might choose to draw concealed faults and contacts. HKey test value is typically a string, something like '2', or '01-02'. Don't enter the enclosing quotes. 
-See the DescriptionOfMapUnits table in the database you are analyzing to select a value.
-Correct identification of covering units requires that the youngest "map units" (water, permanent snow, unmapped area) have the lowest HKey values. Covering units may not be correctly identified in some cases in which map units are divided into rock-type silos (e.g., "Igneous Rocks").
+| HKey test value   | MapUnits with HierarchyKey values less than HKey test value are deemed covering units beneath which one might choose to draw concealed faults and contacts. HKey test value is typically a string, something like '2', or '01-02'. Don't enter the enclosing quotes.   See the DescriptionOfMapUnits table in the database you are analyzing to select a value.   Correct identification of covering units requires that the youngest "map units" (water, permanent snow, unmapped area) have the lowest HKey values. Covering units may not be correctly identified in some cases in which map units are divided into rock-type silos (e.g., "Igneous Rocks").
  | String        |
 
 
@@ -798,11 +796,8 @@ Flags those features that:
 
 Note that entries in a geochem, geochron, or sample table that represent multiple samples taken at a single locale will (incorrectly) generate errors. 
 
-##### <a name"SmallFeatures"></a>Small feature inventory
 
-Uses the values for minimum line length, minimum polygon area, and minimum polygon width to identify arcs and polygons that are, perhaps, too small. Note that none of these are in any sense errors in the content of the geologic map. 
-
-These inventories may be useful to find digitizing errors and to help enforce cartographic standards regarding minimum map-unit polygon size. 
+ 
 
 ### <a name="TranslateToShapefiles"></a>Translate To Shapefiles
 
