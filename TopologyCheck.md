@@ -1,4 +1,4 @@
-**_This page needs revision to reflect the new (as of 2 February 2021) Topology Check tool_**
+**_This page is out of date. It does not reflect the new (as of 2 February 2021) Topology Check tool_**
 
 The GeMS **[Topology Check](https://github.com/usgs/GeMS_Tools/wiki/GeMS_ToolsDocumentation#TopologyCheck)** script examines topological aspects of a geologic map database that cannot be checked with standard topology tools in ArcGIS. As a convenience it also incorporates some standard topology checks.  
 
