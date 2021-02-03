@@ -679,22 +679,22 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 
 Not all geologic-map topology errors will be identified. Some of the features identified may not be errors. Use your judgement!
 
-Output is a folder _<inGDb>_Topology_, located in the same folder as the input geodatabase, that contains geodatabase _<inGdb>_TopologyCheck.gdb_ and HTML file _<FDS>.html_, where _<FDS>_ is the name of the analyzed feature dataset. Within _<inGdb>_TopologyCheck.gdb/<FDS>_ are several feature classes:
+Output is a folder _inGDb__Topology, located in the same folder as the input geodatabase, that contains geodatabase _inGdb__TopologyCheck.gdb and HTML file _FDS_.html, where _FDS_ is the name of the analyzed feature dataset. Within _inGdb__TopologyCheck.gdb/FDS_ are several feature classes:
 * **xxxContactsAndFaults**---copy of input ContactsAndFaults
 * **xxxMapUnitPolys**---copy of input MapUnitPoints
 * **xxxContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
 * **xxxContactsAndFaults_unplanarized**---unplanarized CAF
-* **errors_xxx_BadNodes**---nodes with probable geologic-topology inconsistencies
-* **errors_xxx_FaultFlipNodes**---nodes at which fault-line direction changes. Probably one fault line should be flipped
-* **<FDS>_topology**---ESRI topology class
-* **errors_<FDS>_line**---ESRI topology errors
-* **errors_<FDS>_point**---" "
+* **errors__xxx__BadNodes**---nodes with probable geologic-topology inconsistencies
+* **errors__xxx__FaultFlipNodes**---nodes at which fault-line direction changes. Probably one fault line should be flipped
+* **_FDS__topology**---ESRI topology class
+* **errors_FDS__line**---ESRI topology errors
+* **errors_FDS__point**---" "
 * **errors_<FDS>_poly**---" "
 * **xxxMissingConcealedCAF_nodes**---nodes at which a concealed contact could be drawn
-_xxx_ is a short token that signifies the feature dataset. Feature classes errors__<FDS>__line, errors_<FDS>_point, and errors_<FDS>_poly are each only present if there are errors of that geometry. 
+_xxx_ is a short token that signifies the feature dataset. Feature classes errors__FDS__line, errors__FDS__point, and errors__FDS__poly are each only present if there are errors of that geometry. 
 
 For each feature class within which duplicate point features are detected, a table 
-* dups_<FC>
+* dups__FC_
 is written, where <FC> is the name of the feature class. 
 
 BadNodes includes:
