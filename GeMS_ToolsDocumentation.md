@@ -680,17 +680,17 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 Not all geologic-map topology errors will be identified. Some of the features identified may not be errors. Use your judgement!
 
 Output is a folder _inGdb_\_Topology, located in the same folder as the input geodatabase, that contains geodatabase _inGdb_\_TopologyCheck.gdb and HTML file _FDS_.html, where _FDS_ is the name of the analyzed feature dataset. Within _inGdb_\_TopologyCheck.gdb/_FDS_ are several feature classes:
-* **xxxContactsAndFaults**---copy of input ContactsAndFaults
-* **xxxMapUnitPolys**---copy of input MapUnitPoints
-* **xxxContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
-* **xxxContactsAndFaults_unplanarized**---unplanarized CAF
+* **_xxx_ContactsAndFaults**---copy of input ContactsAndFaults
+* **_xxx_MapUnitPolys**---copy of input MapUnitPoints
+* **_xxx_ContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
+* **_xxx_ContactsAndFaults_unplanarized**---unplanarized CAF
 * **errors\__xxx_\_BadNodes**---nodes with probable geologic-topology inconsistencies
 * **errors\__xxx_\_FaultFlipNodes**---nodes at which fault-line direction changes. Probably one fault line should be flipped
 * **_FDS_\_topology**---ESRI topology class
 * **errors\__FDS_\_line**---ESRI topology errors
 * **errors\__FDS_\_point**---" "
 * **errors\__FDS_\_poly**---" "
-* **xxxMissingConcealedCAF_nodes**---nodes at which a concealed contact could be drawn
+* **_xxx_MissingConcealedCAF_nodes**---nodes at which a concealed contact could be drawn
 
 _xxx_ is a short token that signifies the feature dataset. Feature classes errors_\_FDS_\_line, errors_\_FDS_\_point, and errors_\_FDS_\_poly are each only present if there are errors of that geometry. 
 
@@ -745,20 +745,14 @@ def isFault(lType):
 
 | Parameter                                               | Explanation                                                  | Data Type      |
 | ------------------------------------------------------- | ------------------------------------------------------------ | -------------- |
-| Geodatabase                                             | Input Geodatabase. Note that code was developed with file geodatabases (.gdb) and you may encounter bugs with a personal geodatabase (.mdb). | Workspace      |
-| Validate_topology_of_all_­feature_datasets (Optional)   | Default is unchecked (false). Check to evaluate topology of all feature datasets within input geodatabase.  Evaluation of a feature dataset that lacks an identifiable *ContactsAndFaults* feature class will trigger an error. | Boolean        |
-| Validate_topology_of_these_­feature_datasets (Optional) | Select specific feature datasets to evaluate. Note that if no feature datasets are selected and Validate_topology_of_all_feature_datasets is unchecked the *GeologicMap* feature dataset will be evaluated by default. Evaluation of a feature dataset that lacks an identifiable *ContactsAndFaults* feature class will trigger an error. Checking "Validate_topology_of_all_data_sets" overrides any selection made here. | Multiple Value |
-| Line_and_polygon_topology                               | Default is checked (true). Check to create and validate an ArcGIS topology class for each feature dataset. [See discussion below](#LineAndPolygonTopology). Any identified errors are written to feature classes *errors_xxxTopology_line, errors_xxxTopology_point*, and *errors_xxxTopology_poly*. | Boolean        |
-| Nodes                                                   | Geologic map-logic imposes another set of topological constraints on nodes (line junctions) in the ContactsAndFaults feature class. [See discussion below](#Nodes). | Boolean        |
-| Fault_directions                                        | Fault lines that are contiguous generally should have the same direction. This, for example, allows thrust teeth to consistently be on same side. Fault lines are identified with the SQL query `"TYPE" LIKE '%fault%'` Nodes where fault direction changes are written to feature class *errors_xxxFaultDirNodes*. [See discussion below](#FaultDirection). | Boolean        |
-| MapUnit_adjacency                                       | Creates tables, in the output HTML file, of adjacent map units for three classes of lines. [See discussion below](#MapUnitAdjacency). | Boolean        |
-| Identify_duplicate_point_­features                      | Scans each point feature class and identifies possible duplicate features. Any duplicates are listed in tables *dups_XXXXXX.* [See discussion below](#DuplicatePointFeatures). | Boolean        |
-| Identify_short_lines_small_­polys_and_sliver_polys      | Scans ContactsAndFaults and MapUnitPolys feature classes to identify lines that are shorter than a threshold value, polygons that are smaller than a threshold value, and polygons that have area-circumference ratios (polygon width) that are smaller than a threshold value. Map scale denominator (below) must be set correctly! Identified features are written to feature classes *errors_xxxShortArcs*, *errors_xxxSkinnyPolys*, and *errors_xxxSmallPolys*. | Boolean        |
-| Map_scale_denominator                                   | Value used to identify too-short arcs, too-small polys, and too-skinny polys. Integer. | Long           |
-| minimum_line_length__mm                                 | Threshold value, in millimeters at map scale, used to identify too-short arcs. | Double         |
-| minimum_poly_area__sq_mm                                | Threshold value, in square millimeters at map scale, used to identify too-small polygons. | Double         |
-| minimum_poly_width__mm                                  | Threshold value, in millimeters at map scale, used to identify sliver polygons. | Double         |
-| force_exit_with_error                                   | Default is unchecked (false). When checked, forces an error upon normal completion of script. Useful when debugging, as it returns focus to the script window while preserving all input values. | Boolean        |
+| Feature dataset   | A map-like feature dataset. Contains xxxContactsAndFaults (arcs) and xxxMapUnitPolys (polygon) feature classes.| Feature dataset      |
+| HKey test value   | MapUnits with HierarchyKey values less than HKey test value are deemed covering units beneath which one might choose to draw concealed faults and contacts. HKey test value is typically a string, something like '2', or '01-02'. Don't enter the enclosing quotes. 
+
+See the DescriptionOfMapUnits table in the database you are analyzing to select a value.
+
+Correct identification of covering units requires that the youngest "map units" (water, permanent snow, unmapped area) have the lowest HKey values. Covering units may not be correctly identified in some cases in which map units are divided into rock-type silos (e.g., "Igneous Rocks").
+ | String        |
+
 
 ##### <a name="LineAndPolygonTopology"></a>Line and polygon topology includes the following rules
 
