@@ -747,9 +747,7 @@ def isFault(lType):
 | ------------------------------------------------------- | ------------------------------------------------------------ | -------------- |
 | Feature dataset   | A map-like feature dataset. Contains xxxContactsAndFaults (arcs) and xxxMapUnitPolys (polygon) feature classes.| Feature dataset      |
 | HKey test value   | MapUnits with HierarchyKey values less than HKey test value are deemed covering units beneath which one might choose to draw concealed faults and contacts. HKey test value is typically a string, something like '2', or '01-02'. Don't enter the enclosing quotes. 
-
 See the DescriptionOfMapUnits table in the database you are analyzing to select a value.
-
 Correct identification of covering units requires that the youngest "map units" (water, permanent snow, unmapped area) have the lowest HKey values. Covering units may not be correctly identified in some cases in which map units are divided into rock-type silos (e.g., "Igneous Rocks").
  | String        |
 
