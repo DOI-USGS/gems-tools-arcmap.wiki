@@ -38,7 +38,7 @@ Here is the current tool set. Click on a tool name to jump to its documentation.
 | [Set PlotAtScale Values](#SetPlotAtScaleValues) |  | X | X |  |
 | [Set Symbol Values](#SetSymbolValues) |  | X | X |  |
 | [Symbol to RGB](#SymbolToRGB) |  | | X |  |
-| [Topology Check](#TopologyCheck) |  | | X | X |
+| [Topology Check](#TopologyCheck) |  | | | X |
 | [Translate to Shapefiles](#TranslateToShapefiles) |  | | X |  |
 | [Validate Database](#ValidateDatabase) |  | | X | X |
 
@@ -675,9 +675,43 @@ Calculates values of AreaFillRGB in table DescriptionOfMapUnits of a GeMS-style 
 
 *[GeMS_TopologyCheck_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_TopologyCheck_Arc10.py)*
 
-**Topology Check** evaluates topological aspects of feature datasets in a GeMS-style geologic map geodatabase. It does not substantially alter the input geodatabase. Output is a new geodatabase *inGeodatabase_*errors.gdb and an HTML file *inGeodatabase*_topologyReport.html. For each feature dataset evaluated the output geodatabase will contain a feature dataset of the same name that contains feature classes which identify possible errors of various kinds. Default is that only the GeologicMap feature dataset is evaluated. 
+**Topology Check** analyzes a map-like feature dataset within a GeMS database for topology appropriate for a geologic map. It assumes there is a DescriptionOfMapUnits table within the host geodatabase. Analysis does not alter the input geodatabase. Tool is very useful for catching digitizing errors related to poorly-controlled snapping. See head of the script file for more information. 
 
-Note that not all possible topological errors will be identified by this script. Some “errors” flagged by this script may be acceptable. Use your judgment!
+Not all geologic-map topology errors will be identified. Some of the features identified may not be errors. Use your judgement!
+
+Output is a folder _<inGDb>_Topology_, located in the same folder as the input geodatabase, that contains geodatabase _<inGdb>_TopologyCheck.gdb_ and HTML file _<FDS>.html_, where _<FDS>_ is the name of the analyzed feature dataset. Within _<inGdb>_TopologyCheck.gdb/<FDS>_ are several feature classes:
+•	**xxxContactsAndFaults**---copy of input ContactsAndFaults
+•	**xxxMapUnitPolys**---copy of input MapUnitPoints
+•	**xxxContactsAndFaults_planarized**---planarized CAF, with left and right polygon info
+•	**xxxContactsAndFaults_unplanarized**---unplanarized CAF
+•	**errors_xxx_BadNodes**---nodes with probable geologic-topology inconsistencies
+•	**errors_xxx_FaultFlipNodes**---nodes at which fault-line direction changes. Probably one fault line should be flipped
+•	**<FDS>_topology**---ESRI topology class
+•	**errors_<FDS>_line**---ESRI topology errors
+•	**errors_<FDS>_point**---" "
+•	**errors_<FDS>_poly**---" "
+•	**xxxMissingConcealedCAF_nodes**---nodes at which a concealed contact could be drawn
+_xxx_ is a short token that signifies the feature dataset. Feature classes errors__<FDS>__line, errors_<FDS>_point, and errors_<FDS>_poly are each only present if there are errors of that geometry. 
+
+For each feature class within which duplicate point features are detected, a table 
+•	dups_<FC>
+is written, where <FC> is the name of the feature class. 
+
+BadNodes includes:
+* 1-arc nodes that are not faults (i.e., non-fault dangles)
+* 2-arc nodes at which there is a change in Type, or one arc is concealed and one is not 
+* 3-arc nodes at which:
+* * 1 or 2 arcs are concealed
+* * no two arcs have same Type
+* * all arcs are concealed and not all adjoining map units are identical
+* * all arcs are not faults and the youngest adjoining map unit is not bounded by arcs of same Type (note that for some maps this rule may not be applicable)
+•	4-arc nodes at which:
+o	opposite arcs don't have same Type
+o	0, 3, or 4 arcs are concealed
+o	all arcs are faults
+o	fault marks transition from unconcealed to concealed crossing arcs
+•	any 5+ arc nodes 
+
 
 The **Nodes** and **MapUnit adjacency** modules use functions *isFault* and *isContact*. These functions, listed below, may need to be modified for some geodatabases. 
 
