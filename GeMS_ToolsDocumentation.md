@@ -38,7 +38,7 @@ Here is the current tool set. Click on a tool name to jump to its documentation.
 | [Set PlotAtScale Values](#SetPlotAtScaleValues) |  | X | X |  |
 | [Set Symbol Values](#SetSymbolValues) |  | X | X |  |
 | [Symbol to RGB](#SymbolToRGB) |  | | X |  |
-| [Topology Check](#TopologyCheck) |  | | | X |
+| [Topology Check](#TopologyCheck) |  | | X | |
 | [Translate to Shapefiles](#TranslateToShapefiles) |  | | X |  |
 | [Validate Database](#ValidateDatabase) |  | | X | X |
 
