@@ -25,7 +25,7 @@ Here is the current tool set. Click on a tool name to jump to its documentation.
 | [FGDC Metadata, step 2](#FGDC-2) |  | | X |  |
 | [FGDC Metadata, step 3](#FGDC-3) |  | | X |  |
 | [Fix string values](#FixStrings) |  |  | X |  |
-| [Geologic Names Check](#GeolexCheck) | | | X | X |
+| [Geologic Names Check](#GeologicNamesCheck) | | | X | X |
 | [Inclination Numbers](#InclinationNumbers) |  | X | |  |
 | [Make Polygons](#MakePolygons) | X | | |  |
 | [Make Topology](#MakeTopology) | X | | |  |
@@ -342,7 +342,7 @@ and similar. Any error messages from the import process are deleted; to preserve
 
 
 
-### <a name="GeolexCheck"></a>Geologic Names Check
+### <a name="GeologicNamesCheck"></a>Geologic Names Check
 
 *[GeMS_GeolexCheck_Arc10.py](https://github.com/usgs/GeMS_Tools/blob/master/Scripts/GeMS_GeolexCheck_Arc10.py)*
 
