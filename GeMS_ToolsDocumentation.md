@@ -355,6 +355,7 @@ and similar. Any error messages from the import process are deleted; to preserve
 | open_report_when_completed? (optional) | Should the Excel report file be opened when the script has finished running? | Boolean|
 
 
+More info at [Filling out the Geologic Names Report](https://github.com/usgs/gems-tools-pro/wiki/Filling-out-the-Geologic-Names-Check-report)
 
 
 ### <a name="InclinationNumbers"></a>Inclination Numbers
